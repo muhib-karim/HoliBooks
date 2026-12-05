@@ -1,6 +1,20 @@
 <p align="center">
-  <img src="docs/banner.svg" alt="HoliBooks: six sacred texts in one distraction-free reader" width="100%">
+  <img src="docs/assets/brand/banner.png" alt="HoliBooks: six sacred texts in one distraction-free reader" width="100%">
 </p>
+
+<!-- vet-brand-kit:start -->
+<p align="center">
+  <img src="docs/assets/brand/logo.svg" alt="HoliBooks logo" width="60" height="60">
+</p>
+
+<p align="center">
+  <a href="https://holibooks.vercel.app"><img src="docs/assets/brand/btn-site.svg" alt="Open Live Reader"></a>
+  <a href="#quick-start"><img src="docs/assets/brand/btn-quickstart.svg" alt="Quickstart"></a>
+  <a href="#features"><img src="docs/assets/brand/btn-features.svg" alt="Features"></a>
+  <a href="SECURITY.md"><img src="docs/assets/brand/btn-security.svg" alt="Security"></a>
+</p>
+<!-- vet-brand-kit:end -->
+
 
 <p align="center"><b>Six sacred texts. One distraction-free reader.</b></p>
 
@@ -18,6 +32,13 @@ HoliBooks is a browser reader for the **Quran, Bible, Torah, Bhagavad Gita, Guru
 The code is MIT licensed. **The scripture texts and translations are not**: each belongs to its source, listed under [Data sources and licences](#data-sources-and-licences).
 
 [Report an issue](https://github.com/muhib-karim/HoliBooks/issues) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE)
+
+
+<!-- vet-poster:start -->
+<p align="center">
+  <img src="docs/assets/brand/poster.png" alt="HoliBooks architecture overview" width="100%">
+</p>
+<!-- vet-poster:end -->
 
 ## Screenshot
 

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-label="HoliBooks: Browser PWA reader for the Quran, Bible, Bhagavad Gita, Torah, Guru Granth Sahib, and Dhammapada with bookmarks, search, and audio.">
+  <rect width="1280" height="360" rx="10" fill="#F6F4EE"/>
+  <rect x="0" y="0" width="14" height="360" fill="#B45309"/>
+  <text x="64" y="106" font-family="'DejaVu Sans', 'Noto Sans', sans-serif" font-size="44" font-weight="700" fill="#15181C">HoliBooks</text>
+  <text x="64" y="156" font-family="'DejaVu Sans', 'Noto Sans', sans-serif" font-size="20" font-weight="400" fill="#4B5563">Browser PWA reader for the Quran, Bible, Bhagavad Gita, Torah,</text>
+  <text x="64" y="188" font-family="'DejaVu Sans', 'Noto Sans', sans-serif" font-size="20" font-weight="400" fill="#B45309">Guru Granth Sahib, and Dhammapada with bookmarks, search, and</text>
+  
+  <g transform="translate(64, 244)">
+    <rect x="0" y="0" width="276" height="74" rx="6" fill="#EAE5DA"/>
+    <text x="18" y="33" font-family="'DejaVu Sans', 'Noto Sans', sans-serif" font-size="20" font-weight="700" fill="#15181C">6 Traditions</text>
+    <text x="18" y="56" font-family="'DejaVu Sans', 'Noto Sans', sans-serif" font-size="13" font-weight="400" fill="#4B5563">Unified calm browser PWA reader</text>
+  </g>
+  <g transform="translate(358, 244)">
+    <rect x="0" y="0" width="276" height="74" rx="6" fill="#EAE5DA"/>
+    <text x="18" y="33" font-family="'DejaVu Sans', 'Noto Sans', sans-serif" font-size="20" font-weight="700" fill="#15181C">Search + Audio</text>
+    <text x="18" y="56" font-family="'DejaVu Sans', 'Noto Sans', sans-serif" font-size="13" font-weight="400" fill="#4B5563">Bookmarks, offline cache,</text>
+  </g>
+  <g transform="translate(652, 244)">
+    <rect x="0" y="0" width="276" height="74" rx="6" fill="#EAE5DA"/>
+    <text x="18" y="33" font-family="'DejaVu Sans', 'Noto Sans', sans-serif" font-size="20" font-weight="700" fill="#15181C">Node Test CI</text>
+    <text x="18" y="56" font-family="'DejaVu Sans', 'Noto Sans', sans-serif" font-size="13" font-weight="400" fill="#4B5563">Hardened local preview server</text>
+  </g>
+  <g transform="translate(1000, 76) scale(0.82)">
+    
+        <rect x="0" y="0" width="256" height="256" rx="12" fill="#15181C"/>
+        <rect x="46" y="54" width="76" height="148" rx="6" fill="#B45309"/>
+        <rect x="134" y="54" width="76" height="148" rx="6" fill="#0F766E"/>
+        <rect x="122" y="54" width="12" height="148" fill="#15181C"/>
+  </g>
+</svg>
