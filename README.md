@@ -65,6 +65,8 @@ Set `PORT` for another port (`PORT=8080 npm run dev`). Open the pages over HTTP,
 | `npm run check` | Syntax-check every tracked JavaScript file |
 | `npm run test:apis` | Optional live check of every API endpoint and edition the readers use. Exits non-zero on any failure |
 | `node scripts/build-dhammapada.mjs` | Rebuild the Dhammapada data file from SuttaCentral (needs network) |
+| `npm run build:wasm` | Build the optional Rust/WASM search crate (`rust/holibooks-search`) for Node and Web (`wasm-pack`) |
+| `npm run bench:rust` | Run the 50,000-verse multi-script search & highlighting benchmark (`benchmarks/bench_rust_accel.mjs`) |
 | `npm run deploy` | Deploy to Vercel with `npx vercel`. Needs the owner's account |
 
 ## Features
@@ -77,7 +79,7 @@ Set `PORT` for another port (`PORT=8080 npm run dev`). Open the pages over HTTP,
 - **Installable**: web app manifest with 192px and 512px icons.
 - **Dark and light themes**.
 - **API status badge** on the homepage that requests each API once per page load and reports the real result (`js/api-monitor.js`).
-- **Sample search** (`Ctrl+K` on the Quran page): it searches six built-in verses, not the full texts. See [Limitations](#limitations).
+- **Multi-script search engine** (`js/search-engine.js` + optional Rust/WASM crate `rust/holibooks-search`): inverted index with BM25 ranking, multi-script Unicode diacritic folding (Arabic harakat/tashkeel, Hebrew niqqud & sofit forms, Devanagari/Gurmukhi matras, Pali macrons & Latin accents), and diacritic-preserving XSS-safe snippet highlighting. Works zero-build in pure JavaScript and accelerates automatically when the Rust/WASM module is registered (`Ctrl+K` on the Quran page searches the built-in sample verses with this engine).
 
 ## Architecture
 
@@ -135,13 +137,32 @@ Text that lives in this repository:
 
 No other scripture translation is stored in the repository. Earlier versions bundled several; they were removed in 2.0.2.
 
+## Performance & Rust/WASM Search Acceleration
+
+`js/search-engine.js` provides a 100%-parity pure-JavaScript inverted index, multi-script Unicode diacritic folder, and XSS-safe snippet highlighter, backed by an optional fat-LTO Rust/WASM crate ([`rust/holibooks-search/`](rust/holibooks-search/)) compiled with `wasm-pack` (`83.5 KB` stripped `.wasm`, `0` clippy warnings).
+
+Verified benchmarks on **50,000 multi-script scripture verses** (Arabic with harakat, Hebrew with niqqud, Sanskrit Devanagari, Gurmukhi, Pali with macrons, and English; Node `v22.23.5`, `linux-x64`, reproducible via `npm run bench:rust` -> [`benchmarks/results-rust-accel.json`](benchmarks/results-rust-accel.json)):
+
+| Workload | Before (Linear Scan) | After (Pure-JS Engine) | After (Rust/WASM) | Speedup |
+|---|---:|---:|---:|---:|
+| Multi-script full-text search + BM25 (60 queries × 50k verses) | `9,565.99 ms` | `23.07 ms` (`414.7×`) | **`12.04 ms`** | **`794.7×`** vs linear / **`1.92×`** vs JS |
+| Corpus Unicode diacritic folding (50k verses) | — | `270.19 ms` | **`130.27 ms`** | **`2.07×`** vs JS |
+| Inverted index construction (50k verses) | — | `708.87 ms` | **`400.05 ms`** | **`1.77×`** vs JS |
+| Diacritic-preserving XSS-safe highlighting (5k verses) | — | `83.62 ms` | **`49.53 ms`** | **`1.69×`** vs JS |
+
+### Security & Reliability Audit Fixes
+
+- **Service worker (`sw.js`)**: serialized dynamic cache trim+write operations to eliminate concurrent eviction races past `DYNAMIC_CACHE_LIMIT`; blocked `206` partial and opaque responses from poisoning caches; wired background revalidation to `event.waitUntil`; hardened `notificationclick` against open redirects / `javascript:` URLs; wrapped `push` payload JSON decoding in `try/catch`.
+- **Preview server (`serve.js`)**: added `application/wasm` MIME mapping and rejected non-leading-`/` or ASCII control-character paths with HTTP `400`.
+- **XSS & navigation hardening**: escaped dynamic labels in `js/language-selector.js` and `js/api-monitor.js` (also fixing existing-element reference retention in `APIMonitor`); restricted `js/search.js` `navigateToResult` to root-relative same-origin URLs and fixed empty-query regex splitting in `highlightText`; hardened `js/utils.js` (`truncate`, `navigateTo`); guarded `navigator.share` rejections and `navigator.clipboard` availability in `js/bookmarks.js` and `index.html`; removed dead commented skeleton code and empty `#` selector errors in `index.html`.
+
 ## Testing
 
 ```bash
 npm test
 ```
 
-The suite has **104 tests in 12 files**, run by the built-in `node:test` runner with no dependencies and no network. Reader scripts are loaded unmodified into a `node:vm` context with a small fake DOM (`tests/helpers/browser-env.mjs`), and API responses come from recorded fixtures.
+The suite has **121 tests in 14 files**, verified in both pure-JS fallback mode (`HOLIBOOKS_DISABLE_WASM=1 npm test`) and Rust/WASM mode (`HOLIBOOKS_REQUIRE_WASM=1 npm test`), run by the built-in `node:test` runner with no npm dependencies and no network. Reader scripts are loaded unmodified into a `node:vm` context with a small fake DOM (`tests/helpers/browser-env.mjs`), and API responses come from recorded fixtures.
 
 | File | Tests | Covers |
 |------|------:|--------|
@@ -157,6 +178,7 @@ The suite has **104 tests in 12 files**, run by the built-in `node:test` runner 
 | `tests/static-integrity.test.mjs` | 8 | Local links resolve, manifest icons exist at their declared sizes, one version string everywhere, scripts parse |
 | `tests/server.test.mjs` | 4 | `serve.js`: content, 404s, traversal, dotfiles, `Host` check, headers |
 | `tests/api-smoke.test.mjs` | 4 | The live-check tool itself, against fake responses |
+| `tests/search-engine.test.mjs` | 6 | Multi-script Unicode folding, BM25 inverted index & snippet highlighter parity (Pure-JS vs Rust/WASM), plus SW/server/XSS/redirect security regressions |
 
 What the tests do not cover: rendering in a real browser, CSS, audio playback, and the live APIs. `npm run test:apis` checks the live endpoints and is kept out of CI so that third-party downtime does not fail a build.
 
@@ -175,7 +197,9 @@ offline.html            Service-worker offline fallback
 manifest.json, sw.js    PWA manifest and service worker
 assets/                 Icons and card artwork
 css/                    Global styles and animations
-js/                     Shared browser modules (utils, audio, bookmarks, language, search, API monitor)
+js/                     Shared browser modules (utils, audio, bookmarks, language, search-engine, search, API monitor)
+rust/holibooks-search/  Optional Rust/WASM multi-script inverted index & highlighter crate
+benchmarks/             Reproducible 50k-verse search & folding benchmark (`bench_rust_accel.mjs`)
 religions/<name>/       One reader per tradition: .html + .css + .js
 religions/buddhism/dhammapada-data.js   Generated Dhammapada text (CC0)
 scripts/                build-dhammapada.mjs

@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased]
+
+### Added
+- **Multi-script search engine (`js/search-engine.js`) & Rust/WASM crate (`rust/holibooks-search/`):** Inverted index with BM25 ranking, Unicode diacritic folding across Arabic harakat/tashkeel, Hebrew niqqud & final forms, Devanagari/Gurmukhi matras, and Pali/Latin accents, plus diacritic-preserving XSS-safe snippet highlighting with 100% Pure-JS/WASM parity (`83.5 KB` fat-LTO `.wasm`).
+- **Benchmarks (`benchmarks/bench_rust_accel.mjs`):** 50,000 multi-script verse workload verifying `794.7×` search speedup vs linear scan (`9,565.99 ms` → `12.04 ms` in Rust/WASM, `23.07 ms` in Pure-JS), `2.07×` faster corpus diacritic folding, `1.77×` faster index build, and `1.69×` faster diacritic-safe highlighting.
+- **Security & parity regression suite (`tests/search-engine.test.mjs`):** Dual-mode verification (`HOLIBOOKS_DISABLE_WASM=1` and `HOLIBOOKS_REQUIRE_WASM=1`, 121/121 tests passing in both modes).
+
+### Fixed
+- **Service Worker (`sw.js`):** Serialized dynamic cache trim+put writes to eliminate concurrent eviction races beyond `DYNAMIC_CACHE_LIMIT`; blocked `206` partial and opaque responses from caching; wired background revalidation to `event.waitUntil`; hardened `notificationclick` against open redirects / `javascript:` URLs; wrapped `push` JSON parsing in `try/catch`.
+- **Preview server (`serve.js`):** Added `.wasm` (`application/wasm`) MIME type and rejected ASCII control-character / non-root-relative paths with HTTP `400`.
+- **XSS, navigation & robustness:** Escaped rendered labels in `js/language-selector.js` and `js/api-monitor.js` (and retained existing DOM references in `APIMonitor`); restricted `js/search.js` navigation to same-origin root-relative paths and fixed empty-query `highlightText`; hardened `js/utils.js` `truncate`/`navigateTo`; guarded `navigator.share` promise rejections and `navigator.clipboard` availability in `js/bookmarks.js` and `index.html`; removed dead commented skeleton code and invalid `#` anchor query in `index.html`.
+
+---
+
 ## [2.0.2] - 2026-11-10
 
 Production audit. Every fix below has a regression test in `tests/`.

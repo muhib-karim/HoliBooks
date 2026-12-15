@@ -623,31 +623,67 @@ class GlobalSearch {
         });
     }
 
-    getSampleResults(query) {
-        const lowerQuery = query.toLowerCase();
+    getSampleData() {
         // Sample verses, each naming its translation (see "Data sources and
         // licences" in README.md). URLs are root-relative so they resolve from
         // the homepage and from a reader page alike.
-        const sampleData = [
-            { religion: 'islam', religionName: 'Islam', reference: 'Quran 2:255', edition: 'Pickthall', url: '/religions/islam/quran.html?surah=2&verse=255', text: 'Allah! There is no deity save Him, the Alive, the Eternal. Neither slumber nor sleep overtaketh Him...' },
-            { religion: 'islam', religionName: 'Islam', reference: 'Quran 1:1', edition: 'Pickthall', url: '/religions/islam/quran.html?surah=1&verse=1', text: 'In the name of Allah, the Beneficent, the Merciful.' },
-            { religion: 'christianity', religionName: 'Christianity', reference: 'John 3:16', edition: 'World English Bible', url: '/religions/christianity/bible.html?book=john&chapter=3', text: 'For God so loved the world, that he gave his only born Son, that whoever believes in him should not perish, but have eternal life.' },
-            { religion: 'christianity', religionName: 'Christianity', reference: '1 Corinthians 13:4', edition: 'World English Bible', url: '/religions/christianity/bible.html?book=1corinthians&chapter=13', text: 'Love is patient and is kind. Love doesn’t envy. Love doesn’t brag, is not proud,' },
-            { religion: 'hinduism', religionName: 'Hinduism', reference: 'Bhagavad Gita 2:20', edition: 'Sir Edwin Arnold, The Song Celestial (1885)', url: '/religions/hinduism/gita.html?chapter=2', text: 'Never the spirit was born; the spirit shall cease to be never; Never was time it was not; End and Beginning are dreams! Birthless and deathless and changeless remaineth the spirit for ever; Death hath not touched it at all, dead though the house of it seems!' },
-            { religion: 'buddhism', religionName: 'Buddhism', reference: 'Dhammapada 50', edition: 'Bhikkhu Sujato', url: '/religions/buddhism/tripitaka.html?verse=50', text: 'Don’t find fault with others, with what they’ve done or left undone. You should only watch yourself, what you’ve done or left undone.' },
-        ];
+        if (!this._sampleData) {
+            this._sampleData = [
+                { religion: 'islam', religionName: 'Islam', reference: 'Quran 2:255', edition: 'Pickthall', url: '/religions/islam/quran.html?surah=2&verse=255', text: 'Allah! There is no deity save Him, the Alive, the Eternal. Neither slumber nor sleep overtaketh Him...' },
+                { religion: 'islam', religionName: 'Islam', reference: 'Quran 1:1', edition: 'Pickthall', url: '/religions/islam/quran.html?surah=1&verse=1', text: 'In the name of Allah, the Beneficent, the Merciful.' },
+                { religion: 'christianity', religionName: 'Christianity', reference: 'John 3:16', edition: 'World English Bible', url: '/religions/christianity/bible.html?book=john&chapter=3', text: 'For God so loved the world, that he gave his only born Son, that whoever believes in him should not perish, but have eternal life.' },
+                { religion: 'christianity', religionName: 'Christianity', reference: '1 Corinthians 13:4', edition: 'World English Bible', url: '/religions/christianity/bible.html?book=1corinthians&chapter=13', text: 'Love is patient and is kind. Love doesn’t envy. Love doesn’t brag, is not proud,' },
+                { religion: 'hinduism', religionName: 'Hinduism', reference: 'Bhagavad Gita 2:20', edition: 'Sir Edwin Arnold, The Song Celestial (1885)', url: '/religions/hinduism/gita.html?chapter=2', text: 'Never the spirit was born; the spirit shall cease to be never; Never was time it was not; End and Beginning are dreams! Birthless and deathless and changeless remaineth the spirit for ever; Death hath not touched it at all, dead though the house of it seems!' },
+                { religion: 'buddhism', religionName: 'Buddhism', reference: 'Dhammapada 50', edition: 'Bhikkhu Sujato', url: '/religions/buddhism/tripitaka.html?verse=50', text: 'Don’t find fault with others, with what they’ve done or left undone. You should only watch yourself, what you’ve done or left undone.' },
+            ];
+        }
+        return this._sampleData;
+    }
 
-        return sampleData.filter(item => 
+    getSampleResults(query) {
+        const rawQuery = String(query ?? '');
+        const sampleData = this.getSampleData();
+        if (!rawQuery.trim()) return [];
+
+        const engineApi = window.HoliBooksSearch;
+        if (engineApi && typeof engineApi.ScriptureSearchEngine === 'function') {
+            if (!this._sampleIndex) {
+                this._sampleIndex = new engineApi.ScriptureSearchEngine();
+                this._sampleIndex.addDocuments(sampleData);
+            }
+            const indexed = this._sampleIndex.search(rawQuery, { limit: sampleData.length });
+            if (indexed.length > 0) {
+                return indexed.map(hit => hit.doc);
+            }
+            const foldedQ = engineApi.foldText(rawQuery).trim();
+            if (foldedQ) {
+                return sampleData.filter(item =>
+                    engineApi.foldText(item.text).includes(foldedQ) ||
+                    engineApi.foldText(item.reference).includes(foldedQ)
+                );
+            }
+        }
+
+        const lowerQuery = rawQuery.toLowerCase();
+        return sampleData.filter(item =>
             item.text.toLowerCase().includes(lowerQuery) ||
             item.reference.toLowerCase().includes(lowerQuery)
         );
     }
 
     highlightText(text, query) {
+        const safeText = String(text ?? '');
+        const q = String(query ?? '');
+        if (!q.trim()) {
+            return this.escapeHtml(safeText);
+        }
+        if (window.HoliBooksSearch && typeof window.HoliBooksSearch.highlightSnippet === 'function') {
+            return window.HoliBooksSearch.highlightSnippet(safeText, q, 0);
+        }
         // Split on the match first, then escape each piece, so highlighting
         // can never cut through an HTML entity.
-        const regex = new RegExp(`(${this.escapeRegex(query)})`, 'gi');
-        return String(text).split(regex).map((part, i) =>
+        const regex = new RegExp(`(${this.escapeRegex(q)})`, 'gi');
+        return safeText.split(regex).map((part, i) =>
             i % 2 === 1 ? `<span class="search-result-highlight">${this.escapeHtml(part)}</span>` : this.escapeHtml(part)
         ).join('');
     }
@@ -674,10 +710,13 @@ class GlobalSearch {
 
     navigateToResult(result, query = '') {
         if (!result || typeof result.url !== 'string') return;
+        const targetUrl = result.url.trim();
+        // Only allow root-relative same-origin navigation (block javascript:, data:, //evil)
+        if (!targetUrl.startsWith('/') || targetUrl.startsWith('//')) return;
         const typed = String(query || this.input.value || '').trim();
         if (typed) this.addToHistory(typed);
         this.close();
-        window.location.href = result.url;
+        window.location.href = targetUrl;
     }
 }
 

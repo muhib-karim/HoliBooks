@@ -25,6 +25,7 @@ const PRECACHE_URLS = [
   '/css/animations.css?v=2.0.2',
   '/js/utils.js?v=2.0.2',
   '/js/api-monitor.js?v=2.0.2',
+  '/js/search-engine.js?v=2.0.2',
   '/js/search.js?v=2.0.2',
   '/js/bookmarks.js?v=2.0.2',
   '/js/audio-player.js?v=2.0.2',
@@ -107,7 +108,7 @@ self.addEventListener('fetch', (event) => {
   } else if (API_HOSTS.includes(url.hostname)) {
     event.respondWith(networkFirst(request));
   } else if (url.origin === self.location.origin) {
-    event.respondWith(cacheFirst(request));
+    event.respondWith(cacheFirst(request, event));
   }
   // Anything else (fonts, audio, the Gita API) goes straight to the network.
 });
@@ -137,26 +138,51 @@ async function handleNavigation(request) {
  * @param {Request} request
  * @returns {Promise<Response>}
  */
-async function cacheFirst(request) {
+function isCacheableResponse(response) {
+  return Boolean(response && response.ok && response.status !== 206 && response.type !== 'opaque');
+}
+
+// Serialize dynamic cache evictions + puts so concurrent API responses cannot
+// race past DYNAMIC_CACHE_LIMIT.
+let dynamicWriteQueue = Promise.resolve();
+
+function enqueueDynamicCacheWrite(cache, request, responseClone) {
+  const task = dynamicWriteQueue.then(async () => {
+    await trimCache(cache, DYNAMIC_CACHE_LIMIT - 1);
+    await cache.put(request, responseClone);
+  });
+  dynamicWriteQueue = task.catch(() => {});
+  return task;
+}
+
+async function cacheFirst(request, event) {
   const cached = await caches.match(request);
 
   if (cached) {
-    fetch(request)
+    const revalidate = fetch(request)
       .then((response) => {
-        if (response.ok) {
+        if (isCacheableResponse(response)) {
           return caches.open(STATIC_CACHE).then((cache) => cache.put(request, response));
         }
       })
       .catch(() => {});
+
+    if (event && typeof event.waitUntil === 'function') {
+      event.waitUntil(revalidate);
+    }
 
     return cached;
   }
 
   try {
     const response = await fetch(request);
-    if (response.ok) {
-      const cache = await caches.open(STATIC_CACHE);
-      cache.put(request, response.clone());
+    if (isCacheableResponse(response)) {
+      try {
+        const cache = await caches.open(STATIC_CACHE);
+        await cache.put(request, response.clone());
+      } catch {
+        // Quota or storage write failure: still return the fetched response.
+      }
     }
     return response;
   } catch (error) {
@@ -174,13 +200,12 @@ async function networkFirst(request) {
 
   try {
     const networkResponse = await fetch(request);
-    if (networkResponse.ok) {
+    if (isCacheableResponse(networkResponse)) {
       // Make room before writing: at quota the put rejects before a later trim
-      // could evict anything. And never let a failed write cost the user the
-      // answer the network just returned.
+      // could evict anything. Serializing writes prevents concurrent requests
+      // from bypassing DYNAMIC_CACHE_LIMIT.
       try {
-        await trimCache(cache, DYNAMIC_CACHE_LIMIT - 1);
-        await cache.put(request, networkResponse.clone());
+        await enqueueDynamicCacheWrite(cache, request, networkResponse.clone());
       } catch {
         // Quota or serialization failure: the response is still served.
       }
@@ -226,25 +251,55 @@ async function syncBookmarks() {
   console.log('[SW] Syncing bookmarks...');
 }
 
+function resolveSafeNotificationUrl(rawUrl) {
+  if (typeof rawUrl !== 'string' || !rawUrl.trim()) {
+    return '/';
+  }
+  const trimmed = rawUrl.trim();
+  // Reject protocol-relative URLs and non-http(s) schemes (e.g. javascript:, data:)
+  if (trimmed.startsWith('//')) {
+    return '/';
+  }
+  try {
+    const parsed = new URL(trimmed, self.location.origin);
+    if (parsed.origin !== self.location.origin) {
+      return '/';
+    }
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+      return '/';
+    }
+    return parsed.pathname + parsed.search + parsed.hash;
+  } catch {
+    return '/';
+  }
+}
+
 // Push notifications (future enhancement)
 self.addEventListener('push', (event) => {
-  if (event.data) {
-    const data = event.data.json();
-    event.waitUntil(
-      self.registration.showNotification(data.title, {
-        body: data.body,
-        icon: '/assets/icons/icon-192.png',
-        badge: '/assets/icons/icon-192.png',
-        data: data.data
-      })
-    );
+  if (!event.data) return;
+  let data;
+  try {
+    data = event.data.json();
+  } catch {
+    const fallbackText = typeof event.data.text === 'function' ? event.data.text() : '';
+    data = { title: 'HoliBooks', body: String(fallbackText || '') };
   }
+  if (!data || typeof data !== 'object') return;
+  event.waitUntil(
+    self.registration.showNotification(String(data.title || 'HoliBooks'), {
+      body: String(data.body || ''),
+      icon: '/assets/icons/icon-192.png',
+      badge: '/assets/icons/icon-192.png',
+      data: data.data && typeof data.data === 'object' ? data.data : {}
+    })
+  );
 });
 
 // Notification click handler
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
+  const safeUrl = resolveSafeNotificationUrl(event.notification?.data?.url);
   event.waitUntil(
-    clients.openWindow(event.notification.data?.url || '/')
+    clients.openWindow(safeUrl)
   );
 });

@@ -2061,10 +2061,12 @@
         // ===== Toast Notifications =====
         function showToast(message, type = 'info') {
             const container = document.getElementById('toast-container');
+            if (!container) return;
+            const safeType = ['info', 'success', 'error', 'warning'].includes(type) ? type : 'info';
             const toast = document.createElement('div');
-            toast.className = `toast ${type}`;
+            toast.className = `toast ${safeType}`;
             
-            const icon = type === 'success' ? '✓' : type === 'error' ? '✕' : 'ℹ';
+            const icon = safeType === 'success' ? '✓' : safeType === 'error' ? '✕' : 'ℹ';
             
             toast.innerHTML = `
                 <span style="font-size: 1.2rem;">${icon}</span>
@@ -2084,6 +2086,11 @@
             const verse = document.getElementById('featured-verse').textContent.trim();
             const source = document.getElementById('featured-source').textContent.trim();
             const text = `"${verse}" ${source}`;
+
+            if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') {
+                showToast('Clipboard unavailable in this browser', 'error');
+                return;
+            }
             
             navigator.clipboard.writeText(text).then(() => {
                 showToast('Verse copied to clipboard!', 'success');
@@ -2098,11 +2105,11 @@
             const text = `"${verse}" ${source}`;
             
             if (navigator.share) {
-                navigator.share({
+                Promise.resolve(navigator.share({
                     title: 'HoliBooks - Verse of the Day',
                     text: text,
                     url: window.location.href
-                });
+                })).catch(() => {});
             } else {
                 copyVerse();
             }
@@ -2164,8 +2171,10 @@
         // ===== Smooth Scroll for Anchor Links =====
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (!href || href === '#') return;
                 e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
+                const target = document.querySelector(href);
                 if (target) {
                     target.scrollIntoView({
                         behavior: 'smooth',
@@ -2174,56 +2183,6 @@
                 }
             });
         });
-
-        // ===== Skeleton Loading State =====
-        function showSkeletonLoading() {
-            const religionsGrid = document.querySelector('.religions-grid');
-            if (!religionsGrid) return;
-
-            // Add loading class to grid
-            religionsGrid.classList.add('loading-skeleton');
-
-            // Create skeleton cards
-            const skeletonCards = Array.from({ length: 6 }, (_, i) => {
-                const card = document.createElement('div');
-                card.className = 'religion-card skeleton-card';
-                card.innerHTML = `
-                    <div class="skeleton skeleton-icon"></div>
-                    <div class="skeleton skeleton-text" style="width: 60%; margin: 0 auto var(--space-md);"></div>
-                    <div class="skeleton skeleton-text" style="width: 80%; margin: 0 auto var(--space-sm);"></div>
-                    <div class="skeleton skeleton-text" style="width: 90%; margin: 0 auto;"></div>
-                `;
-                return card;
-            });
-
-            // Store original content
-            religionsGrid.dataset.originalContent = religionsGrid.innerHTML;
-            religionsGrid.innerHTML = '';
-            skeletonCards.forEach(card => religionsGrid.appendChild(card));
-        }
-
-        function hideSkeletonLoading() {
-            const religionsGrid = document.querySelector('.religions-grid');
-            if (!religionsGrid || !religionsGrid.dataset.originalContent) return;
-
-            // Fade out skeleton
-            religionsGrid.style.opacity = '0';
-
-            setTimeout(() => {
-                religionsGrid.classList.remove('loading-skeleton');
-                religionsGrid.innerHTML = religionsGrid.dataset.originalContent;
-                religionsGrid.style.opacity = '1';
-                religionsGrid.style.transition = 'opacity 0.3s ease';
-
-                // Re-initialize card tilt effect
-                initCardTilt();
-            }, 300);
-        }
-
-        // Show skeleton on initial load, then hide after content is "ready"
-        // Uncomment the following lines to enable skeleton loading:
-        // showSkeletonLoading();
-        // setTimeout(hideSkeletonLoading, 800);
 
         // ===== Aurora Animation Enhancement =====
         function initAuroraAnimation() {

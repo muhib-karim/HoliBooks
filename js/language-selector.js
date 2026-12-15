@@ -297,18 +297,22 @@ class LanguageSelector {
             groups[lang.name].push(lang);
         });
 
+        const esc = (v) => (window.HoliBooks && typeof window.HoliBooks.escapeHTML === 'function')
+            ? window.HoliBooks.escapeHTML(v)
+            : String(v ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
         let html = '';
         Object.keys(groups).sort().forEach(groupName => {
             html += `<div class="language-group">`;
-            html += `<div class="language-group-title">${groupName}</div>`;
+            html += `<div class="language-group-title">${esc(groupName)}</div>`;
 
             groups[groupName].forEach(lang => {
                 const isSelected = this.languages[this.currentReligion] === lang.code;
                 html += `
-                    <div class="language-item ${isSelected ? 'selected' : ''}" data-code="${lang.code}">
+                    <div class="language-item ${isSelected ? 'selected' : ''}" data-code="${esc(lang.code)}">
                         <div class="language-item-info">
-                            <span class="language-item-name">${lang.translator}</span>
-                            <span class="language-item-translator">${lang.native}</span>
+                            <span class="language-item-name">${esc(lang.translator)}</span>
+                            <span class="language-item-translator">${esc(lang.native)}</span>
                         </div>
                         ${isSelected ? '<span class="badge">Selected</span>' : ''}
                     </div>
@@ -330,10 +334,9 @@ class LanguageSelector {
     }
 
     filterLanguages(query) {
-        const items = this.listContainer.querySelectorAll('.language-item');
         const groups = this.listContainer.querySelectorAll('.language-group');
 
-        query = query.toLowerCase();
+        query = String(query ?? '').toLowerCase();
 
         groups.forEach(group => {
             let hasVisible = false;

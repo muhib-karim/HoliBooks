@@ -1,0 +1,33 @@
+{
+  "nodeVersion": "v22.23.5",
+  "platform": "linux-x64",
+  "corpusVerses": 50000,
+  "queryBatchSize": 60,
+  "highlightCount": 5000,
+  "benchmarks": {
+    "multiScriptFold50k": {
+      "pureJsMs": 270.19,
+      "rustWasmMs": 130.27,
+      "speedupVsJs": 2.07
+    },
+    "indexBuild50k": {
+      "pureJsMs": 708.87,
+      "rustWasmMs": 400.05,
+      "speedupVsJs": 1.77
+    },
+    "search60Queries50k": {
+      "beforeLinearScanMs": 9565.99,
+      "afterPureJsIndexMs": 23.07,
+      "afterRustWasmIndexMs": 12.04,
+      "speedupPureJsVsBefore": 414.7,
+      "speedupRustWasmVsBefore": 794.7,
+      "speedupRustWasmVsPureJs": 1.92
+    },
+    "highlightSnippets5k": {
+      "legacyRegexMs": 7.78,
+      "pureJsDiacriticSafeMs": 83.62,
+      "rustWasmDiacriticSafeMs": 49.53,
+      "speedupRustWasmVsPureJs": 1.69
+    }
+  }
+}

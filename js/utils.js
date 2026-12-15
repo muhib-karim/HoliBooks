@@ -183,8 +183,11 @@ function toGurmukhiNumerals(num) {
 
 // ===== String Utilities =====
 function truncate(str, maxLength = 100) {
-    if (str.length <= maxLength) return str;
-    return str.slice(0, maxLength - 3) + '...';
+    const s = str === null || str === undefined ? '' : String(str);
+    if (maxLength <= 0) return '';
+    if (s.length <= maxLength) return s;
+    if (maxLength <= 3) return s.slice(0, maxLength);
+    return s.slice(0, maxLength - 3) + '...';
 }
 
 function capitalize(str) {
@@ -221,7 +224,10 @@ function setQueryParams(params) {
 }
 
 function navigateTo(path) {
-    window.location.href = path;
+    if (typeof path !== 'string') return;
+    const trimmed = path.trim();
+    if (!trimmed || /^(?:javascript|data|vbscript):/i.test(trimmed)) return;
+    window.location.href = trimmed;
 }
 
 // ===== LocalStorage =====

@@ -13,7 +13,9 @@
     "deploy": "npx vercel --prod",
     "preview": "npx vercel",
     "test:server": "node --test tests/server.test.mjs",
-    "test:apis": "node test-apis.js"
+    "test:apis": "node test-apis.js",
+    "build:wasm": "cd rust/holibooks-search && wasm-pack build --release --target nodejs --out-dir pkg-node && wasm-pack build --release --target web --out-dir pkg-web",
+    "bench:rust": "node benchmarks/bench_rust_accel.mjs"
   },
   "repository": {
     "type": "git",

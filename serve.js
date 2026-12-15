@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const port = Number(process.env.PORT || 3000);
-const types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.gif':'image/gif','.svg':'image/svg+xml','.ico':'image/x-icon','.txt':'text/plain; charset=utf-8','.woff':'font/woff','.woff2':'font/woff2'};
+const types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json','.webmanifest':'application/manifest+json','.wasm':'application/wasm','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.gif':'image/gif','.svg':'image/svg+xml','.ico':'image/x-icon','.txt':'text/plain; charset=utf-8','.woff':'font/woff','.woff2':'font/woff2'};
 const insideRoot = (name) => name === root || name.startsWith(root + path.sep);
 // Dotfiles (.git, .github, .env, ...) are never part of the site.
 const hasHiddenSegment = (name) => path.relative(root, name).split(path.sep).some(segment => segment.startsWith('.'));
@@ -27,7 +27,7 @@ const server = http.createServer(async (req, res) => {
     // Decode before URL normalization so traversal is rejected, not silently rewritten.
     const rawPath = (req.url || '/').split('?')[0];
     const decoded = decodeURIComponent(rawPath);
-    if (decoded.includes('\0') || decoded.includes('\\') || decoded.split('/').includes('..')) {
+    if (!decoded.startsWith('/') || /[\x00-\x1f\x7f]/.test(decoded) || decoded.includes('\\') || decoded.split('/').includes('..')) {
       res.writeHead(400); return res.end('Invalid path');
     }
     if (decoded.split('/').some(segment => segment.startsWith('.'))) {

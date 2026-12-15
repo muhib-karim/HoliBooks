@@ -604,10 +604,10 @@ class BookmarkManager {
         const text = `"${bookmark.text}" — ${bookmark.reference}`;
         
         if (navigator.share) {
-            navigator.share({
+            Promise.resolve(navigator.share({
                 title: 'HoliBooks Bookmark',
                 text: text
-            });
+            })).catch(() => {});
         } else {
             this.copyBookmark(id);
         }

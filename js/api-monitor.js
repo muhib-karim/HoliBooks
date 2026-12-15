@@ -57,7 +57,8 @@ class APIMonitor {
     
     createStatusIndicator() {
         // Check if indicator already exists
-        if (document.getElementById('api-status-indicator')) return;
+        const existingInd = document.getElementById('api-status-indicator');
+        if (existingInd) { this.statusIndicator = existingInd; return; }
         
         const indicator = document.createElement('div');
         indicator.id = 'api-status-indicator';
@@ -82,7 +83,8 @@ class APIMonitor {
     }
     
     createTooltip() {
-        if (document.getElementById('api-status-tooltip')) return;
+        const existingTip = document.getElementById('api-status-tooltip');
+        if (existingTip) { this.tooltip = existingTip; return; }
         
         const tooltip = document.createElement('div');
         tooltip.id = 'api-status-tooltip';
@@ -122,21 +124,27 @@ class APIMonitor {
     }
     
     showTooltip() {
-        if (!this.tooltip) return;
-        
+        if (!this.tooltip || !this.statusIndicator) return;
+
+        const esc = (v) => (window.HoliBooks && typeof window.HoliBooks.escapeHTML === 'function')
+            ? window.HoliBooks.escapeHTML(v)
+            : String(v ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+        const safeStatus = (s) => ['online', 'degraded', 'offline', 'unknown'].includes(s) ? s : 'unknown';
+
         const statusList = Object.entries(this.apis).map(([key, api]) => {
-            const statusIcon = this.getStatusIcon(api.status);
-            const responseTime = api.responseTime ? `${api.responseTime}ms` : '--';
+            const statusClass = safeStatus(api.status);
+            const statusIcon = this.getStatusIcon(statusClass);
+            const responseTime = Number.isFinite(api.responseTime) ? `${api.responseTime}ms` : '--';
             return `
                 <div class="api-status-item">
-                    <span class="api-status-icon ${api.status}">${statusIcon}</span>
-                    <span class="api-status-name">${api.name}</span>
-                    <span class="api-status-time">${responseTime}</span>
+                    <span class="api-status-icon ${statusClass}">${statusIcon}</span>
+                    <span class="api-status-name">${esc(api.name)}</span>
+                    <span class="api-status-time">${esc(responseTime)}</span>
                 </div>
             `;
         }).join('');
         
-        const overallStatus = this.getOverallStatus();
+        const overallStatus = safeStatus(this.getOverallStatus());
         const message = overallStatus === 'online' 
             ? 'All systems operational'
             : overallStatus === 'degraded'
@@ -148,7 +156,7 @@ class APIMonitor {
         this.tooltip.innerHTML = `
             <div class="api-tooltip-header">
                 <strong>API Status</strong>
-                <span class="api-overall-status ${overallStatus}">${message}</span>
+                <span class="api-overall-status ${overallStatus}">${esc(message)}</span>
             </div>
             <div class="api-tooltip-content">
                 ${statusList}
@@ -270,8 +278,9 @@ class APIMonitor {
             window.HoliBooks.showToast(message, type);
         } else {
             // Fallback toast
+            const safeType = ['info', 'success', 'error', 'warning'].includes(type) ? type : 'info';
             const toast = document.createElement('div');
-            toast.className = `toast ${type}`;
+            toast.className = `toast ${safeType}`;
             toast.textContent = message;
             toast.style.cssText = `
                 position: fixed;

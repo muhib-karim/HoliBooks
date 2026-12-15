@@ -1,2 +1,5 @@
 .vercel
 node_modules/
+rust/*/target/
+rust/*/pkg*/
+rust/**/*.wasm
