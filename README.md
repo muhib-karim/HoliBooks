@@ -23,6 +23,9 @@
   <a href="LICENSE"><img src="https://img.shields.io/github/license/muhib-karim/HoliBooks" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/node-%3E%3D18-brightgreen" alt="Node 18 or newer">
   <img src="https://img.shields.io/badge/dependencies-none-blue" alt="No dependencies">
+  <a href="https://github.com/muhib-karim/HoliBooks/stargazers"><img src="https://img.shields.io/github/stars/muhib-karim/HoliBooks?style=for-the-badge&color=FBBF24&label=Stars" alt="GitHub Stars"></a>
+  <a href="https://github.com/muhib-karim/HoliBooks/network/members"><img src="https://img.shields.io/github/forks/muhib-karim/HoliBooks?style=for-the-badge&color=38BDF8&label=Forks" alt="GitHub Forks"></a>
+  <a href="https://buymeacoffee.com/muhib.karim"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=071222&labelColor=0B192E" alt="Buy Me a Coffee"></a>
 </p>
 
 # HoliBooks
@@ -225,6 +228,17 @@ Run `npm test` and `npm run check` before opening a pull request. A change to a 
 
 When reporting a problem, include the reader URL, the browser, and the text and translation selected.
 
+
+## Support
+
+<p align="center">
+  If <strong>HoliBooks</strong> saves you time, consider supporting ongoing development:
+</p>
+<p align="center">
+  <a href="https://buymeacoffee.com/muhib.karim" target="_blank" rel="noopener noreferrer">
+    <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="48">
+  </a>
+</p>
 ## License
 
 The application code is released under the [MIT License](LICENSE). Texts, translations and audio belong to their sources: see [Data sources and licences](#data-sources-and-licences).
