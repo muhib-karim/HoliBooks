@@ -107,10 +107,10 @@ class LanguageSelector {
     createModalUI() {
         const modalHTML = `
             <div class="language-modal-overlay" id="language-modal-overlay">
-                <div class="language-modal" id="language-modal">
+                <div class="language-modal" id="language-modal" role="dialog" aria-modal="true" aria-labelledby="language-modal-title">
                     <div class="language-modal-header">
                         <h3 id="language-modal-title">Select Translation</h3>
-                        <button class="btn btn-icon btn-secondary" id="language-modal-close">
+                        <button class="btn btn-icon btn-secondary" id="language-modal-close" aria-label="Close language selector">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
                             </svg>
@@ -133,19 +133,15 @@ class LanguageSelector {
         styles.textContent = `
             .language-modal-overlay {
                 position: fixed;
-                top: 0;
-                left: 0;
-                right: 0;
-                bottom: 0;
-                background: rgba(0, 0, 0, 0.7);
-                backdrop-filter: blur(4px);
+                inset: 0;
+                background: rgba(17, 16, 14, 0.55);
                 display: flex;
                 align-items: center;
                 justify-content: center;
                 z-index: 2000;
                 opacity: 0;
                 visibility: hidden;
-                transition: all var(--transition-normal);
+                transition: opacity var(--transition-normal), visibility var(--transition-normal);
             }
             
             .language-modal-overlay.visible {
@@ -154,32 +150,34 @@ class LanguageSelector {
             }
             
             .language-modal {
-                background: var(--bg-secondary);
-                border-radius: var(--radius-xl);
-                border: 1px solid var(--border-color);
+                background: var(--bg-elevated, var(--bg-card));
+                border-radius: var(--radius-lg);
+                border: 1px solid var(--border-strong, var(--border-color));
+                box-shadow: var(--shadow-lg);
                 width: 90%;
                 max-width: 500px;
                 max-height: 80vh;
                 display: flex;
                 flex-direction: column;
-                transform: scale(0.9);
+                transform: translateY(8px);
                 transition: transform var(--transition-normal);
             }
             
             .language-modal-overlay.visible .language-modal {
-                transform: scale(1);
+                transform: translateY(0);
             }
             
             .language-modal-header {
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
-                padding: var(--space-lg);
+                padding: var(--space-md) var(--space-lg);
                 border-bottom: 1px solid var(--border-color);
             }
             
             .language-search {
                 padding: var(--space-md) var(--space-lg);
+                border-bottom: 1px solid var(--border-color);
             }
             
             .language-list {
@@ -193,12 +191,11 @@ class LanguageSelector {
             }
             
             .language-group-title {
-                font-size: 0.75rem;
+                font-size: 0.8125rem;
                 font-weight: 600;
                 color: var(--text-muted);
-                text-transform: uppercase;
-                letter-spacing: 1px;
-                margin-bottom: var(--space-sm);
+                letter-spacing: 0.01em;
+                margin-bottom: var(--space-xs);
                 padding: var(--space-xs) 0;
             }
             
@@ -206,10 +203,11 @@ class LanguageSelector {
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
-                padding: var(--space-md);
+                padding: 10px 12px;
                 border-radius: var(--radius-md);
+                border: 1px solid transparent;
                 cursor: pointer;
-                transition: all var(--transition-fast);
+                transition: background-color var(--transition-fast), border-color var(--transition-fast);
             }
             
             .language-item:hover {
@@ -217,8 +215,8 @@ class LanguageSelector {
             }
             
             .language-item.selected {
-                background: rgba(201, 165, 92, 0.15);
-                border: 1px solid var(--accent-primary);
+                background: var(--accent-subtle, rgba(140, 106, 43, 0.1));
+                border-color: var(--accent-primary);
             }
             
             .language-item-info {

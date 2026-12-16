@@ -2,11 +2,11 @@
  * HoliBooks Service Worker
  * Provides offline support and caching for the PWA
  *
- * @version 2.0.2
+ * @version 2.1.0
  */
 
-const STATIC_CACHE = 'holibooks-static-v2.0.2';
-const DYNAMIC_CACHE = 'holibooks-dynamic-v2.0.2';
+const STATIC_CACHE = 'holibooks-static-v2.1.0';
+const DYNAMIC_CACHE = 'holibooks-dynamic-v2.1.0';
 const OFFLINE_URL = '/offline.html';
 // The dynamic cache holds API answers. Without a cap it would grow for the life
 // of the install, so once it is full the oldest entries are evicted first.
@@ -21,34 +21,37 @@ const PRECACHE_URLS = [
   '/index.html',
   '/offline.html',
   '/manifest.json',
-  '/css/global.css?v=2.0.2',
-  '/css/animations.css?v=2.0.2',
-  '/js/utils.js?v=2.0.2',
-  '/js/api-monitor.js?v=2.0.2',
-  '/js/search-engine.js?v=2.0.2',
-  '/js/search.js?v=2.0.2',
-  '/js/bookmarks.js?v=2.0.2',
-  '/js/audio-player.js?v=2.0.2',
-  '/js/language-selector.js?v=2.0.2',
+  '/css/global.css?v=2.1.0',
+  '/css/animations.css?v=2.1.0',
+  '/css/reader-shell.css?v=2.1.0',
+  '/css/home.css?v=2.1.0',
+  '/js/utils.js?v=2.1.0',
+  '/js/api-monitor.js?v=2.1.0',
+  '/js/search-engine.js?v=2.1.0',
+  '/js/search.js?v=2.1.0',
+  '/js/bookmarks.js?v=2.1.0',
+  '/js/audio-player.js?v=2.1.0',
+  '/js/language-selector.js?v=2.1.0',
+  '/js/reader-shell.js?v=2.1.0',
   '/religions/islam/quran.html',
-  '/religions/islam/quran.css?v=2.0.2',
-  '/religions/islam/quran.js?v=2.0.2',
+  '/religions/islam/quran.css?v=2.1.0',
+  '/religions/islam/quran.js?v=2.1.0',
   '/religions/christianity/bible.html',
-  '/religions/christianity/bible.css?v=2.0.2',
-  '/religions/christianity/bible.js?v=2.0.2',
+  '/religions/christianity/bible.css?v=2.1.0',
+  '/religions/christianity/bible.js?v=2.1.0',
   '/religions/hinduism/gita.html',
-  '/religions/hinduism/gita.css?v=2.0.2',
-  '/religions/hinduism/gita.js?v=2.0.2',
+  '/religions/hinduism/gita.css?v=2.1.0',
+  '/religions/hinduism/gita.js?v=2.1.0',
   '/religions/judaism/torah.html',
-  '/religions/judaism/torah.css?v=2.0.2',
-  '/religions/judaism/torah.js?v=2.0.2',
+  '/religions/judaism/torah.css?v=2.1.0',
+  '/religions/judaism/torah.js?v=2.1.0',
   '/religions/sikhism/gurbani.html',
-  '/religions/sikhism/gurbani.css?v=2.0.2',
-  '/religions/sikhism/gurbani.js?v=2.0.2',
+  '/religions/sikhism/gurbani.css?v=2.1.0',
+  '/religions/sikhism/gurbani.js?v=2.1.0',
   '/religions/buddhism/tripitaka.html',
-  '/religions/buddhism/tripitaka.css?v=2.0.2',
-  '/religions/buddhism/dhammapada-data.js?v=2.0.2',
-  '/religions/buddhism/tripitaka.js?v=2.0.2'
+  '/religions/buddhism/tripitaka.css?v=2.1.0',
+  '/religions/buddhism/dhammapada-data.js?v=2.1.0',
+  '/religions/buddhism/tripitaka.js?v=2.1.0'
 ];
 
 // Scripture APIs whose responses are kept for offline re-reading.

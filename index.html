@@ -4,2209 +4,1014 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HoliBooks - Sacred Texts from World Religions</title>
     <meta name="description"
-        content="Read and listen to sacred texts from major world religions including the Quran, Bible, Bhagavad Gita, Torah, Guru Granth Sahib, and Buddhist scriptures in multiple languages.">
-
-    <!-- PWA Manifest -->
+        content="Read sacred scriptures from the Quran, Bible, Bhagavad Gita, Torah, Guru Granth Sahib, and Dhammapada in their original scripts alongside public-domain translations.">
+    <meta name="theme-color" content="#F7F3EA">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#c9a55c">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="HoliBooks">
-
-    <!-- Fonts -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23F7F3EA'/%3E%3Cpath d='M6 8.5C9.5 7 13.5 7.5 16 9.5C18.5 7.5 22.5 7 26 8.5V23.5C22.5 22 18.5 22.5 16 24.5C13.5 22.5 9.5 22 6 23.5Z' fill='none' stroke='%238C6A2B' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M16 9.5V24.5' stroke='%238C6A2B' stroke-width='1.8'/%3E%3C/svg%3E">
+    <title>HoliBooks — Open Archival Editions of World Scriptures</title>
+    <script>
+        try {
+            var savedTheme = localStorage.getItem('holibooks_theme');
+            document.documentElement.setAttribute(
+                'data-theme',
+                (savedTheme === 'light' || savedTheme === 'sepia' || savedTheme === 'dark') ? savedTheme : 'light'
+            );
+        } catch (e) {
+            document.documentElement.setAttribute('data-theme', 'light');
+        }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Frank+Ruhl+Libre:wght@400;700&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Gurmukhi:wght@400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Frank+Ruhl+Libre:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Sans+Gurmukhi:wght@400;500;600&family=Noto+Serif:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,400..600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
         rel="stylesheet">
-
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="css/global.css?v=2.0.2">
-    <link rel="stylesheet" href="css/animations.css?v=2.0.2">
-
-    <style>
-        /* ===== Glass Morphism Variables ===== */
-        :root {
-            --glass-bg: rgba(255, 255, 255, 0.05);
-            --glass-border: rgba(255, 255, 255, 0.1);
-            --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-        }
-
-        [data-theme="light"] {
-            --glass-bg: rgba(255, 255, 255, 0.7);
-            --glass-border: rgba(255, 255, 255, 0.5);
-            --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-        }
-
-        /* ===== Smooth Scroll ===== */
-        html {
-            scroll-behavior: smooth;
-        }
-
-        /* ===== Aurora Gradient Background ===== */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: var(--space-3xl) var(--space-lg);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-bg {
-            position: absolute;
-            inset: 0;
-            z-index: -2;
-            background: 
-                radial-gradient(ellipse at 20% 20%, rgba(201, 165, 92, 0.15) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 80%, rgba(27, 138, 90, 0.1) 0%, transparent 50%),
-                radial-gradient(ellipse at 50% 50%, rgba(123, 104, 238, 0.05) 0%, transparent 70%);
-        }
-
-        /* Aurora Gradient Animation */
-        .aurora-bg {
-            position: absolute;
-            inset: 0;
-            z-index: -1;
-            overflow: hidden;
-        }
-
-        .aurora-blob {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
-            opacity: 0.5;
-            animation: aurora-float 20s ease-in-out infinite;
-        }
-
-        .aurora-blob-1 {
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(201, 165, 92, 0.4) 0%, transparent 70%);
-            top: -200px;
-            left: -100px;
-            animation-delay: 0s;
-        }
-
-        .aurora-blob-2 {
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(255, 140, 0, 0.3) 0%, transparent 70%);
-            top: 50%;
-            right: -150px;
-            animation-delay: -5s;
-        }
-
-        .aurora-blob-3 {
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, rgba(27, 138, 90, 0.25) 0%, transparent 70%);
-            bottom: -100px;
-            left: 30%;
-            animation-delay: -10s;
-        }
-
-        .aurora-blob-4 {
-            width: 350px;
-            height: 350px;
-            background: radial-gradient(circle, rgba(123, 104, 238, 0.2) 0%, transparent 70%);
-            top: 20%;
-            left: 50%;
-            animation-delay: -15s;
-        }
-
-        @keyframes aurora-float {
-            0%, 100% {
-                transform: translate(0, 0) scale(1);
-            }
-            25% {
-                transform: translate(50px, -30px) scale(1.1);
-            }
-            50% {
-                transform: translate(-30px, 50px) scale(0.95);
-            }
-            75% {
-                transform: translate(-50px, -20px) scale(1.05);
-            }
-        }
-
-        /* Mesh Gradient Overlay */
-        .aurora-mesh {
-            position: absolute;
-            inset: 0;
-            background: 
-                radial-gradient(ellipse at 30% 20%, rgba(201, 165, 92, 0.1) 0%, transparent 50%),
-                radial-gradient(ellipse at 70% 80%, rgba(27, 138, 90, 0.08) 0%, transparent 50%),
-                radial-gradient(ellipse at 50% 50%, rgba(123, 104, 238, 0.05) 0%, transparent 60%);
-            z-index: -1;
-            animation: mesh-shift 30s ease-in-out infinite;
-        }
-
-        @keyframes mesh-shift {
-            0%, 100% {
-                opacity: 1;
-            }
-            50% {
-                opacity: 0.7;
-            }
-        }
-
-        /* Floating Particles Container */
-        .particles-bg {
-            position: absolute;
-            inset: 0;
-            z-index: -1;
-            overflow: hidden;
-        }
-
-        .particle {
-            position: absolute;
-            width: 4px;
-            height: 4px;
-            background: var(--accent-primary);
-            border-radius: 50%;
-            opacity: 0.4;
-            box-shadow: 0 0 10px var(--accent-primary);
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 1;
-            max-width: 900px;
-        }
-
-        /* 3D Book Icon */
-        .hero-icon-wrapper {
-            position: relative;
-            display: inline-block;
-            margin-bottom: var(--space-xl);
-        }
-
-        .hero-icon {
-            font-size: 5rem;
-            display: inline-block;
-            animation: float 6s ease-in-out infinite;
-            filter: drop-shadow(0 20px 40px rgba(201, 165, 92, 0.3));
-        }
-
-        .hero-icon-glow {
-            position: absolute;
-            inset: -20px;
-            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
-            border-radius: 50%;
-            animation: pulse-glow 4s ease-in-out infinite;
-            z-index: -1;
-        }
-
-        /* Title */
-        .hero-title {
-            font-size: clamp(2.5rem, 8vw, 5rem);
-            font-weight: 700;
-            margin-bottom: var(--space-md);
-            line-height: 1.1;
-        }
-
-        .hero-title .gradient-text {
-            background: linear-gradient(135deg, var(--accent-primary) 0%, #e8d5b5 50%, var(--accent-secondary) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            background-size: 200% auto;
-            animation: shimmer 3s linear infinite;
-        }
-
-        /* Typewriter Subtitle */
-        .hero-subtitle {
-            font-size: clamp(1rem, 2.5vw, 1.35rem);
-            color: var(--text-secondary);
-            max-width: 600px;
-            margin: 0 auto var(--space-xl);
-            line-height: 1.7;
-            font-weight: 300;
-        }
-
-        /* Features */
-        .hero-features {
-            display: flex;
-            justify-content: center;
-            gap: var(--space-xl);
-            flex-wrap: wrap;
-            margin-bottom: var(--space-2xl);
-        }
-
-        .hero-feature {
-            display: flex;
-            align-items: center;
-            gap: var(--space-sm);
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            padding: var(--space-sm) var(--space-md);
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: var(--radius-full);
-            backdrop-filter: blur(10px);
-        }
-
-        .hero-feature svg {
-            color: var(--accent-primary);
-            width: 18px;
-            height: 18px;
-        }
-
-        /* CTA Buttons */
-        .hero-cta {
-            display: flex;
-            gap: var(--space-md);
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-bottom: var(--space-3xl);
-        }
-
-        .btn-glow {
-            position: relative;
-        }
-
-        .btn-glow::before {
-            content: '';
-            position: absolute;
-            inset: -2px;
-            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-            border-radius: calc(var(--radius-md) + 2px);
-            z-index: -1;
-            opacity: 0;
-            transition: opacity var(--transition-normal);
-            filter: blur(10px);
-        }
-
-        .btn-glow:hover::before {
-            opacity: 0.7;
-        }
-
-        /* Scroll Indicator */
-        .scroll-indicator {
-            position: absolute;
-            bottom: 40px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: var(--space-sm);
-            color: var(--text-muted);
-            font-size: 0.875rem;
-            animation: scroll-indicator 2s ease-in-out infinite;
-            cursor: pointer;
-        }
-
-        .scroll-indicator svg {
-            width: 24px;
-            height: 24px;
-        }
-
-        /* ===== Stats Section ===== */
-        .stats-section {
-            padding: var(--space-3xl) 0;
-            background: linear-gradient(180deg, transparent 0%, rgba(201, 165, 92, 0.03) 50%, transparent 100%);
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: var(--space-xl);
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .stat-item {
-            text-align: center;
-            padding: var(--space-xl);
-        }
-
-        .stat-number {
-            font-size: 3rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            line-height: 1;
-            margin-bottom: var(--space-sm);
-        }
-
-        .stat-label {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-        }
-
-        /* ===== Religions Section ===== */
-        .religions-section {
-            padding: var(--space-3xl) 0;
-            position: relative;
-            background: linear-gradient(180deg, 
-                transparent 0%, 
-                rgba(201, 165, 92, 0.02) 20%,
-                rgba(201, 165, 92, 0.05) 50%,
-                rgba(201, 165, 92, 0.02) 80%,
-                transparent 100%);
-        }
-
-        [data-theme="light"] .religions-section {
-            background: linear-gradient(180deg, 
-                transparent 0%, 
-                rgba(139, 105, 20, 0.03) 20%,
-                rgba(139, 105, 20, 0.06) 50%,
-                rgba(139, 105, 20, 0.03) 80%,
-                transparent 100%);
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: var(--space-3xl);
-        }
-
-        .section-title {
-            font-size: clamp(2rem, 5vw, 3rem);
-            margin-bottom: var(--space-md);
-        }
-
-        .section-subtitle {
-            color: var(--text-secondary);
-            font-size: 1.1rem;
-            max-width: 500px;
-            margin: 0 auto;
-        }
-
-        .religions-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: var(--space-xl);
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        /* Enhanced Religion Cards with 3D Tilt Effect */
-        .religion-card {
-            position: relative;
-            background: linear-gradient(145deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
-            background-size: cover;
-            background-position: center;
-            border-radius: var(--radius-xl);
-            border: 1px solid var(--border-color);
-            padding: var(--space-2xl);
-            text-align: center;
-            transition: all var(--transition-normal);
-            overflow: hidden;
-            cursor: pointer;
-            transform-style: preserve-3d;
-            perspective: 1000px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-            will-change: transform;
-        }
-
-        /* Religion-specific card backgrounds */
-        .religion-card[data-religion="islam"] {
-            background-image: url('assets/images/cards/islam-card.svg');
-        }
-
-        .religion-card[data-religion="christianity"] {
-            background-image: url('assets/images/cards/christianity-card.svg');
-        }
-
-        .religion-card[data-religion="hinduism"] {
-            background-image: url('assets/images/cards/hinduism-card.svg');
-        }
-
-        .religion-card[data-religion="judaism"] {
-            background-image: url('assets/images/cards/judaism-card.svg');
-        }
-
-        .religion-card[data-religion="sikhism"] {
-            background-image: url('assets/images/cards/sikhism-card.svg');
-        }
-
-        .religion-card[data-religion="buddhism"] {
-            background-image: url('assets/images/cards/buddhism-card.svg');
-        }
-
-        /* Overlay for better text readability on SVG backgrounds */
-        .religion-card .card-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(180deg, 
-                rgba(13, 17, 23, 0.7) 0%, 
-                rgba(13, 17, 23, 0.85) 50%,
-                rgba(13, 17, 23, 0.9) 100%);
-            border-radius: var(--radius-xl);
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        [data-theme="light"] .religion-card .card-overlay {
-            background: linear-gradient(180deg, 
-                rgba(255, 255, 255, 0.75) 0%, 
-                rgba(255, 255, 255, 0.9) 50%,
-                rgba(255, 255, 255, 0.95) 100%);
-        }
-
-        /* Ensure content stays above overlay */
-        .religion-card > *:not(.card-overlay):not(.card-glow) {
-            position: relative;
-            z-index: 1;
-        }
-
-        [data-theme="light"] .religion-card {
-            background: linear-gradient(145deg, #ffffff 0%, #f5f5f5 100%);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-        }
-
-        /* Light mode specific backgrounds */
-        [data-theme="light"] .religion-card[data-religion="islam"],
-        [data-theme="light"] .religion-card[data-religion="christianity"],
-        [data-theme="light"] .religion-card[data-religion="hinduism"],
-        [data-theme="light"] .religion-card[data-religion="judaism"],
-        [data-theme="light"] .religion-card[data-religion="sikhism"],
-        [data-theme="light"] .religion-card[data-religion="buddhism"] {
-            background-size: cover;
-            background-position: center;
-        }
-
-        /* Gradient border on hover using pseudo-element */
-        .religion-card::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: var(--radius-xl);
-            padding: 2px;
-            background: linear-gradient(135deg, var(--religion-color, var(--accent-primary)), transparent 50%);
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            opacity: 0;
-            transition: opacity var(--transition-normal);
-        }
-
-        .religion-card:hover::before {
-            opacity: 1;
-        }
-
-        /* Top accent line */
-        .religion-card::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, var(--religion-color, var(--accent-primary)), transparent);
-            opacity: 0.6;
-            transition: all var(--transition-normal);
-        }
-
-        .religion-card:hover::after {
-            opacity: 1;
-            height: 4px;
-            background: linear-gradient(90deg, var(--religion-color, var(--accent-primary)), var(--religion-color, var(--accent-primary)) 50%, transparent);
-        }
-
-        /* Radial gradient hover effect */
-        .religion-card .card-glow {
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), 
-                rgba(255, 255, 255, 0.1) 0%, transparent 50%);
-            opacity: 0;
-            transition: opacity var(--transition-normal);
-            pointer-events: none;
-            border-radius: var(--radius-xl);
-        }
-
-        .religion-card:hover .card-glow {
-            opacity: 1;
-        }
-
-        .religion-card:hover {
-            border-color: var(--religion-color, var(--accent-primary));
-            box-shadow: 
-                0 20px 40px rgba(0, 0, 0, 0.3),
-                0 0 60px var(--religion-glow, var(--accent-glow));
-        }
-
-        [data-theme="light"] .religion-card:hover {
-            box-shadow: 
-                0 20px 40px rgba(0, 0, 0, 0.12),
-                0 0 60px var(--religion-glow, var(--accent-glow));
-        }
-
-        /* 3D Tilt Effect Classes */
-        .religion-card.tilting {
-            transition: transform 0.1s ease-out;
-        }
-
-        /* Glow Effects for Each Religion */
-        .religion-card[data-religion="islam"]:hover {
-            box-shadow: 
-                0 20px 40px rgba(0, 0, 0, 0.3),
-                0 0 60px rgba(27, 138, 90, 0.4),
-                inset 0 1px 0 rgba(255, 255, 255, 0.1);
-        }
-
-        .religion-card[data-religion="christianity"]:hover {
-            box-shadow: 
-                0 20px 40px rgba(0, 0, 0, 0.3),
-                0 0 60px rgba(74, 144, 226, 0.4),
-                inset 0 1px 0 rgba(255, 255, 255, 0.1);
-        }
-
-        .religion-card[data-religion="hinduism"]:hover {
-            box-shadow: 
-                0 20px 40px rgba(0, 0, 0, 0.3),
-                0 0 60px rgba(255, 107, 53, 0.4),
-                inset 0 1px 0 rgba(255, 255, 255, 0.1);
-        }
-
-        .religion-card[data-religion="judaism"]:hover {
-            box-shadow: 
-                0 20px 40px rgba(0, 0, 0, 0.3),
-                0 0 60px rgba(123, 104, 238, 0.4),
-                inset 0 1px 0 rgba(255, 255, 255, 0.1);
-        }
-
-        .religion-card[data-religion="sikhism"]:hover {
-            box-shadow: 
-                0 20px 40px rgba(0, 0, 0, 0.3),
-                0 0 60px rgba(255, 140, 0, 0.4),
-                inset 0 1px 0 rgba(255, 255, 255, 0.1);
-        }
-
-        .religion-card[data-religion="buddhism"]:hover {
-            box-shadow: 
-                0 20px 40px rgba(0, 0, 0, 0.3),
-                0 0 60px rgba(212, 175, 55, 0.4),
-                inset 0 1px 0 rgba(255, 255, 255, 0.1);
-        }
-
-        [data-theme="light"] .religion-card[data-religion="islam"]:hover {
-            box-shadow: 
-                0 20px 40px rgba(0, 0, 0, 0.12),
-                0 0 60px rgba(27, 138, 90, 0.3),
-                inset 0 1px 0 rgba(255, 255, 255, 0.5);
-        }
-
-        [data-theme="light"] .religion-card[data-religion="christianity"]:hover {
-            box-shadow: 
-                0 20px 40px rgba(0, 0, 0, 0.12),
-                0 0 60px rgba(74, 144, 226, 0.3),
-                inset 0 1px 0 rgba(255, 255, 255, 0.5);
-        }
-
-        [data-theme="light"] .religion-card[data-religion="hinduism"]:hover {
-            box-shadow: 
-                0 20px 40px rgba(0, 0, 0, 0.12),
-                0 0 60px rgba(255, 107, 53, 0.3),
-                inset 0 1px 0 rgba(255, 255, 255, 0.5);
-        }
-
-        [data-theme="light"] .religion-card[data-religion="judaism"]:hover {
-            box-shadow: 
-                0 20px 40px rgba(0, 0, 0, 0.12),
-                0 0 60px rgba(123, 104, 238, 0.3),
-                inset 0 1px 0 rgba(255, 255, 255, 0.5);
-        }
-
-        [data-theme="light"] .religion-card[data-religion="sikhism"]:hover {
-            box-shadow: 
-                0 20px 40px rgba(0, 0, 0, 0.12),
-                0 0 60px rgba(255, 140, 0, 0.3),
-                inset 0 1px 0 rgba(255, 255, 255, 0.5);
-        }
-
-        [data-theme="light"] .religion-card[data-religion="buddhism"]:hover {
-            box-shadow: 
-                0 20px 40px rgba(0, 0, 0, 0.12),
-                0 0 60px rgba(212, 175, 55, 0.3),
-                inset 0 1px 0 rgba(255, 255, 255, 0.5);
-        }
-
-        /* Religion Colors */
-        .religion-card[data-religion="islam"] {
-            --religion-color: var(--islam-primary);
-            --religion-glow: rgba(27, 138, 90, 0.2);
-        }
-
-        .religion-card[data-religion="christianity"] {
-            --religion-color: var(--christianity-primary);
-            --religion-glow: rgba(74, 144, 226, 0.2);
-        }
-
-        .religion-card[data-religion="hinduism"] {
-            --religion-color: var(--hinduism-primary);
-            --religion-glow: rgba(255, 107, 53, 0.2);
-        }
-
-        .religion-card[data-religion="judaism"] {
-            --religion-color: var(--judaism-primary);
-            --religion-glow: rgba(123, 104, 238, 0.2);
-        }
-
-        .religion-card[data-religion="sikhism"] {
-            --religion-color: var(--sikhism-primary);
-            --religion-glow: rgba(255, 140, 0, 0.2);
-        }
-
-        .religion-card[data-religion="buddhism"] {
-            --religion-color: var(--buddhism-primary);
-            --religion-glow: rgba(212, 175, 55, 0.2);
-        }
-
-        .religion-icon-wrapper {
-            width: 100px;
-            height: 100px;
-            margin: 0 auto var(--space-lg);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(145deg, 
-                rgba(255, 255, 255, 0.1) 0%, 
-                rgba(255, 255, 255, 0.02) 100%);
-            border-radius: var(--radius-full);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            position: relative;
-            transition: all var(--transition-normal);
-            box-shadow: 
-                0 8px 32px rgba(0, 0, 0, 0.2),
-                inset 0 1px 0 rgba(255, 255, 255, 0.1);
-            overflow: hidden;
-        }
-
-        .religion-icon-wrapper::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle at 30% 30%, 
-                var(--religion-color, var(--accent-primary)) 0%, 
-                transparent 70%);
-            opacity: 0.15;
-            transition: opacity var(--transition-normal);
-        }
-
-        [data-theme="light"] .religion-icon-wrapper {
-            background: linear-gradient(145deg, 
-                rgba(255, 255, 255, 0.9) 0%, 
-                rgba(245, 245, 245, 0.8) 100%);
-            border: 1px solid rgba(0, 0, 0, 0.08);
-            box-shadow: 
-                0 8px 32px rgba(0, 0, 0, 0.08),
-                inset 0 1px 0 rgba(255, 255, 255, 0.8);
-        }
-
-        .religion-card:hover .religion-icon-wrapper {
-            transform: scale(1.08);
-            border-color: var(--religion-color, var(--accent-primary));
-            box-shadow: 
-                0 12px 40px rgba(0, 0, 0, 0.25),
-                0 0 40px var(--religion-glow, var(--accent-glow)),
-                inset 0 1px 0 rgba(255, 255, 255, 0.2);
-        }
-
-        .religion-card:hover .religion-icon-wrapper::before {
-            opacity: 0.25;
-        }
-
-        .religion-icon-svg {
-            width: 56px;
-            height: 56px;
-            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
-            transition: all var(--transition-normal);
-            position: relative;
-            z-index: 1;
-        }
-
-        .religion-card:hover .religion-icon-svg {
-            transform: scale(1.1);
-            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4));
-        }
-
-        /* Religion-specific icon wrapper gradients */
-        .religion-card[data-religion="islam"] .religion-icon-wrapper {
-            background: linear-gradient(145deg, 
-                rgba(27, 138, 90, 0.15) 0%, 
-                rgba(27, 138, 90, 0.05) 100%);
-            border-color: rgba(27, 138, 90, 0.3);
-        }
-
-        .religion-card[data-religion="christianity"] .religion-icon-wrapper {
-            background: linear-gradient(145deg, 
-                rgba(212, 175, 55, 0.15) 0%, 
-                rgba(212, 175, 55, 0.05) 100%);
-            border-color: rgba(212, 175, 55, 0.3);
-        }
-
-        .religion-card[data-religion="hinduism"] .religion-icon-wrapper {
-            background: linear-gradient(145deg, 
-                rgba(255, 140, 0, 0.15) 0%, 
-                rgba(255, 107, 53, 0.05) 100%);
-            border-color: rgba(255, 140, 0, 0.3);
-        }
-
-        .religion-card[data-religion="judaism"] .religion-icon-wrapper {
-            background: linear-gradient(145deg, 
-                rgba(123, 104, 238, 0.15) 0%, 
-                rgba(74, 144, 226, 0.05) 100%);
-            border-color: rgba(123, 104, 238, 0.3);
-        }
-
-        .religion-card[data-religion="sikhism"] .religion-icon-wrapper {
-            background: linear-gradient(145deg, 
-                rgba(255, 140, 0, 0.15) 0%, 
-                rgba(74, 144, 226, 0.05) 100%);
-            border-color: rgba(255, 140, 0, 0.3);
-        }
-
-        .religion-card[data-religion="buddhism"] .religion-icon-wrapper {
-            background: linear-gradient(145deg, 
-                rgba(212, 175, 55, 0.15) 0%, 
-                rgba(139, 105, 20, 0.05) 100%);
-            border-color: rgba(212, 175, 55, 0.3);
-        }
-
-        [data-theme="light"] .religion-card[data-religion="islam"] .religion-icon-wrapper {
-            background: linear-gradient(145deg, 
-                rgba(27, 138, 90, 0.1) 0%, 
-                rgba(27, 138, 90, 0.02) 100%);
-        }
-
-        [data-theme="light"] .religion-card[data-religion="christianity"] .religion-icon-wrapper {
-            background: linear-gradient(145deg, 
-                rgba(212, 175, 55, 0.1) 0%, 
-                rgba(212, 175, 55, 0.02) 100%);
-        }
-
-        [data-theme="light"] .religion-card[data-religion="hinduism"] .religion-icon-wrapper {
-            background: linear-gradient(145deg, 
-                rgba(255, 140, 0, 0.1) 0%, 
-                rgba(255, 107, 53, 0.02) 100%);
-        }
-
-        [data-theme="light"] .religion-card[data-religion="judaism"] .religion-icon-wrapper {
-            background: linear-gradient(145deg, 
-                rgba(123, 104, 238, 0.1) 0%, 
-                rgba(74, 144, 226, 0.02) 100%);
-        }
-
-        [data-theme="light"] .religion-card[data-religion="sikhism"] .religion-icon-wrapper {
-            background: linear-gradient(145deg, 
-                rgba(255, 140, 0, 0.1) 0%, 
-                rgba(74, 144, 226, 0.02) 100%);
-        }
-
-        [data-theme="light"] .religion-card[data-religion="buddhism"] .religion-icon-wrapper {
-            background: linear-gradient(145deg, 
-                rgba(212, 175, 55, 0.1) 0%, 
-                rgba(139, 105, 20, 0.02) 100%);
-        }
-
-        .religion-name {
-            font-size: 1.6rem;
-            font-weight: 600;
-            margin-bottom: var(--space-xs);
-            color: var(--text-primary);
-            letter-spacing: -0.02em;
-            position: relative;
-            display: inline-block;
-        }
-
-        .religion-name::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 0;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, var(--religion-color, var(--accent-primary)), transparent);
-            transition: width var(--transition-normal);
-        }
-
-        .religion-card:hover .religion-name::after {
-            width: 60%;
-        }
-
-        [data-theme="light"] .religion-name {
-            color: #1a1a1a;
-        }
-
-        .religion-book {
-            color: var(--religion-color, var(--accent-primary));
-            font-size: 0.95rem;
-            font-weight: 500;
-            margin-bottom: var(--space-sm);
-            letter-spacing: 0.02em;
-            text-transform: uppercase;
-            opacity: 0.9;
-        }
-
-        .religion-desc {
-            color: var(--text-secondary);
-            font-size: 0.875rem;
-            line-height: 1.6;
-            font-weight: 400;
-        }
-
-        [data-theme="light"] .religion-desc {
-            color: #666;
-        }
-
-        .religion-arrow {
-            position: absolute;
-            bottom: var(--space-lg);
-            right: var(--space-lg);
-            opacity: 0;
-            transform: translateX(-10px);
-            transition: all var(--transition-fast);
-            color: var(--religion-color, var(--accent-primary));
-            background: var(--bg-secondary);
-            width: 32px;
-            height: 32px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-        }
-
-        [data-theme="light"] .religion-arrow {
-            background: #fff;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-        }
-
-        .religion-card:hover .religion-arrow {
-            opacity: 1;
-            transform: translateX(0);
-        }
-
-        /* ===== Featured Verse Section ===== */
-        .featured-section {
-            padding: var(--space-3xl) 0;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .featured-bg {
-            position: absolute;
-            inset: 0;
-            background: 
-                radial-gradient(ellipse at 30% 50%, rgba(201, 165, 92, 0.08) 0%, transparent 50%),
-                radial-gradient(ellipse at 70% 50%, rgba(123, 104, 238, 0.05) 0%, transparent 50%);
-            z-index: -1;
-        }
-
-        /* Modern Quote of the Day - Glass Morphism Card */
-        .featured-card {
-            max-width: 800px;
-            margin: 0 auto;
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px) saturate(180%);
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
-            border: 1px solid var(--glass-border);
-            border-radius: var(--radius-xl);
-            padding: var(--space-3xl);
-            text-align: center;
-            position: relative;
-            box-shadow: 
-                var(--glass-shadow),
-                inset 0 1px 0 rgba(255, 255, 255, 0.1);
-            transition: all var(--transition-normal);
-        }
-
-        [data-theme="light"] .featured-card {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            box-shadow: 
-                var(--glass-shadow),
-                inset 0 1px 0 rgba(255, 255, 255, 0.8);
-        }
-
-        .featured-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 
-                0 12px 40px rgba(0, 0, 0, 0.4),
-                0 0 60px rgba(201, 165, 92, 0.1),
-                inset 0 1px 0 rgba(255, 255, 255, 0.15);
-        }
-
-        [data-theme="light"] .featured-card:hover {
-            box-shadow: 
-                0 12px 40px rgba(0, 0, 0, 0.15),
-                0 0 60px rgba(201, 165, 92, 0.15),
-                inset 0 1px 0 rgba(255, 255, 255, 0.9);
-        }
-
-        /* Animated Quotation Marks */
-        .featured-card::before,
-        .featured-card::after {
-            content: '"';
-            position: absolute;
-            font-family: 'Playfair Display', serif;
-            font-size: 8rem;
-            color: var(--accent-primary);
-            opacity: 0.1;
-            line-height: 1;
-            pointer-events: none;
-            animation: quote-pulse 4s ease-in-out infinite;
-        }
-
-        .featured-card::before {
-            top: 20px;
-            left: 30px;
-            animation-delay: 0s;
-        }
-
-        .featured-card::after {
-            bottom: 20px;
-            right: 30px;
-            transform: rotate(180deg);
-            animation-delay: 2s;
-        }
-
-        @keyframes quote-pulse {
-            0%, 100% {
-                opacity: 0.05;
-                transform: scale(1);
-            }
-            50% {
-                opacity: 0.15;
-                transform: scale(1.1);
-            }
-        }
-
-        .featured-label {
-            display: inline-flex;
-            align-items: center;
-            gap: var(--space-sm);
-            color: var(--accent-primary);
-            font-size: 0.875rem;
-            font-weight: 500;
-            margin-bottom: var(--space-xl);
-            padding: var(--space-sm) var(--space-md);
-            background: rgba(201, 165, 92, 0.1);
-            border: 1px solid rgba(201, 165, 92, 0.2);
-            border-radius: var(--radius-full);
-            backdrop-filter: blur(10px);
-            transition: all var(--transition-fast);
-        }
-
-        .featured-card:hover .featured-label {
-            background: rgba(201, 165, 92, 0.15);
-            border-color: rgba(201, 165, 92, 0.3);
-            transform: translateY(-2px);
-        }
-
-        .featured-verse {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(1.25rem, 3vw, 1.75rem);
-            font-style: italic;
-            line-height: 1.9;
-            color: var(--text-primary);
-            margin-bottom: var(--space-lg);
-            position: relative;
-            z-index: 1;
-            letter-spacing: 0.01em;
-        }
-
-        .featured-source {
-            color: var(--accent-primary);
-            font-size: 0.95rem;
-            font-weight: 500;
-            position: relative;
-            display: inline-block;
-            padding: var(--space-sm) var(--space-md);
-            background: rgba(201, 165, 92, 0.05);
-            border-radius: var(--radius-md);
-            border: 1px solid rgba(201, 165, 92, 0.1);
-            transition: all var(--transition-fast);
-        }
-
-        .featured-card:hover .featured-source {
-            background: rgba(201, 165, 92, 0.1);
-            border-color: rgba(201, 165, 92, 0.2);
-        }
-
-        .featured-actions {
-            display: flex;
-            justify-content: center;
-            gap: var(--space-md);
-            margin-top: var(--space-xl);
-        }
-
-        .featured-actions .btn {
-            transition: all var(--transition-fast);
-        }
-
-        .featured-actions .btn:hover {
-            transform: translateY(-2px);
-        }
-
-        /* ===== Footer ===== */
-        .footer {
-            padding: var(--space-3xl) 0 var(--space-2xl);
-            border-top: 1px solid var(--border-color);
-            margin-top: var(--space-3xl);
-        }
-
-        .footer-content {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr 1fr;
-            gap: var(--space-2xl);
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 var(--space-lg);
-        }
-
-        .footer-brand {
-            max-width: 300px;
-        }
-
-        .footer-logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, var(--accent-primary), #fff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: var(--space-md);
-            display: inline-block;
-        }
-
-        .footer-desc {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            line-height: 1.7;
-        }
-
-        .footer-title {
-            font-size: 1rem;
-            font-weight: 600;
-            margin-bottom: var(--space-md);
-            color: var(--text-primary);
-        }
-
-        .footer-links {
-            list-style: none;
-        }
-
-        .footer-links li {
-            margin-bottom: var(--space-sm);
-        }
-
-        .footer-links a {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            transition: color var(--transition-fast);
-        }
-
-        .footer-links a:hover {
-            color: var(--accent-primary);
-        }
-
-        .footer-bottom {
-            text-align: center;
-            padding-top: var(--space-2xl);
-            margin-top: var(--space-2xl);
-            border-top: 1px solid var(--border-color);
-        }
-
-        .footer-bottom p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        /* ===== Mobile Preview Mode ===== */
-        [data-preview="mobile"] {
-            background: var(--bg-secondary);
-        }
-        
-        [data-preview="mobile"] body {
-            max-width: 375px;
-            margin: 0 auto;
-            border-left: 1px solid var(--border-color);
-            border-right: 1px solid var(--border-color);
-            min-height: 100vh;
-            box-shadow: 0 0 60px rgba(0, 0, 0, 0.5);
-        }
-        
-        [data-preview="mobile"] .hero {
-            min-height: auto;
-            padding: var(--space-xl) var(--space-md);
-        }
-        
-        [data-preview="mobile"] .hero-icon {
-            font-size: 3rem;
-        }
-        
-        [data-preview="mobile"] .hero-features {
-            flex-direction: column;
-            align-items: center;
-            gap: var(--space-md);
-        }
-        
-        [data-preview="mobile"] .hero-cta {
-            flex-direction: column;
-            width: 100%;
-            max-width: 280px;
-        }
-        
-        [data-preview="mobile"] .hero-cta .btn {
-            width: 100%;
-            justify-content: center;
-        }
-        
-        [data-preview="mobile"] .religions-grid {
-            grid-template-columns: 1fr;
-            max-width: 320px;
-            margin: 0 auto;
-        }
-        
-        [data-preview="mobile"] .stats-grid {
-            grid-template-columns: repeat(2, 1fr);
-            gap: var(--space-md);
-        }
-        
-        [data-preview="mobile"] .stat-number {
-            font-size: 2rem;
-        }
-        
-        [data-preview="mobile"] .featured-card {
-            padding: var(--space-xl);
-            margin: 0 var(--space-md);
-        }
-        
-        [data-preview="mobile"] .footer-content {
-            grid-template-columns: 1fr;
-            text-align: center;
-        }
-        
-        [data-preview="mobile"] .footer-brand {
-            max-width: 100%;
-        }
-        
-        [data-preview="mobile"] .scroll-indicator {
-            display: none;
-        }
-        
-        /* Device frame styling for mobile preview */
-        [data-preview="mobile"]::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 375px;
-            height: 100vh;
-            border: 12px solid var(--bg-hover);
-            border-radius: 40px;
-            pointer-events: none;
-            z-index: 9999;
-            box-shadow: 
-                inset 0 0 0 2px var(--border-color),
-                0 0 0 100vmax var(--bg-secondary);
-        }
-        
-        [data-preview="mobile"] .theme-toggle,
-        [data-preview="mobile"] .view-toggle {
-            position: fixed !important;
-            right: calc(50% - 140px) !important;
-        }
-        
-        [data-preview="mobile"] .view-toggle {
-            right: calc(50% - 80px) !important;
-        }
-        
-        /* ===== Skeleton Loading Animation ===== */
-        .skeleton {
-            background: linear-gradient(
-                90deg,
-                var(--bg-secondary) 25%,
-                var(--bg-hover) 50%,
-                var(--bg-secondary) 75%
-            );
-            background-size: 200% 100%;
-            animation: skeleton-loading 1.5s ease-in-out infinite;
-            border-radius: var(--radius-md);
-        }
-
-        @keyframes skeleton-loading {
-            0% {
-                background-position: 200% 0;
-            }
-            100% {
-                background-position: -200% 0;
-            }
-        }
-
-        .skeleton-text {
-            height: 1em;
-            margin-bottom: 0.5em;
-        }
-
-        .skeleton-text:last-child {
-            width: 80%;
-        }
-
-        .skeleton-card {
-            height: 300px;
-            width: 100%;
-        }
-
-        .skeleton-icon {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            margin: 0 auto var(--space-lg);
-        }
-
-        /* Loading State for Content */
-        .loading-skeleton {
-            pointer-events: none;
-        }
-
-        .loading-skeleton .religion-card {
-            opacity: 0.7;
-        }
-
-        /* ===== Responsive Design ===== */
-        @media (max-width: 1024px) {
-            .religions-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .stats-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .footer-content {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 768px) {
-            .hero {
-                min-height: auto;
-                padding: var(--space-2xl) var(--space-md);
-            }
-
-            .hero-features {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .hero-cta {
-                flex-direction: column;
-                width: 100%;
-                max-width: 300px;
-            }
-
-            .hero-cta .btn {
-                width: 100%;
-                justify-content: center;
-            }
-
-            .scroll-indicator {
-                display: none;
-            }
-
-            .religions-grid {
-                grid-template-columns: 1fr;
-                max-width: 400px;
-            }
-
-            .stats-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: var(--space-md);
-            }
-
-            .stat-number {
-                font-size: 2rem;
-            }
-
-            .featured-card {
-                padding: var(--space-xl);
-                margin: 0 var(--space-md);
-            }
-
-            .footer-content {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-
-            .footer-brand {
-                max-width: 100%;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .religion-icon-wrapper {
-                width: 80px;
-                height: 80px;
-            }
-
-            .religion-icon-svg {
-                width: 44px;
-                height: 44px;
-            }
-
-            .stats-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            /* Aurora blobs responsive */
-            .aurora-blob-1 {
-                width: 300px;
-                height: 300px;
-            }
-
-            .aurora-blob-2 {
-                width: 250px;
-                height: 250px;
-            }
-
-            .aurora-blob-3 {
-                width: 200px;
-                height: 200px;
-            }
-
-            .aurora-blob-4 {
-                width: 175px;
-                height: 175px;
-            }
-
-            /* Quote card responsive */
-            .featured-card::before,
-            .featured-card::after {
-                font-size: 4rem;
-            }
-
-            .featured-card::before {
-                top: 10px;
-                left: 15px;
-            }
-
-            .featured-card::after {
-                bottom: 10px;
-                right: 15px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="css/global.css?v=2.1.0">
+    <link rel="stylesheet" href="css/animations.css?v=2.1.0">
+    <link rel="stylesheet" href="css/reader-shell.css?v=2.1.0">
+    <link rel="stylesheet" href="css/home.css?v=2.1.0">
 </head>
 
 <body>
-    <!-- Theme Toggle -->
-    <button class="btn btn-icon btn-secondary theme-toggle" id="theme-toggle" title="Toggle Theme"
-        style="position: fixed; top: var(--space-lg); right: var(--space-lg); z-index: 100;">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" id="theme-icon-dark">
-            <path
-                d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z" />
-        </svg>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" id="theme-icon-light" style="display:none">
-            <path
-                d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z" />
-        </svg>
-    </button>
+    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
 
-    <!-- View Toggle (Desktop/Mobile) -->
-    <button class="btn btn-icon btn-secondary view-toggle" id="view-toggle" title="Toggle Mobile/Desktop View"
-        style="position: fixed; top: var(--space-lg); right: calc(var(--space-lg) + 60px); z-index: 100;">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" id="view-icon-desktop">
-            <path d="M20 18c1.1 0 1.99-.9 1.99-2L22 5c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2H0c0 1.1.9 2 2 2h20c1.1 0 2-.9 2-2h-4zM4 5h16v11H4V5z"/>
-        </svg>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" id="view-icon-mobile" style="display:none">
-            <path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/>
-        </svg>
-    </button>
+    <header class="nav-header">
+        <div class="container nav-content">
+            <a href="index.html" class="nav-logo" aria-label="HoliBooks Home">
+                <svg class="nav-logo-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                    aria-hidden="true">
+                    <path d="M2 5.5C5.5 4 9.5 4.5 12 6.5C14.5 4.5 18.5 4 22 5.5V19.5C18.5 18 14.5 18.5 12 20.5C9.5 18.5 5.5 18 2 19.5V5.5Z"
+                        stroke-linejoin="round" />
+                    <path d="M12 6.5V20.5" />
+                </svg>
+                <span>HoliBooks</span>
+            </a>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-bg"></div>
-        
-        <!-- Aurora Background -->
-        <div class="aurora-bg" id="aurora">
-            <div class="aurora-blob aurora-blob-1"></div>
-            <div class="aurora-blob aurora-blob-2"></div>
-            <div class="aurora-blob aurora-blob-3"></div>
-            <div class="aurora-blob aurora-blob-4"></div>
-            <div class="aurora-mesh"></div>
-        </div>
-        
-        <!-- Particle Background -->
-        <div class="particles-bg" id="particles"></div>
-        
-        <div class="hero-content">
-            <div class="hero-icon-wrapper reveal-scale">
-                <div class="hero-icon-glow"></div>
-                <div class="hero-icon">📖</div>
-            </div>
+            <nav aria-label="Scripture editions">
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link active" aria-current="page">Catalog</a></li>
+                    <li><a href="religions/islam/quran.html" class="nav-link">Quran</a></li>
+                    <li><a href="religions/christianity/bible.html" class="nav-link">Bible</a></li>
+                    <li><a href="religions/hinduism/gita.html" class="nav-link">Gita</a></li>
+                    <li><a href="religions/judaism/torah.html" class="nav-link">Torah</a></li>
+                    <li><a href="religions/sikhism/gurbani.html" class="nav-link">Gurbani</a></li>
+                    <li><a href="religions/buddhism/tripitaka.html" class="nav-link">Dhammapada</a></li>
+                </ul>
+            </nav>
 
-            <h1 class="hero-title reveal">
-                <span class="gradient-text">HoliBooks</span>
-            </h1>
-
-            <p class="hero-subtitle reveal">
-                Explore sacred texts from the world's major religions. Read in multiple languages, 
-                listen to audio recitations, and deepen your understanding of spiritual wisdom.
-            </p>
-
-            <div class="hero-features stagger-children">
-                <div class="hero-feature">
-                    <svg viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v2.01h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/>
+            <div class="nav-actions">
+                <button type="button" class="nav-search-btn" data-open-search aria-label="Open global verse search">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="M21 21l-4.35-4.35"></path>
                     </svg>
-                    <span>100+ Languages</span>
-                </div>
-                <div class="hero-feature">
-                    <svg viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
-                    </svg>
-                    <span>Audio Recitations</span>
-                </div>
-                <div class="hero-feature">
-                    <svg viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/>
-                    </svg>
-                    <span>6 Major Religions</span>
-                </div>
-            </div>
+                    <span>Search</span>
+                    <kbd>/</kbd>
+                </button>
 
-            <div class="hero-cta reveal">
-                <a href="#religions" class="btn btn-primary btn-glow btn-ripple">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
-                    </svg>
-                    Explore Texts
-                </a>
-                <a href="religions/islam/quran.html" class="btn btn-secondary btn-ripple">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M8 5v14l11-7z"/>
-                    </svg>
-                    Start Reading
-                </a>
-            </div>
-        </div>
-
-        <div class="scroll-indicator" onclick="document.getElementById('stats').scrollIntoView({behavior: 'smooth'})">
-            <span>Scroll to explore</span>
-            <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
-            </svg>
-        </div>
-    </section>
-
-    <!-- Stats Section -->
-    <section class="stats-section" id="stats">
-        <div class="container">
-            <div class="stats-grid stagger-children">
-                <div class="stat-item reveal">
-                    <div class="stat-number" data-target="6">0</div>
-                    <div class="stat-label">Sacred Texts</div>
-                </div>
-                <div class="stat-item reveal">
-                    <div class="stat-number" data-target="100">0</div>
-                    <div class="stat-label">Languages</div>
-                </div>
-                <div class="stat-item reveal">
-                    <div class="stat-number" data-target="6236">0</div>
-                    <div class="stat-label">Verses</div>
-                </div>
-                <div class="stat-item reveal">
-                    <div class="stat-number" data-target="24">0</div>
-                    <div class="stat-label">Hour Access</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Religions Section -->
-    <section class="religions-section" id="religions">
-        <div class="container">
-            <div class="section-header reveal">
-                <h2 class="section-title">Choose Your Path</h2>
-                <p class="section-subtitle">Select a religion to explore its sacred texts and discover timeless wisdom</p>
-            </div>
-
-            <div class="religions-grid">
-                <!-- Islam -->
-                <a href="religions/islam/quran.html" class="card religion-card" data-religion="islam" style="opacity: 1; visibility: visible;">
-                    <div class="card-overlay"></div>
-                    <div class="card-glow"></div>
-                    <div class="religion-icon-wrapper">
-                        <svg class="religion-icon-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="islamGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" style="stop-color:#1B8A5A"/>
-                                    <stop offset="50%" style="stop-color:#2ECC71"/>
-                                    <stop offset="100%" style="stop-color:#27AE60"/>
-                                </linearGradient>
-                                <filter id="islamGlow" x="-50%" y="-50%" width="200%" height="200%">
-                                    <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
-                                    <feMerge>
-                                        <feMergeNode in="coloredBlur"/>
-                                        <feMergeNode in="SourceGraphic"/>
-                                    </feMerge>
-                                </filter>
-                            </defs>
-                            <!-- Crescent Moon -->
-                            <path d="M46 18C46 18 42 14 36 14C26 14 18 22 18 32C18 42 26 50 36 50C42 50 46 46 46 46C42 52 34 56 26 54C16 52 10 42 12 32C14 22 24 16 34 18C38 19 42 21 46 18Z" 
-                                  fill="url(#islamGradient)" filter="url(#islamGlow)"/>
-                            <!-- Star -->
-                            <path d="M44 12L46 18L52 18L47 22L49 28L44 24L39 28L41 22L36 18L42 18L44 12Z" 
-                                  fill="url(#islamGradient)" filter="url(#islamGlow)"/>
-                        </svg>
-                    </div>
-                    <h3 class="religion-name">Islam</h3>
-                    <p class="religion-book">The Holy Quran</p>
-                    <p class="religion-desc">114 Surahs • 90+ Languages • Audio Recitations</p>
-                    <svg class="religion-arrow" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
-                    </svg>
-                </a>
-
-                <!-- Christianity -->
-                <a href="religions/christianity/bible.html" class="card religion-card" data-religion="christianity" style="opacity: 1; visibility: visible;">
-                    <div class="card-overlay"></div>
-                    <div class="card-glow"></div>
-                    <div class="religion-icon-wrapper">
-                        <svg class="religion-icon-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="christianGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" style="stop-color:#D4AF37"/>
-                                    <stop offset="50%" style="stop-color:#FFD700"/>
-                                    <stop offset="100%" style="stop-color:#B8860B"/>
-                                </linearGradient>
-                                <filter id="christianGlow" x="-50%" y="-50%" width="200%" height="200%">
-                                    <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
-                                    <feMerge>
-                                        <feMergeNode in="coloredBlur"/>
-                                        <feMergeNode in="SourceGraphic"/>
-                                    </feMerge>
-                                </filter>
-                            </defs>
-                            <!-- Cross -->
-                            <path d="M32 8V56M16 24H48" stroke="url(#christianGradient)" stroke-width="6" stroke-linecap="round" filter="url(#christianGlow)"/>
-                            <path d="M32 5V59M13 24H51" stroke="url(#christianGradient)" stroke-width="3" stroke-linecap="round" filter="url(#christianGlow)"/>
-                        </svg>
-                    </div>
-                    <h3 class="religion-name">Christianity</h3>
-                    <p class="religion-book">The Holy Bible</p>
-                    <p class="religion-desc">66 Books • 200+ Versions • Old & New Testament</p>
-                    <svg class="religion-arrow" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
-                    </svg>
-                </a>
-
-                <!-- Hinduism -->
-                <a href="religions/hinduism/gita.html" class="card religion-card" data-religion="hinduism" style="opacity: 1; visibility: visible;">
-                    <div class="card-overlay"></div>
-                    <div class="card-glow"></div>
-                    <div class="religion-icon-wrapper">
-                        <svg class="religion-icon-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="hinduGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" style="stop-color:#FF8C00"/>
-                                    <stop offset="50%" style="stop-color:#FF6B35"/>
-                                    <stop offset="100%" style="stop-color:#E65100"/>
-                                </linearGradient>
-                                <filter id="hinduGlow" x="-50%" y="-50%" width="200%" height="200%">
-                                    <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
-                                    <feMerge>
-                                        <feMergeNode in="coloredBlur"/>
-                                        <feMergeNode in="SourceGraphic"/>
-                                    </feMerge>
-                                </filter>
-                            </defs>
-                            <!-- Om Symbol -->
-                            <path d="M20 48C16 48 12 44 12 38C12 32 16 28 22 28C26 28 30 30 32 34C34 30 38 28 42 28C48 28 52 32 52 38C52 44 48 48 44 48" 
-                                  stroke="url(#hinduGradient)" stroke-width="4" stroke-linecap="round" fill="none" filter="url(#hinduGlow)"/>
-                            <path d="M32 34V20C32 16 28 14 24 16C22 17 20 20 20 24C20 28 24 30 28 28" 
-                                  stroke="url(#hinduGradient)" stroke-width="4" stroke-linecap="round" fill="none" filter="url(#hinduGlow)"/>
-                            <circle cx="32" cy="14" r="4" fill="url(#hinduGradient)" filter="url(#hinduGlow)"/>
-                            <path d="M36 44C38 44 40 42 40 40C40 38 38 36 36 36C34 36 32 38 32 40C32 42 34 44 36 44Z" 
-                                  fill="url(#hinduGradient)" filter="url(#hinduGlow)"/>
-                        </svg>
-                    </div>
-                    <h3 class="religion-name">Hinduism</h3>
-                    <p class="religion-book">Bhagavad Gita</p>
-                    <p class="religion-desc">18 Chapters • Sanskrit • Hindi • English</p>
-                    <svg class="religion-arrow" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
-                    </svg>
-                </a>
-
-                <!-- Judaism -->
-                <a href="religions/judaism/torah.html" class="card religion-card" data-religion="judaism" style="opacity: 1; visibility: visible;">
-                    <div class="card-overlay"></div>
-                    <div class="card-glow"></div>
-                    <div class="religion-icon-wrapper">
-                        <svg class="religion-icon-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="judaismGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" style="stop-color:#4A90E2"/>
-                                    <stop offset="50%" style="stop-color:#7B68EE"/>
-                                    <stop offset="100%" style="stop-color:#4169E1"/>
-                                </linearGradient>
-                                <filter id="judaismGlow" x="-50%" y="-50%" width="200%" height="200%">
-                                    <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
-                                    <feMerge>
-                                        <feMergeNode in="coloredBlur"/>
-                                        <feMergeNode in="SourceGraphic"/>
-                                    </feMerge>
-                                </filter>
-                            </defs>
-                            <!-- Star of David -->
-                            <path d="M32 8L38 20H50L40 28L44 40L32 32L20 40L24 28L14 20H26L32 8Z" 
-                                  stroke="url(#judaismGradient)" stroke-width="3" stroke-linejoin="round" fill="none" filter="url(#judaismGlow)"/>
-                            <path d="M32 8L38 20H50L40 28L44 40L32 32L20 40L24 28L14 20H26L32 8Z" 
-                                  fill="url(#judaismGradient)" opacity="0.2" filter="url(#judaismGlow)"/>
-                        </svg>
-                    </div>
-                    <h3 class="religion-name">Judaism</h3>
-                    <p class="religion-book">Torah / Tanakh</p>
-                    <p class="religion-desc">5 Books • Hebrew • English Translations</p>
-                    <svg class="religion-arrow" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
-                    </svg>
-                </a>
-
-                <!-- Sikhism -->
-                <a href="religions/sikhism/gurbani.html" class="card religion-card" data-religion="sikhism" style="opacity: 1; visibility: visible;">
-                    <div class="card-overlay"></div>
-                    <div class="card-glow"></div>
-                    <div class="religion-icon-wrapper">
-                        <svg class="religion-icon-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="sikhGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" style="stop-color:#FF8C00"/>
-                                    <stop offset="50%" style="stop-color:#4A90E2"/>
-                                    <stop offset="100%" style="stop-color:#FF6B35"/>
-                                </linearGradient>
-                                <filter id="sikhGlow" x="-50%" y="-50%" width="200%" height="200%">
-                                    <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
-                                    <feMerge>
-                                        <feMergeNode in="coloredBlur"/>
-                                        <feMergeNode in="SourceGraphic"/>
-                                    </feMerge>
-                                </filter>
-                            </defs>
-                            <!-- Khanda Symbol -->
-                            <!-- Center Chakkar (Circle) -->
-                            <circle cx="32" cy="32" r="10" stroke="url(#sikhGradient)" stroke-width="3" fill="none" filter="url(#sikhGlow)"/>
-                            <!-- Inner circle -->
-                            <circle cx="32" cy="32" r="6" stroke="url(#sikhGradient)" stroke-width="1.5" fill="none" opacity="0.6" filter="url(#sikhGlow)"/>
-                            <!-- Vertical sword -->
-                            <path d="M32 8V56" stroke="url(#sikhGradient)" stroke-width="4" stroke-linecap="round" filter="url(#sikhGlow)"/>
-                            <!-- Left sword -->
-                            <path d="M32 20L18 44" stroke="url(#sikhGradient)" stroke-width="3" stroke-linecap="round" filter="url(#sikhGlow)"/>
-                            <!-- Right sword -->
-                            <path d="M32 20L46 44" stroke="url(#sikhGradient)" stroke-width="3" stroke-linecap="round" filter="url(#sikhGlow)"/>
-                            <!-- Cross guard -->
-                            <path d="M24 36H40" stroke="url(#sikhGradient)" stroke-width="3" stroke-linecap="round" filter="url(#sikhGlow)"/>
-                        </svg>
-                    </div>
-                    <h3 class="religion-name">Sikhism</h3>
-                    <p class="religion-book">Guru Granth Sahib</p>
-                    <p class="religion-desc">1430 Pages • Gurmukhi • Punjabi • English</p>
-                    <svg class="religion-arrow" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
-                    </svg>
-                </a>
-
-                <!-- Buddhism -->
-                <a href="religions/buddhism/tripitaka.html" class="card religion-card" data-religion="buddhism" style="opacity: 1; visibility: visible;">
-                    <div class="card-overlay"></div>
-                    <div class="card-glow"></div>
-                    <div class="religion-icon-wrapper">
-                        <svg class="religion-icon-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="buddhaGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" style="stop-color:#D4AF37"/>
-                                    <stop offset="50%" style="stop-color:#8B6914"/>
-                                    <stop offset="100%" style="stop-color:#B8860B"/>
-                                </linearGradient>
-                                <filter id="buddhaGlow" x="-50%" y="-50%" width="200%" height="200%">
-                                    <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
-                                    <feMerge>
-                                        <feMergeNode in="coloredBlur"/>
-                                        <feMergeNode in="SourceGraphic"/>
-                                    </feMerge>
-                                </filter>
-                            </defs>
-                            <!-- Dharma Wheel -->
-                            <!-- Outer circle -->
-                            <circle cx="32" cy="32" r="24" stroke="url(#buddhaGradient)" stroke-width="3" fill="none" filter="url(#buddhaGlow)"/>
-                            <!-- Inner circle -->
-                            <circle cx="32" cy="32" r="6" stroke="url(#buddhaGradient)" stroke-width="2" fill="none" filter="url(#buddhaGlow)"/>
-                            <!-- Hub -->
-                            <circle cx="32" cy="32" r="3" fill="url(#buddhaGradient)" filter="url(#buddhaGlow)"/>
-                            <!-- Spokes -->
-                            <path d="M32 8V20M32 44V56M8 32H20M44 32H56M14 14L22 22M42 42L50 50M50 14L42 22M22 42L14 50" 
-                                  stroke="url(#buddhaGradient)" stroke-width="2.5" stroke-linecap="round" filter="url(#buddhaGlow)"/>
-                        </svg>
-                    </div>
-                    <h3 class="religion-name">Buddhism</h3>
-                    <p class="religion-book">Dhammapada</p>
-                    <p class="religion-desc">423 Verses • Pali • English Translations</p>
-                    <svg class="religion-arrow" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
-                    </svg>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Featured Verse Section -->
-    <section class="featured-section">
-        <div class="featured-bg"></div>
-        <div class="container">
-            <div class="featured-card reveal-scale">
-                <div class="featured-label">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                    </svg>
-                    Verse of the Day
-                </div>
-                <blockquote class="featured-verse" id="featured-verse">
-                    "Show us the straight path, The path of those whom Thou hast favoured; 
-                    Not the (path) of those who earn Thine anger nor of those who go astray."
-                </blockquote>
-                <div class="featured-source" id="featured-source">
-                    — The Holy Quran, Al-Fatihah 1:6-7 (Pickthall)
-                </div>
-                <div class="featured-actions">
-                    <button class="btn btn-secondary btn-icon" onclick="copyVerse()" title="Copy verse">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
-                        </svg>
+                <div class="theme-switcher" role="group" aria-label="Reading paper theme">
+                    <button type="button" class="theme-choice-btn active" data-theme-choice="light"
+                        aria-pressed="true" title="Light Linen paper">
+                        <span class="theme-swatch theme-swatch--light" aria-hidden="true"></span>
+                        <span>Linen</span>
                     </button>
-                    <button class="btn btn-secondary btn-icon" onclick="shareVerse()" title="Share verse">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/>
-                        </svg>
+                    <button type="button" class="theme-choice-btn" data-theme-choice="sepia" aria-pressed="false"
+                        title="Warm Sepia parchment">
+                        <span class="theme-swatch theme-swatch--sepia" aria-hidden="true"></span>
+                        <span>Sepia</span>
                     </button>
-                    <a href="religions/islam/quran.html" class="btn btn-primary">
-                        Read More
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
-                        </svg>
+                    <button type="button" class="theme-choice-btn" data-theme-choice="dark" aria-pressed="false"
+                        title="Obsidian Ink night folio">
+                        <span class="theme-swatch theme-swatch--dark" aria-hidden="true"></span>
+                        <span>Ink</span>
+                    </button>
+                </div>
+
+                <button type="button" class="theme-toggle-sr-compat" id="theme-toggle"
+                    aria-label="Cycle paper reading theme">
+                    <svg id="theme-icon-dark" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="theme-icon-light" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" style="display:none;" aria-hidden="true">
+                        <circle cx="12" cy="12" r="5"></circle>
+                    </svg>
+                </button>
+
+                <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu"
+                    aria-expanded="false" aria-controls="mobile-menu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        aria-hidden="true">
+                        <line x1="3" y1="7" x2="21" y2="7"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="17" x2="21" y2="17"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-menu-overlay" id="mobile-menu-overlay"></div>
+    <aside class="mobile-menu" id="mobile-menu" aria-label="Mobile Navigation">
+        <div class="mobile-menu-header">
+            <span class="mobile-menu-title">HoliBooks Catalog</span>
+            <button type="button" class="mobile-menu-close" id="mobile-menu-close" aria-label="Close navigation menu">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <ul class="mobile-nav-links">
+            <li><a href="index.html" class="mobile-nav-link active" aria-current="page">Catalog Home</a></li>
+            <li><a href="religions/islam/quran.html" class="mobile-nav-link">The Holy Quran</a></li>
+            <li><a href="religions/christianity/bible.html" class="mobile-nav-link">The Holy Bible</a></li>
+            <li><a href="religions/hinduism/gita.html" class="mobile-nav-link">Bhagavad Gita</a></li>
+            <li><a href="religions/judaism/torah.html" class="mobile-nav-link">The Torah</a></li>
+            <li><a href="religions/sikhism/gurbani.html" class="mobile-nav-link">Guru Granth Sahib</a></li>
+            <li><a href="religions/buddhism/tripitaka.html" class="mobile-nav-link">Dhammapada</a></li>
+        </ul>
+
+        <div class="mobile-theme-group">
+            <p class="mobile-section-title">Reading Paper Mode</p>
+            <div class="theme-switcher" role="group" aria-label="Paper reading theme">
+                <button type="button" class="theme-choice-btn active" data-theme-choice="light"
+                    aria-pressed="true">Linen</button>
+                <button type="button" class="theme-choice-btn" data-theme-choice="sepia"
+                    aria-pressed="false">Sepia</button>
+                <button type="button" class="theme-choice-btn" data-theme-choice="dark"
+                    aria-pressed="false">Ink</button>
+            </div>
+        </div>
+
+        <div class="mobile-actions">
+            <button type="button" class="mobile-action-btn" id="mobile-theme-btn">
+                <span id="mobile-theme-text">Theme: Light Linen</span>
+            </button>
+            <button type="button" class="mobile-action-btn" data-open-search>Search Library</button>
+            <button type="button" class="mobile-action-btn" data-open-bookmarks>Saved Bookmarks</button>
+        </div>
+    </aside>
+
+    <main id="main-content">
+        <section class="home-hero">
+            <div class="container hero-grid">
+                <div class="hero-editorial">
+                    <p class="hero-eyebrow">
+                        <span class="hero-eyebrow-rule" aria-hidden="true"></span>
+                        <span>Open Archival Editions · Six Scriptural Canons</span>
+                    </p>
+                    <h1 class="hero-title">Sacred Texts, Set on Archival Paper.</h1>
+                    <p class="hero-lead">
+                        Read the Quran, Bible, Bhagavad Gita, Torah, Guru Granth Sahib, and Dhammapada in their
+                        classical scripts alongside public-domain translations — offline-ready, free of trackers, and
+                        typeset for unhurried reading.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#traditions" class="btn btn-primary">Browse the Library</a>
+                        <button type="button" class="btn btn-secondary" data-open-search>Search All Verses</button>
+                    </div>
+                    <dl class="hero-colophon">
+                        <div class="hero-colophon-item">
+                            <dt class="hero-colophon-value">06</dt>
+                            <dd class="hero-colophon-label">Canonical Readers</dd>
+                        </div>
+                        <div class="hero-colophon-item">
+                            <dt class="hero-colophon-value">05</dt>
+                            <dd class="hero-colophon-label">Classical Scripts</dd>
+                        </div>
+                        <div class="hero-colophon-item">
+                            <dt class="hero-colophon-value">423</dt>
+                            <dd class="hero-colophon-label">Offline Dhammapada Verses</dd>
+                        </div>
+                        <div class="hero-colophon-item">
+                            <dt class="hero-colophon-value">03</dt>
+                            <dd class="hero-colophon-label">Archival Paper Modes</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <aside class="hero-specimen" id="featured-card" aria-label="Passage of the Day">
+                    <div class="specimen-bar">
+                        <span class="specimen-kicker">Passage of the Day</span>
+                        <button type="button" class="specimen-cycle-btn" id="refresh-verse"
+                            aria-label="Show another passage">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" aria-hidden="true">
+                                <path d="M23 4v6h-6"></path>
+                                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                            </svg>
+                            <span>Another Passage</span>
+                        </button>
+                    </div>
+                    <blockquote id="featured-verse" class="specimen-quote">
+                        Show us the straight path, The path of those whom Thou hast favoured; Not the (path) of those
+                        who earn Thine anger nor of those who go astray.
+                    </blockquote>
+                    <cite id="featured-source" class="specimen-citation">
+                        — The Holy Quran, Al-Fatihah 1:6-7 (Pickthall)
+                    </cite>
+                    <div class="featured-actions">
+                        <a href="religions/islam/quran.html?surah=1" class="btn btn-primary btn-sm">Open Chapter →</a>
+                        <button type="button" class="btn btn-secondary btn-sm" data-open-bookmarks>Saved Shelf</button>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <section class="home-section" id="reading-shelf" aria-labelledby="shelf-heading">
+            <div class="container">
+                <div class="section-header-row">
+                    <div>
+                        <p class="section-eyebrow">Personal Folio</p>
+                        <h2 class="section-heading" id="shelf-heading">Continue Reading &amp; Bookmarks</h2>
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-sm" data-open-bookmarks>
+                        <span>Open Bookmark Drawer (<span id="home-bookmark-count" class="tabular-nums">0</span>)</span>
+                    </button>
+                </div>
+                <div class="shelf-grid" id="home-shelf-grid">
+                    <a href="religions/islam/quran.html?surah=1" class="shelf-card">
+                        <span class="shelf-card-meta"><span>Start Reading</span><span>01</span></span>
+                        <span class="shelf-card-title">Al-Fatihah &amp; Al-Baqarah</span>
+                        <span class="shelf-card-sub">Open the Holy Quran in Arabic RTL &amp; translation</span>
+                    </a>
+                    <a href="religions/christianity/bible.html?book=genesis&chapter=1" class="shelf-card">
+                        <span class="shelf-card-meta"><span>Start Reading</span><span>02</span></span>
+                        <span class="shelf-card-title">Genesis Chapter 1</span>
+                        <span class="shelf-card-sub">World English Bible &amp; King James Version</span>
+                    </a>
+                    <a href="religions/buddhism/tripitaka.html" class="shelf-card">
+                        <span class="shelf-card-meta"><span>Offline Ready</span><span>06</span></span>
+                        <span class="shelf-card-title">Dhammapada — Twin Verses</span>
+                        <span class="shelf-card-sub">All 26 Pali chapters bundled for offline study</span>
                     </a>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-content">
-            <div class="footer-brand reveal">
-                <div class="footer-logo">📖 HoliBooks</div>
-                <p class="footer-desc">
-                    A spiritual sanctuary for seekers of wisdom. Explore sacred texts from the world's 
-                    major religions in multiple languages.
-                </p>
+        <section class="home-section" id="library-search" aria-labelledby="search-desk-heading">
+            <div class="container">
+                <div class="section-header-row">
+                    <div>
+                        <p class="section-eyebrow">Unified Index</p>
+                        <h2 class="section-heading" id="search-desk-heading">Search Across Canons &amp; Offline Verses</h2>
+                    </div>
+                    <p class="section-note">
+                        Powered by HoliBooks BM25 lexical ranking across canonical excerpts and the 423-verse offline
+                        Dhammapada.
+                    </p>
+                </div>
+
+                <div class="catalog-search-box">
+                    <div class="catalog-search-controls">
+                        <div class="catalog-input-wrap">
+                            <label for="catalog-search-input" class="visually-hidden">Search scriptures by keyword or
+                                phrase</label>
+                            <svg class="catalog-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="M21 21l-4.35-4.35"></path>
+                            </svg>
+                            <input type="search" id="catalog-search-input" class="catalog-search-input"
+                                placeholder="Search mind, peace, compassion, path, spirit..." autocomplete="off">
+                        </div>
+                        <button type="button" class="btn btn-secondary" data-open-search>Full Search Modal</button>
+                    </div>
+
+                    <div class="catalog-filter-pills" role="group" aria-label="Filter indexed passages by tradition">
+                        <button type="button" class="catalog-filter-btn active" data-catalog-filter="all">All
+                            Traditions</button>
+                        <button type="button" class="catalog-filter-btn" data-catalog-filter="islam">Quran</button>
+                        <button type="button" class="catalog-filter-btn" data-catalog-filter="christianity">Bible</button>
+                        <button type="button" class="catalog-filter-btn" data-catalog-filter="hinduism">Gita</button>
+                        <button type="button" class="catalog-filter-btn" data-catalog-filter="judaism">Torah</button>
+                        <button type="button" class="catalog-filter-btn" data-catalog-filter="sikhism">Gurbani</button>
+                        <button type="button" class="catalog-filter-btn"
+                            data-catalog-filter="buddhism">Dhammapada</button>
+                    </div>
+
+                    <div class="catalog-results-meta">
+                        <span id="catalog-results-status" class="tabular-nums">429 indexed entries ready</span>
+                        <div class="catalog-sample-queries">
+                            <span>Try:</span>
+                            <button type="button" class="catalog-sample-chip" data-sample-query="mind">mind</button>
+                            <button type="button" class="catalog-sample-chip" data-sample-query="peace">peace</button>
+                            <button type="button" class="catalog-sample-chip"
+                                data-sample-query="compassion">compassion</button>
+                            <button type="button" class="catalog-sample-chip" data-sample-query="path">path</button>
+                        </div>
+                    </div>
+
+                    <div class="catalog-results-list" id="catalog-results-list"></div>
+                </div>
             </div>
-            <div class="footer-column reveal">
-                <h4 class="footer-title">Explore</h4>
-                <ul class="footer-links">
-                    <li><a href="religions/islam/quran.html">Quran</a></li>
-                    <li><a href="religions/christianity/bible.html">Bible</a></li>
-                    <li><a href="religions/hinduism/gita.html">Bhagavad Gita</a></li>
-                    <li><a href="religions/judaism/torah.html">Torah</a></li>
-                </ul>
+        </section>
+
+        <section class="home-section" id="traditions" aria-labelledby="traditions-heading">
+            <div class="container">
+                <div class="section-header-row">
+                    <div>
+                        <p class="section-eyebrow">Six Sacred Canons</p>
+                        <h2 class="section-heading" id="traditions-heading">Select a Volume to Read</h2>
+                    </div>
+                    <p class="section-note">
+                        Each reader preserves original scripts and right-to-left typography alongside public-domain
+                        translations.
+                    </p>
+                </div>
+
+                <div class="traditions-grid stagger-animation">
+                    <a href="religions/islam/quran.html" class="folio-card" data-tradition="islam">
+                        <div>
+                            <div class="folio-card-top">
+                                <svg class="folio-emblem" viewBox="0 0 28 28" fill="none" stroke="currentColor"
+                                    stroke-width="1.5" aria-hidden="true">
+                                    <rect x="6" y="6" width="16" height="16" />
+                                    <rect x="6" y="6" width="16" height="16" transform="rotate(45 14 14)" />
+                                    <circle cx="14" cy="14" r="3" />
+                                </svg>
+                                <span class="folio-index-num">01</span>
+                            </div>
+                            <p class="folio-script-specimen folio-script-specimen--arabic" lang="ar" dir="rtl">القرآن الكريم</p>
+                            <h3 class="folio-title">The Holy Quran</h3>
+                            <p class="folio-desc">
+                                All 114 surahs in Uthmani Arabic script with selectable English, Urdu, French, and
+                                Spanish translations plus Mishary Alafasy audio recitation.
+                            </p>
+                        </div>
+                        <div class="folio-card-bottom">
+                            <span class="folio-scope">114 Surahs · Audio &amp; RTL</span>
+                            <span class="folio-action">Open Volume →</span>
+                        </div>
+                    </a>
+
+                    <a href="religions/christianity/bible.html" class="folio-card" data-tradition="christianity">
+                        <div>
+                            <div class="folio-card-top">
+                                <svg class="folio-emblem" viewBox="0 0 28 28" fill="none" stroke="currentColor"
+                                    stroke-width="1.5" aria-hidden="true">
+                                    <path d="M14 4V24M8 10H20" stroke-linecap="round" />
+                                    <rect x="4" y="4" width="20" height="20" rx="2" opacity="0.45" />
+                                </svg>
+                                <span class="folio-index-num">02</span>
+                            </div>
+                            <p class="folio-script-specimen folio-script-specimen--latin">Biblia Sacra</p>
+                            <h3 class="folio-title">The Holy Bible</h3>
+                            <p class="folio-desc">
+                                Complete Old and New Testaments across 66 books in World English Bible (WEB) and King
+                                James Version (KJV) continuous folio typography.
+                            </p>
+                        </div>
+                        <div class="folio-card-bottom">
+                            <span class="folio-scope">66 Books · WEB &amp; KJV</span>
+                            <span class="folio-action">Open Volume →</span>
+                        </div>
+                    </a>
+
+                    <a href="religions/hinduism/gita.html" class="folio-card" data-tradition="hinduism">
+                        <div>
+                            <div class="folio-card-top">
+                                <svg class="folio-emblem" viewBox="0 0 28 28" fill="none" stroke="currentColor"
+                                    stroke-width="1.5" aria-hidden="true">
+                                    <circle cx="14" cy="14" r="9" />
+                                    <path d="M14 5C17 9.5 17 18.5 14 23C11 18.5 11 9.5 14 5Z" />
+                                    <path d="M5 14C9.5 17 18.5 17 23 14C18.5 11 9.5 11 5 14Z" />
+                                </svg>
+                                <span class="folio-index-num">03</span>
+                            </div>
+                            <p class="folio-script-specimen folio-script-specimen--devanagari" lang="sa">श्रीमद्भगवद्गीता</p>
+                            <h3 class="folio-title">Bhagavad Gita</h3>
+                            <p class="folio-desc">
+                                All 18 chapters and 700 shlokas pairing Sanskrit Devanagari script with diacritical IAST
+                                transliteration and commentary options.
+                            </p>
+                        </div>
+                        <div class="folio-card-bottom">
+                            <span class="folio-scope">18 Chapters · Sanskrit</span>
+                            <span class="folio-action">Open Volume →</span>
+                        </div>
+                    </a>
+
+                    <a href="religions/judaism/torah.html" class="folio-card" data-tradition="judaism">
+                        <div>
+                            <div class="folio-card-top">
+                                <svg class="folio-emblem" viewBox="0 0 28 28" fill="none" stroke="currentColor"
+                                    stroke-width="1.5" aria-hidden="true">
+                                    <polygon points="14,4 22.6,19 5.4,19" stroke-linejoin="round" />
+                                    <polygon points="14,24 22.6,9 5.4,9" stroke-linejoin="round" />
+                                </svg>
+                                <span class="folio-index-num">04</span>
+                            </div>
+                            <p class="folio-script-specimen folio-script-specimen--hebrew" lang="he" dir="rtl">תּוֹרָה</p>
+                            <h3 class="folio-title">The Torah</h3>
+                            <p class="folio-desc">
+                                The Five Books of Moses presented in Westminster Leningrad Codex Hebrew RTL alongside the
+                                1917 JPS and King James translations.
+                            </p>
+                        </div>
+                        <div class="folio-card-bottom">
+                            <span class="folio-scope">5 Books · Hebrew WLC</span>
+                            <span class="folio-action">Open Volume →</span>
+                        </div>
+                    </a>
+
+                    <a href="religions/sikhism/gurbani.html" class="folio-card" data-tradition="sikhism">
+                        <div>
+                            <div class="folio-card-top">
+                                <svg class="folio-emblem" viewBox="0 0 28 28" fill="none" stroke="currentColor"
+                                    stroke-width="1.5" aria-hidden="true">
+                                    <circle cx="14" cy="14" r="5.5" />
+                                    <path d="M14 4V24" stroke-linecap="round" />
+                                    <path d="M6.5 21C4 16.5 4.5 10.5 8 7M21.5 21C24 16.5 23.5 10.5 20 7"
+                                        stroke-linecap="round" />
+                                </svg>
+                                <span class="folio-index-num">05</span>
+                            </div>
+                            <p class="folio-script-specimen folio-script-specimen--gurmukhi" lang="pa">ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ</p>
+                            <h3 class="folio-title">Guru Granth Sahib</h3>
+                            <p class="folio-desc">
+                                Browse all 1,430 Angs of Sri Guru Granth Sahib Ji with Gurmukhi typography, romanized
+                                transliteration, and English translation.
+                            </p>
+                        </div>
+                        <div class="folio-card-bottom">
+                            <span class="folio-scope">1,430 Angs · Gurmukhi</span>
+                            <span class="folio-action">Open Volume →</span>
+                        </div>
+                    </a>
+
+                    <a href="religions/buddhism/tripitaka.html" class="folio-card" data-tradition="buddhism">
+                        <div>
+                            <div class="folio-card-top">
+                                <svg class="folio-emblem" viewBox="0 0 28 28" fill="none" stroke="currentColor"
+                                    stroke-width="1.5" aria-hidden="true">
+                                    <circle cx="14" cy="14" r="9" />
+                                    <circle cx="14" cy="14" r="2.5" />
+                                    <path d="M14 5V11.5M14 16.5V23M5 14H11.5M16.5 14H23M7.6 7.6L12.2 12.2M15.8 15.8L20.4 20.4M20.4 7.6L15.8 12.2M12.2 15.8L7.6 20.4" />
+                                </svg>
+                                <span class="folio-index-num">06</span>
+                            </div>
+                            <p class="folio-script-specimen folio-script-specimen--pali" lang="pi">Dhammapadapāḷi</p>
+                            <h3 class="folio-title">Dhammapada</h3>
+                            <p class="folio-desc">
+                                Complete 26 chapters and 423 verses in original Pali with Bhikkhu Sujato's CC0 English
+                                translation bundled directly for offline access.
+                            </p>
+                        </div>
+                        <div class="folio-card-bottom">
+                            <span class="folio-scope">26 Chapters · 100% Offline</span>
+                            <span class="folio-action">Open Volume →</span>
+                        </div>
+                    </a>
+                </div>
             </div>
-            <div class="footer-column reveal">
-                <h4 class="footer-title">More Texts</h4>
-                <ul class="footer-links">
-                    <li><a href="religions/sikhism/gurbani.html">Guru Granth Sahib</a></li>
-                    <li><a href="religions/buddhism/tripitaka.html">Dhammapada</a></li>
-                </ul>
+        </section>
+
+        <section class="home-section" aria-labelledby="principles-heading">
+            <div class="container">
+                <div class="section-header-row">
+                    <div>
+                        <p class="section-eyebrow">Editorial Craft</p>
+                        <h2 class="section-heading" id="principles-heading">Built for Quiet Scholarship</h2>
+                    </div>
+                </div>
+                <div class="principles-grid">
+                    <article class="principle-card">
+                        <p class="principle-num">01</p>
+                        <h3 class="principle-title">Calibrated Paper &amp; Ink</h3>
+                        <p class="principle-copy">
+                            Switch seamlessly between Light Linen, Warm Sepia, and Obsidian Ink themes tuned to preserve
+                            high legibility in daylight and low-glare night study.
+                        </p>
+                    </article>
+                    <article class="principle-card">
+                        <p class="principle-num">02</p>
+                        <h3 class="principle-title">Authentic Classical Scripts</h3>
+                        <p class="principle-copy">
+                            Arabic and Hebrew passages keep strict right-to-left directionality with zero artificial
+                            letter-spacing, paired cleanly with Devanagari, Gurmukhi, and Pali.
+                        </p>
+                    </article>
+                    <article class="principle-card">
+                        <p class="principle-num">03</p>
+                        <h3 class="principle-title">Zero Trackers &amp; Offline Support</h3>
+                        <p class="principle-copy">
+                            Reading progress, font scale, and verse bookmarks remain strictly on your device via
+                            localStorage, backed by a service worker cache for offline study.
+                        </p>
+                    </article>
+                </div>
             </div>
-            <div class="footer-column reveal">
-                <h4 class="footer-title">Connect</h4>
-                <ul class="footer-links">
-                    <li><a href="https://github.com/muhib-karim/HoliBooks" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-                    <li><a href="https://buymeacoffee.com/muhib.karim" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a></li>
-                    <li><a href="https://holibooks.vercel.app" target="_blank" rel="noopener noreferrer">Live Site</a></li>
-                </ul>
+        </section>
+    </main>
+
+    <footer class="home-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <p class="footer-brand-name">HoliBooks</p>
+                    <p class="footer-brand-copy">
+                        An open, ad-free digital fine-press library for exploring world sacred scriptures in their
+                        classical scripts and public-domain translations.
+                    </p>
+                </div>
+
+                <div>
+                    <p class="footer-col-title">Abrahamic Canons</p>
+                    <ul class="footer-col-links">
+                        <li><a href="religions/islam/quran.html">The Holy Quran</a></li>
+                        <li><a href="religions/christianity/bible.html">The Holy Bible</a></li>
+                        <li><a href="religions/judaism/torah.html">The Torah</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <p class="footer-col-title">Dharmic Canons</p>
+                    <ul class="footer-col-links">
+                        <li><a href="religions/hinduism/gita.html">Bhagavad Gita</a></li>
+                        <li><a href="religions/sikhism/gurbani.html">Guru Granth Sahib</a></li>
+                        <li><a href="religions/buddhism/tripitaka.html">Dhammapada</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <p class="footer-col-title">Project &amp; Support</p>
+                    <ul class="footer-col-links">
+                        <li><a href="https://muhibkarim.me/" target="_blank" rel="noopener noreferrer">Muhib Karim</a></li>
+                        <li><a href="https://buymeacoffee.com/muhib.karim" target="_blank"
+                                rel="noopener noreferrer">Support the Project</a></li>
+                        <li><a href="https://github.com/muhib-karim/HoliBooks" target="_blank"
+                                rel="noopener noreferrer">GitHub Source</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>HoliBooks Open Library · Public-domain &amp; open scripture APIs</span>
+                <span>All bookmarks and reading positions stay local to your browser.</span>
             </div>
         </div>
-        <div class="footer-bottom">
-            <p>Made with ❤️ for spiritual seekers everywhere</p>
-        </div>
-    <div style="text-align:center;padding:16px 0 8px"><a href="https://buymeacoffee.com/muhib.karim" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;background:#FFDD00;color:#0B1320;font-weight:700;padding:8px 14px;border-radius:8px;text-decoration:none;font-size:13px;line-height:1.2;border:1px solid #E5C100"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg><span>Buy Me a Coffee</span></a></div>
-</footer>
+    </footer>
 
-    <!-- Toast Container -->
-    <div class="toast-container" id="toast-container"></div>
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
-    <!-- Scripts -->
-    <script src="js/utils.js?v=2.0.2"></script>
-    <script src="js/api-monitor.js?v=2.0.2"></script>
-    
-    <!-- Service Worker Registration -->
+    <script src="js/utils.js?v=2.1.0"></script>
+    <script src="js/api-monitor.js?v=2.1.0"></script>
+    <script src="religions/buddhism/dhammapada-data.js?v=2.1.0"></script>
+    <script src="js/search-engine.js?v=2.1.0"></script>
+    <script src="js/search.js?v=2.1.0"></script>
+    <script src="js/bookmarks.js?v=2.1.0"></script>
+    <script src="js/reader-shell.js?v=2.1.0"></script>
     <script>
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/sw.js')
-                    .then((registration) => {
-                        console.log('[PWA] Service Worker registered:', registration.scope);
-                    })
-                    .catch((error) => {
-                        console.error('[PWA] Service Worker registration failed:', error);
+        (function () {
+            'use strict';
+
+            const dailyVerses = [
+                {
+                    text: 'Show us the straight path, The path of those whom Thou hast favoured; Not the (path) of those who earn Thine anger nor of those who go astray.',
+                    source: '— The Holy Quran, Al-Fatihah 1:6-7 (Pickthall)',
+                    link: 'religions/islam/quran.html?surah=1'
+                },
+                {
+                    text: 'Love is patient and is kind; love doesn’t envy. Love doesn’t brag, is not proud, doesn’t behave itself inappropriately, doesn’t seek its own way, is not provoked, takes no account of evil.',
+                    source: '— The Bible, 1 Corinthians 13:4 (World English Bible)',
+                    link: 'religions/christianity/bible.html?book=1corinthians&chapter=13'
+                },
+                {
+                    text: 'Never the spirit was born; the spirit shall cease to be never; Never was time it was not; End and Beginning are dreams! Birthless and deathless and changeless remaineth the spirit for ever.',
+                    source: '— Bhagavad Gita 2:20 (Sir Edwin Arnold, The Song Celestial, 1885)',
+                    link: 'religions/hinduism/gita.html?chapter=2'
+                },
+                {
+                    text: 'What is hateful to you, do not do to your fellow: this is the whole Torah; the rest is the explanation; go and learn.',
+                    source: '— Talmud, Shabbat 31a',
+                    link: 'religions/judaism/torah.html?book=leviticus&chapter=19'
+                },
+                {
+                    text: 'True in the beginning, true through the ages, true here and now, Nanak says, and forever true.',
+                    source: '— Guru Granth Sahib, Ang 1 (Japji Sahib; tr. HoliBooks)',
+                    link: 'religions/sikhism/gurbani.html?page=1'
+                },
+                {
+                    text: 'Better than a thousand meaningless sayings is a single meaningful saying, hearing which brings you peace.',
+                    source: '— Dhammapada, verse 100 (Bhikkhu Sujato)',
+                    link: 'religions/buddhism/tripitaka.html?verse=100'
+                }
+            ];
+
+            window.showToast = function showToast(message, type) {
+                const container = document.getElementById('toast-container');
+                if (!container) return;
+
+                const escapeFn = (window.HoliBooks && typeof window.HoliBooks.escapeHTML === 'function')
+                    ? window.HoliBooks.escapeHTML
+                    : function (str) {
+                        const div = document.createElement('div');
+                        div.textContent = str == null ? '' : String(str);
+                        return div.innerHTML;
+                    };
+
+                const toast = document.createElement('div');
+                const variant = type === 'success' || type === 'warning' || type === 'error' ? type : 'info';
+                toast.className = 'toast toast-' + variant;
+                toast.setAttribute('role', 'status');
+
+                const msgSpan = document.createElement('span');
+                msgSpan.innerHTML = escapeFn(message);
+
+                const closeBtn = document.createElement('button');
+                closeBtn.type = 'button';
+                closeBtn.className = 'toast-close';
+                closeBtn.setAttribute('aria-label', 'Dismiss notification');
+                closeBtn.textContent = '×';
+                closeBtn.addEventListener('click', function () {
+                    toast.remove();
+                });
+
+                toast.appendChild(msgSpan);
+                toast.appendChild(closeBtn);
+                container.appendChild(toast);
+
+                setTimeout(function () {
+                    toast.classList.add('toast-exit');
+                    setTimeout(function () {
+                        if (toast.parentNode) toast.remove();
+                    }, 220);
+                }, 4000);
+            };
+
+            function initDailyVerse() {
+                const verseEl = document.getElementById('featured-verse');
+                const sourceEl = document.getElementById('featured-source');
+                const actionLink = document.querySelector('.featured-actions a.btn-primary');
+                const refreshBtn = document.getElementById('refresh-verse');
+                if (!verseEl || !sourceEl || !actionLink) return;
+
+                let index = 0;
+
+                function render(idx) {
+                    const entry = dailyVerses[idx % dailyVerses.length];
+                    verseEl.textContent = entry.text;
+                    sourceEl.textContent = entry.source;
+                    actionLink.setAttribute('href', entry.link);
+                }
+
+                if (refreshBtn) {
+                    refreshBtn.addEventListener('click', function () {
+                        index = (index + 1) % dailyVerses.length;
+                        render(index);
                     });
-            });
-        }
-    </script>
-    
-    <script>
-        // ===== Theme Toggle =====
-        const themeToggle = document.getElementById('theme-toggle');
-        const darkIcon = document.getElementById('theme-icon-dark');
-        const lightIcon = document.getElementById('theme-icon-light');
-
-        function updateThemeIcon() {
-            const isDark = HoliBooks.theme.current === 'dark';
-            darkIcon.style.display = isDark ? 'block' : 'none';
-            lightIcon.style.display = isDark ? 'none' : 'block';
-        }
-
-        themeToggle.addEventListener('click', () => {
-            HoliBooks.theme.toggle();
-            updateThemeIcon();
-        });
-
-        updateThemeIcon();
-
-        // ===== View Toggle (Desktop/Mobile) =====
-        const viewToggle = document.getElementById('view-toggle');
-        const desktopIcon = document.getElementById('view-icon-desktop');
-        const mobileIcon = document.getElementById('view-icon-mobile');
-        const htmlElement = document.documentElement;
-
-        function getSavedView() {
-            return localStorage.getItem('holibooks_view') || 'desktop';
-        }
-
-        function saveView(view) {
-            localStorage.setItem('holibooks_view', view);
-        }
-
-        function updateViewIcon() {
-            const isMobile = htmlElement.getAttribute('data-preview') === 'mobile';
-            desktopIcon.style.display = isMobile ? 'none' : 'block';
-            mobileIcon.style.display = isMobile ? 'block' : 'none';
-            viewToggle.title = isMobile ? 'Switch to Desktop View' : 'Switch to Mobile View';
-        }
-
-        function toggleView() {
-            const currentView = htmlElement.getAttribute('data-preview');
-            const newView = currentView === 'mobile' ? 'desktop' : 'mobile';
-            
-            if (newView === 'mobile') {
-                htmlElement.setAttribute('data-preview', 'mobile');
-                showToast('Switched to Mobile Preview', 'info');
-            } else {
-                htmlElement.removeAttribute('data-preview');
-                showToast('Switched to Desktop View', 'info');
+                }
             }
-            
-            saveView(newView);
-            updateViewIcon();
-        }
 
-        viewToggle.addEventListener('click', toggleView);
+            function initMobileDrawer() {
+                const menuBtn = document.getElementById('mobile-menu-btn');
+                const menu = document.getElementById('mobile-menu');
+                const overlay = document.getElementById('mobile-menu-overlay');
+                const closeBtn = document.getElementById('mobile-menu-close');
+                const mobileThemeBtn = document.getElementById('mobile-theme-btn');
 
-        // Initialize view from localStorage
-        const savedView = getSavedView();
-        if (savedView === 'mobile') {
-            htmlElement.setAttribute('data-preview', 'mobile');
-        }
-        updateViewIcon();
+                function closeDrawer() {
+                    if (menu) menu.classList.remove('active');
+                    if (overlay) overlay.classList.remove('active');
+                    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+                }
 
-        // ===== Particle System =====
-        function createParticles() {
-            const container = document.getElementById('particles');
-            const particleCount = 25;
+                function openDrawer() {
+                    if (menu) menu.classList.add('active');
+                    if (overlay) overlay.classList.add('active');
+                    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'true');
+                }
 
-            for (let i = 0; i < particleCount; i++) {
-                const particle = document.createElement('div');
-                particle.className = 'particle';
-                
-                // Random position
-                particle.style.left = Math.random() * 100 + '%';
-                particle.style.top = Math.random() * 100 + '%';
-                
-                // Random size
-                const size = Math.random() * 3 + 2;
-                particle.style.width = size + 'px';
-                particle.style.height = size + 'px';
-                
-                // Random animation duration and delay
-                const duration = Math.random() * 10 + 10;
-                const delay = Math.random() * 5;
-                particle.style.animationDuration = duration + 's';
-                particle.style.animationDelay = delay + 's';
-                
-                // Random opacity
-                particle.style.opacity = Math.random() * 0.3 + 0.1;
-                
-                container.appendChild(particle);
-            }
-        }
+                if (menuBtn) menuBtn.addEventListener('click', openDrawer);
+                if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+                if (overlay) overlay.addEventListener('click', closeDrawer);
 
-        createParticles();
+                if (mobileThemeBtn && window.HoliBooks && window.HoliBooks.theme) {
+                    mobileThemeBtn.addEventListener('click', function () {
+                        window.HoliBooks.theme.toggle();
+                    });
+                }
 
-        // ===== Scroll Reveal =====
-        function initScrollReveal() {
-            const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
-            
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape' && menu && menu.classList.contains('active')) {
+                        closeDrawer();
                     }
                 });
-            }, {
-                threshold: 0.1,
-                rootMargin: '0px 0px -50px 0px'
-            });
+            }
 
-            reveals.forEach(el => observer.observe(el));
-        }
+            function initReadingShelf() {
+                const grid = document.getElementById('home-shelf-grid');
+                const countEl = document.getElementById('home-bookmark-count');
 
-        initScrollReveal();
-
-        // ===== Animated Counter =====
-        function animateCounters() {
-            const counters = document.querySelectorAll('.stat-number');
-            
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting && !entry.target.classList.contains('counted')) {
-                        entry.target.classList.add('counted');
-                        const target = parseInt(entry.target.dataset.target);
-                        animateCount(entry.target, target);
+                let bookmarks = [];
+                try {
+                    if (window.bookmarkManager && typeof window.bookmarkManager.getAll === 'function') {
+                        bookmarks = window.bookmarkManager.getAll();
+                    } else if (window.HoliBooks && window.HoliBooks.storage) {
+                        bookmarks = window.HoliBooks.storage.get('bookmarks', []) || [];
                     }
-                });
-            }, { threshold: 0.5 });
-
-            counters.forEach(counter => observer.observe(counter));
-        }
-
-        function animateCount(element, target) {
-            const duration = 2000;
-            const step = target / (duration / 16);
-            let current = 0;
-
-            const timer = setInterval(() => {
-                current += step;
-                if (current >= target) {
-                    element.textContent = target === 6236 ? '6,236' : 
-                                         target === 100 ? '100+' : 
-                                         target + '+';
-                    clearInterval(timer);
-                } else {
-                    element.textContent = Math.floor(current);
+                } catch {
+                    bookmarks = [];
                 }
-            }, 16);
-        }
 
-        animateCounters();
+                if (countEl) countEl.textContent = String(bookmarks.length);
+                if (!grid) return;
 
-        // ===== Card 3D Tilt Effect =====
-        function initCardTilt() {
-            const cards = document.querySelectorAll('.religion-card');
-            
-            cards.forEach(card => {
-                card.addEventListener('mousemove', (e) => {
-                    const rect = card.getBoundingClientRect();
-                    const x = e.clientX - rect.left;
-                    const y = e.clientY - rect.top;
-                    
-                    const centerX = rect.width / 2;
-                    const centerY = rect.height / 2;
-                    
-                    const rotateX = (y - centerY) / 15;
-                    const rotateY = (centerX - x) / 15;
-                    
-                    card.classList.add('tilting');
-                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(20px)`;
-                    card.style.setProperty('--mouse-x', `${(x / rect.width) * 100}%`);
-                    card.style.setProperty('--mouse-y', `${(y / rect.height) * 100}%`);
+                const storage = window.HoliBooks && window.HoliBooks.storage;
+                if (!storage) return;
+
+                const recentCards = [];
+                const qSurah = storage.get('quran_surah');
+                if (qSurah) {
+                    recentCards.push({
+                        meta: 'Resume Quran',
+                        code: '01',
+                        title: 'Surah ' + qSurah,
+                        sub: 'Continue your last Arabic & translation session',
+                        href: 'religions/islam/quran.html?surah=' + encodeURIComponent(qSurah)
+                    });
+                }
+
+                const bBook = storage.get('bible_book');
+                const bChap = storage.get('bible_chapter');
+                if (bBook && bChap) {
+                    recentCards.push({
+                        meta: 'Resume Bible',
+                        code: '02',
+                        title: String(bBook) + ' ' + bChap,
+                        sub: 'Return to your last Bible chapter',
+                        href: 'religions/christianity/bible.html?book=' + encodeURIComponent(bBook) + '&chapter=' + encodeURIComponent(bChap)
+                    });
+                }
+
+                const gChap = storage.get('gita_chapter');
+                if (gChap) {
+                    recentCards.push({
+                        meta: 'Resume Gita',
+                        code: '03',
+                        title: 'Chapter ' + gChap,
+                        sub: 'Continue Bhagavad Gita study',
+                        href: 'religions/hinduism/gita.html?chapter=' + encodeURIComponent(gChap)
+                    });
+                }
+
+                if (bookmarks.length > 0 && recentCards.length < 3) {
+                    const latest = bookmarks[0];
+                    if (latest && latest.url) {
+                        recentCards.push({
+                            meta: 'Latest Bookmark',
+                            code: 'Saved',
+                            title: latest.title || 'Saved Passage',
+                            sub: (latest.text || '').slice(0, 72) || 'Jump back to saved verse',
+                            href: latest.url.replace(/^\//, '')
+                        });
+                    }
+                }
+
+                if (recentCards.length === 0) return;
+
+                grid.innerHTML = '';
+                recentCards.slice(0, 3).forEach(function (item) {
+                    const a = document.createElement('a');
+                    a.className = 'shelf-card';
+                    a.href = item.href;
+
+                    const meta = document.createElement('span');
+                    meta.className = 'shelf-card-meta';
+                    const m1 = document.createElement('span');
+                    m1.textContent = item.meta;
+                    const m2 = document.createElement('span');
+                    m2.textContent = item.code;
+                    meta.appendChild(m1);
+                    meta.appendChild(m2);
+
+                    const title = document.createElement('span');
+                    title.className = 'shelf-card-title';
+                    title.textContent = item.title;
+
+                    const sub = document.createElement('span');
+                    sub.className = 'shelf-card-sub';
+                    sub.textContent = item.sub;
+
+                    a.appendChild(meta);
+                    a.appendChild(title);
+                    a.appendChild(sub);
+                    grid.appendChild(a);
                 });
-                
-                card.addEventListener('mouseleave', () => {
-                    card.classList.remove('tilting');
-                    card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateZ(0)';
+            }
+
+            function initCatalogSearch() {
+                const input = document.getElementById('catalog-search-input');
+                const statusEl = document.getElementById('catalog-results-status');
+                const listEl = document.getElementById('catalog-results-list');
+                const filterBtns = document.querySelectorAll('[data-catalog-filter]');
+                const sampleChips = document.querySelectorAll('[data-sample-query]');
+
+                if (!listEl || !window.HoliBooksSearch || !window.HoliBooksSearch.ScriptureSearchEngine) {
+                    if (statusEl) statusEl.textContent = 'Search ready when script index loads.';
+                    return;
+                }
+
+                const docs = [
+                    {
+                        id: 'sample-islam-1',
+                        religion: 'islam',
+                        title: 'Quran · Al-Fatihah 1:6-7',
+                        text: dailyVerses[0].text,
+                        url: dailyVerses[0].link
+                    },
+                    {
+                        id: 'sample-christianity-1',
+                        religion: 'christianity',
+                        title: 'Bible · 1 Corinthians 13:4',
+                        text: dailyVerses[1].text,
+                        url: dailyVerses[1].link
+                    },
+                    {
+                        id: 'sample-hinduism-1',
+                        religion: 'hinduism',
+                        title: 'Bhagavad Gita · 2:20',
+                        text: dailyVerses[2].text,
+                        url: dailyVerses[2].link
+                    },
+                    {
+                        id: 'sample-judaism-1',
+                        religion: 'judaism',
+                        title: 'Torah · Leviticus 19 & Shabbat 31a',
+                        text: dailyVerses[3].text,
+                        url: dailyVerses[3].link
+                    },
+                    {
+                        id: 'sample-sikhism-1',
+                        religion: 'sikhism',
+                        title: 'Guru Granth Sahib · Ang 1',
+                        text: dailyVerses[4].text,
+                        url: dailyVerses[4].link
+                    },
+                    {
+                        id: 'sample-buddhism-1',
+                        religion: 'buddhism',
+                        title: 'Dhammapada · Verse 100',
+                        text: dailyVerses[5].text,
+                        url: dailyVerses[5].link
+                    }
+                ];
+
+                if (Array.isArray(window.DHAMMAPADA_VERSES)) {
+                    window.DHAMMAPADA_VERSES.forEach(function (v) {
+                        docs.push({
+                            id: 'dhammapada-' + v.verse,
+                            religion: 'buddhism',
+                            title: 'Dhammapada ' + v.verse + ' (' + (v.chapterEnglish || 'Chapter ' + v.chapter) + ')',
+                            text: v.english || v.pali || '',
+                            url: 'religions/buddhism/tripitaka.html?verse=' + v.verse
+                        });
+                    });
+                }
+
+                const engine = new window.HoliBooksSearch.ScriptureSearchEngine();
+                engine.addDocuments(docs);
+
+                let activeFilter = 'all';
+
+                function renderDefault() {
+                    const filtered = activeFilter === 'all'
+                        ? docs.slice(0, 6)
+                        : docs.filter(function (d) { return d.religion === activeFilter; }).slice(0, 6);
+
+                    if (statusEl) {
+                        statusEl.textContent = docs.length + ' indexed entries ready · showing representative verses';
+                    }
+
+                    listEl.innerHTML = '';
+                    filtered.forEach(function (doc) {
+                        listEl.appendChild(buildCard(doc.title, doc.religion, doc.text, doc.url, null));
+                    });
+                }
+
+                function truncateAtWord(text, maxLen) {
+                    const str = text == null ? '' : String(text).trim();
+                    if (str.length <= maxLen) return str;
+                    const slice = str.slice(0, maxLen);
+                    const lastSpace = slice.lastIndexOf(' ');
+                    const clean = lastSpace > Math.floor(maxLen * 0.6) ? slice.slice(0, lastSpace) : slice;
+                    return clean.replace(/[,;:\-\s]+$/, '') + '…';
+                }
+
+                function buildCard(title, religion, rawText, url, terms) {
+                    const card = document.createElement('a');
+                    card.className = 'catalog-result-card';
+                    card.href = url;
+
+                    const top = document.createElement('span');
+                    top.className = 'catalog-result-top';
+                    const left = document.createElement('span');
+                    left.textContent = title;
+                    const right = document.createElement('span');
+                    right.textContent = religion.charAt(0).toUpperCase() + religion.slice(1);
+                    top.appendChild(left);
+                    top.appendChild(right);
+
+                    const body = document.createElement('span');
+                    body.className = 'catalog-result-text';
+                    const snippet = truncateAtWord(rawText, 175);
+
+                    if (terms && terms.length && typeof window.HoliBooksSearch.highlightTerms === 'function') {
+                        body.innerHTML = window.HoliBooksSearch.highlightTerms(snippet, terms);
+                    } else {
+                        body.textContent = snippet;
+                    }
+
+                    card.appendChild(top);
+                    card.appendChild(body);
+                    return card;
+                }
+
+                function runQuery() {
+                    const query = input ? input.value.trim() : '';
+                    if (!query) {
+                        renderDefault();
+                        return;
+                    }
+
+                    const results = engine.search(query, {
+                        religion: activeFilter === 'all' ? undefined : activeFilter,
+                        limit: 6
+                    });
+                    const terms = typeof window.HoliBooksSearch.tokenize === 'function'
+                        ? window.HoliBooksSearch.tokenize(query)
+                        : query.split(/\s+/);
+
+                    if (statusEl) {
+                        statusEl.textContent = results.length
+                            ? 'Found ' + results.length + ' matching entries for "' + query + '"'
+                            : 'No local index matches for "' + query + '" — try Full Search Modal for live Quran & Bible search';
+                    }
+
+                    listEl.innerHTML = '';
+                    results.forEach(function (res) {
+                        const doc = (res && res.doc) ? res.doc : res;
+                        if (!doc) return;
+                        listEl.appendChild(
+                            buildCard(
+                                doc.title || 'Scripture Passage',
+                                doc.religion || '',
+                                doc.text || '',
+                                doc.url || '#',
+                                terms
+                            )
+                        );
+                    });
+                }
+
+                if (input) {
+                    input.addEventListener('input', runQuery);
+                }
+
+                filterBtns.forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        filterBtns.forEach(function (b) { b.classList.remove('active'); });
+                        btn.classList.add('active');
+                        activeFilter = btn.dataset.catalogFilter || 'all';
+                        runQuery();
+                    });
                 });
-                
-                card.addEventListener('mouseenter', () => {
-                    card.classList.add('tilting');
+
+                sampleChips.forEach(function (chip) {
+                    chip.addEventListener('click', function () {
+                        if (input) {
+                            input.value = chip.dataset.sampleQuery || '';
+                            runQuery();
+                            input.focus();
+                        }
+                    });
                 });
-            });
-        }
 
-        initCardTilt();
-
-        // ===== Toast Notifications =====
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toast-container');
-            if (!container) return;
-            const safeType = ['info', 'success', 'error', 'warning'].includes(type) ? type : 'info';
-            const toast = document.createElement('div');
-            toast.className = `toast ${safeType}`;
-            
-            const icon = safeType === 'success' ? '✓' : safeType === 'error' ? '✕' : 'ℹ';
-            
-            toast.innerHTML = `
-                <span style="font-size: 1.2rem;">${icon}</span>
-                <span>${HoliBooks.escapeHTML(message)}</span>
-            `;
-            
-            container.appendChild(toast);
-            
-            setTimeout(() => {
-                toast.classList.add('hide');
-                setTimeout(() => toast.remove(), 300);
-            }, 3000);
-        }
-
-        // ===== Copy & Share Functions =====
-        function copyVerse() {
-            const verse = document.getElementById('featured-verse').textContent.trim();
-            const source = document.getElementById('featured-source').textContent.trim();
-            const text = `"${verse}" ${source}`;
-
-            if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') {
-                showToast('Clipboard unavailable in this browser', 'error');
-                return;
+                renderDefault();
             }
-            
-            navigator.clipboard.writeText(text).then(() => {
-                showToast('Verse copied to clipboard!', 'success');
-            }).catch(() => {
-                showToast('Failed to copy verse', 'error');
-            });
-        }
 
-        function shareVerse() {
-            const verse = document.getElementById('featured-verse').textContent.trim();
-            const source = document.getElementById('featured-source').textContent.trim();
-            const text = `"${verse}" ${source}`;
-            
-            if (navigator.share) {
-                Promise.resolve(navigator.share({
-                    title: 'HoliBooks - Verse of the Day',
-                    text: text,
-                    url: window.location.href
-                })).catch(() => {});
-            } else {
-                copyVerse();
-            }
-        }
+            document.addEventListener('DOMContentLoaded', function () {
+                initDailyVerse();
+                initMobileDrawer();
+                initReadingShelf();
+                initCatalogSearch();
 
-        // ===== Daily Verse Rotation =====
-        // Each quote names its verse and translation; see "Data sources and
-        // licences" in README.md before adding or changing one.
-        const dailyVerses = [
-            {
-                text: "Show us the straight path, The path of those whom Thou hast favoured; Not the (path) of those who earn Thine anger nor of those who go astray.",
-                source: "— The Holy Quran, Al-Fatihah 1:6-7 (Pickthall)",
-                url: "religions/islam/quran.html?surah=1"
-            },
-            {
-                text: "Love is patient and is kind. Love doesn’t envy. Love doesn’t brag, is not proud,",
-                source: "— The Bible, 1 Corinthians 13:4 (World English Bible)",
-                url: "religions/christianity/bible.html?book=1corinthians&chapter=13"
-            },
-            {
-                text: "Never the spirit was born; the spirit shall cease to be never; Never was time it was not; End and Beginning are dreams! Birthless and deathless and changeless remaineth the spirit for ever; Death hath not touched it at all, dead though the house of it seems!",
-                source: "— Bhagavad Gita 2:20 (Sir Edwin Arnold, The Song Celestial, 1885)",
-                url: "religions/hinduism/gita.html?chapter=2"
-            },
-            {
-                text: "What is hateful to you, do not do to your fellow: this is the whole Torah; the rest is commentary.",
-                source: "— Talmud, Shabbat 31a",
-                url: "religions/judaism/torah.html?book=leviticus&chapter=19"
-            },
-            {
-                text: "True in the beginning, true through the ages, true even now; O Nanak, true He shall ever be.",
-                source: "— Guru Granth Sahib, Ang 1 (Japji Sahib; tr. HoliBooks)",
-                url: "religions/sikhism/gurbani.html?page=1"
-            },
-            {
-                text: "Better than a thousand meaningless sayings is a single meaningful saying, hearing which brings you peace.",
-                source: "— Dhammapada, verse 100 (Bhikkhu Sujato)",
-                url: "religions/buddhism/tripitaka.html?verse=100"
-            }
-        ];
-
-        function setDailyVerse() {
-            const dayOfYear = Math.floor((new Date() - new Date(new Date().getFullYear(), 0, 0)) / 1000 / 60 / 60 / 24);
-            const verseIndex = dayOfYear % dailyVerses.length;
-            const verse = dailyVerses[verseIndex];
-            
-            document.getElementById('featured-verse').textContent = `"${verse.text}"`;
-            document.getElementById('featured-source').textContent = verse.source;
-            
-            // Update the "Read More" button link to match the current verse
-            const readMoreBtn = document.querySelector('.featured-actions a.btn-primary');
-            if (readMoreBtn && verse.url) {
-                readMoreBtn.href = verse.url;
-            }
-        }
-
-        setDailyVerse();
-
-        // ===== Smooth Scroll for Anchor Links =====
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                const href = this.getAttribute('href');
-                if (!href || href === '#') return;
-                e.preventDefault();
-                const target = document.querySelector(href);
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
+                if ('serviceWorker' in navigator) {
+                    window.addEventListener('load', function () {
+                        navigator.serviceWorker.register('sw.js').catch(function () {
+                            // Ignore registration error in restricted environments
+                        });
                     });
                 }
             });
-        });
-
-        // ===== Aurora Animation Enhancement =====
-        function initAuroraAnimation() {
-            const aurora = document.getElementById('aurora');
-            if (!aurora) return;
-
-            // Add parallax effect on mouse move
-            let ticking = false;
-            document.addEventListener('mousemove', (e) => {
-                if (!ticking) {
-                    window.requestAnimationFrame(() => {
-                        const x = (e.clientX / window.innerWidth - 0.5) * 20;
-                        const y = (e.clientY / window.innerHeight - 0.5) * 20;
-                        
-                        aurora.style.transform = `translate(${x}px, ${y}px)`;
-                        ticking = false;
-                    });
-                    ticking = true;
-                }
-            });
-        }
-
-        initAuroraAnimation();
+        })();
     </script>
 </body>
 

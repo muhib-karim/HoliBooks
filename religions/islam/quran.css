@@ -1,282 +1,154 @@
-/* Quran-specific styles */
+/* Quran reader styles — Arabic RTL & tradition typography */
 
-/* Header */
-.quran-header {
-    text-align: center;
-    padding: var(--space-2xl) var(--space-lg);
-    position: relative;
-}
-
-.quran-header::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 200px;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--islam-primary), transparent);
+:root {
+    --tradition-accent: var(--islam-primary);
 }
 
 .quran-title {
     font-family: var(--font-arabic);
-    font-size: 3.5rem;
+    font-size: clamp(2.1rem, 4.5vw, 3rem);
     font-weight: 700;
     color: var(--islam-primary);
-    text-shadow: 0 0 30px rgba(27, 138, 90, 0.3);
-    letter-spacing: 2px;
-    margin-bottom: var(--space-sm);
+    letter-spacing: 0;
+    line-height: 1.45;
+    margin-bottom: var(--space-xs);
 }
 
 .quran-subtitle {
-    font-size: 1.1rem;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
     color: var(--text-secondary);
-    font-weight: 300;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-}
-
-/* Navigation */
-.quran-nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--space-lg);
-    padding: var(--space-xl);
-    background: var(--bg-secondary);
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--border-color);
-    margin: var(--space-xl) 0;
-}
-
-.surah-selector {
-    display: flex;
-    align-items: center;
-    gap: var(--space-md);
-    flex: 1;
-    min-width: 280px;
-}
-
-.surah-selector label {
     font-weight: 500;
-    color: var(--text-secondary);
-    white-space: nowrap;
-}
-
-.surah-selector .select-wrapper {
-    flex: 1;
-}
-
-.nav-buttons {
-    display: flex;
-    gap: var(--space-sm);
-}
-
-/* Surah Info Card */
-.surah-info-card {
-    background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-card) 100%);
-    border-radius: var(--radius-xl);
-    padding: var(--space-2xl);
-    text-align: center;
-    border: 1px solid var(--border-color);
-    position: relative;
-    overflow: hidden;
-    margin-bottom: var(--space-xl);
-}
-
-.surah-info-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, var(--islam-secondary), var(--islam-primary), var(--islam-secondary));
 }
 
 .surah-arabic-name {
     font-family: var(--font-arabic);
-    font-size: 2.8rem;
-    color: var(--text-arabic);
+    font-size: clamp(1.9rem, 4vw, 2.5rem);
+    color: var(--text-primary);
+    letter-spacing: 0;
+    line-height: 1.5;
     margin-bottom: var(--space-md);
-    text-shadow: 0 0 20px rgba(232, 213, 181, 0.2);
-}
-
-.surah-details {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: var(--space-sm);
-    flex-wrap: wrap;
-    margin-bottom: var(--space-lg);
 }
 
 .surah-details .badge {
-    background: rgba(27, 138, 90, 0.15);
+    background: var(--islam-tint);
+    border-color: transparent;
     color: var(--islam-primary);
 }
 
-.surah-actions {
-    display: flex;
-    justify-content: center;
-    gap: var(--space-md);
-}
-
 .surah-actions .btn-primary {
-    background: linear-gradient(135deg, var(--islam-primary), var(--islam-secondary));
+    background: var(--islam-primary);
+    border-color: var(--islam-primary);
+    color: var(--accent-foreground);
 }
 
-.surah-actions .btn-primary:hover {
-    box-shadow: 0 8px 25px rgba(27, 138, 90, 0.4);
+.surah-actions .btn-primary:hover:not(:disabled) {
+    background: var(--islam-secondary);
+    border-color: var(--islam-secondary);
 }
 
 /* Bismillah Banner */
 .bismillah-banner {
     text-align: center;
     font-family: var(--font-arabic);
-    font-size: 2.2rem;
+    font-size: clamp(1.5rem, 3.2vw, 2rem);
+    line-height: 2;
+    letter-spacing: 0;
     color: var(--islam-primary);
-    padding: var(--space-xl);
-    margin-bottom: var(--space-lg);
-    background: linear-gradient(135deg, rgba(27, 138, 90, 0.08), rgba(13, 92, 60, 0.08));
+    padding: var(--space-lg);
+    margin-bottom: var(--space-sm);
+    background: var(--islam-tint);
     border-radius: var(--radius-lg);
-    border: 1px solid rgba(27, 138, 90, 0.2);
+    border: 1px solid var(--border-color);
 }
 
 /* Verse Cards */
 .verse-card {
-    position: relative;
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-lg);
-    padding: var(--space-xl);
-    padding-left: calc(var(--space-xl) + 40px);
-    transition: all 0.3s ease;
-}
-
-.verse-card:hover {
-    border-color: rgba(27, 138, 90, 0.4);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
+    padding-left: calc(var(--space-lg) + 46px);
 }
 
 .verse-number {
-    background: linear-gradient(135deg, var(--islam-primary), var(--islam-secondary));
+    background: var(--bg-hover);
+    color: var(--islam-primary);
+    border-color: var(--border-color);
 }
 
-/* Enhanced Arabic Text */
 .arabic-text {
     font-family: var(--font-arabic);
-    font-size: 2rem;
-    color: var(--text-arabic);
+    font-size: 1.95em;
+    color: var(--text-primary);
     text-align: right;
     direction: rtl;
-    line-height: 2.6;
-    margin-bottom: var(--space-lg);
-    padding: var(--space-md) 0;
-    border-bottom: 1px solid rgba(27, 138, 90, 0.1);
-    letter-spacing: 0.02em;
+    line-height: 2.35;
+    letter-spacing: 0;
+    margin-bottom: var(--space-md);
+    padding: var(--space-sm) 0 var(--space-md);
+    border-bottom: 1px solid var(--border-color);
+    font-style: normal;
 }
 
 .translation-text {
-    font-size: 1.05rem;
+    font-family: var(--font-serif);
+    font-size: 1.08em;
     color: var(--text-secondary);
-    line-height: 1.9;
-    font-weight: 300;
-    padding-top: var(--space-sm);
+    line-height: 1.82;
+    font-weight: 400;
 }
 
-.verse-audio {
-    position: absolute;
-    top: var(--space-md);
-    right: var(--space-md);
-    opacity: 0;
+.verse-card .verse-actions {
+    opacity: 0.78;
     transition: opacity var(--transition-fast);
 }
 
-.verse-card:hover .verse-audio {
+.verse-card:hover .verse-actions,
+.verse-card:focus-within .verse-actions {
     opacity: 1;
 }
 
-.verse-audio .btn {
-    background: rgba(27, 138, 90, 0.2);
-    color: var(--islam-primary);
-}
-
-.verse-audio .btn:hover {
+.verse-action-btn.active {
     background: var(--islam-primary);
-    color: var(--bg-primary);
+    border-color: var(--islam-primary);
+    color: var(--accent-foreground);
 }
 
-/* Playing state */
-.verse-card.playing {
-    background: rgba(27, 138, 90, 0.08);
+/* Playing & Deep-linked Highlight States (quiet ink border, zero neon) */
+.verse-card.playing,
+.verse-card.highlighted {
+    background: var(--islam-tint);
+    border-color: var(--islam-primary);
+    box-shadow: inset 3px 0 0 var(--islam-primary);
+}
+
+.verse-card.playing .verse-number,
+.verse-card.highlighted .verse-number {
+    background: var(--islam-primary);
+    color: var(--accent-foreground);
     border-color: var(--islam-primary);
 }
 
-.verse-card.playing .verse-number {
-    animation: pulse 1.5s ease-in-out infinite;
-}
-
-/* Responsive */
 @media (max-width: 768px) {
-    .quran-title {
-        font-size: 2.5rem;
-    }
-
-    .quran-nav {
-        flex-direction: column;
-        padding: var(--space-lg);
-    }
-
-    .surah-selector {
-        width: 100%;
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .nav-buttons {
-        width: 100%;
-        justify-content: space-between;
-    }
-
-    .nav-buttons .btn {
-        flex: 1;
-    }
-
-    .surah-arabic-name {
-        font-size: 2.2rem;
+    .verse-card {
+        padding: var(--space-md);
+        padding-left: calc(var(--space-md) + 40px);
     }
 
     .arabic-text {
-        font-size: 1.6rem;
-        line-height: 2.4;
+        font-size: 1.65em;
+        line-height: 2.2;
     }
 
-    .verse-card {
-        padding: var(--space-lg);
-        padding-left: calc(var(--space-lg) + 35px);
+    .verse-card .verse-actions {
+        opacity: 1;
     }
 }
 
 @media (max-width: 480px) {
-    .quran-title {
-        font-size: 2rem;
-    }
-
     .arabic-text {
-        font-size: 1.4rem;
-        line-height: 2.2;
+        font-size: 1.45em;
+        line-height: 2.1;
     }
 
     .bismillah-banner {
-        font-size: 1.6rem;
-        padding: var(--space-lg);
-    }
-
-    .verse-card {
         padding: var(--space-md);
-        padding-left: calc(var(--space-md) + 30px);
     }
 }

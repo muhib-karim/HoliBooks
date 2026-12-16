@@ -245,6 +245,21 @@ function updateChapterHeader(book, chapter) {
     testamentBadge.textContent = isOldTestament ? 'Old Testament' : 'New Testament';
 }
 
+function formatBibleVerseText(rawText) {
+    // Strip KJV paragraph pilcrow markers and separate unspaced marginal glosses (e.g. ".1.4 lemma: Heb. ...")
+    let normalized = String(rawText ?? '').replace(/^¶\s*/, '').replace(/\s+¶\s+/g, ' ');
+    let noteText = '';
+    const marginMatch = normalized.match(/^([\s\S]*?[.?!;:'"”\)])\d+\.\d+\s+([\s\S]+)$/);
+    if (marginMatch) {
+        normalized = marginMatch[1];
+        noteText = marginMatch[2].trim();
+    }
+    const esc = HoliBooks.escapeHTML;
+    return noteText
+        ? `${esc(normalized)}<span class="bible-verse-note"> [${esc(noteText)}]</span>`
+        : esc(normalized);
+}
+
 function renderVerses(verses) {
     if (verses.length === 0) {
         versesContainer.innerHTML = '<p class="loading">No verses found for this chapter.</p>';
@@ -259,7 +274,7 @@ function renderVerses(verses) {
         html += `
             <span class="bible-verse">
                 <sup class="bible-verse-number">${HoliBooks.escapeHTML(verse.verse)}</sup>
-                <span class="bible-verse-text">${HoliBooks.escapeHTML(verse.text)} </span>
+                <span class="bible-verse-text">${formatBibleVerseText(verse.text)} </span>
             </span>
         `;
     });
@@ -379,8 +394,9 @@ function setupEventListeners() {
 }
 
 function updateMobileThemeText() {
-    const isDark = HoliBooks.theme.current === 'dark';
-    document.getElementById('mobile-theme-text').textContent = isDark ? 'Dark Mode' : 'Light Mode';
+    const labels = { light: 'Light Linen', sepia: 'Warm Sepia', dark: 'Obsidian Ink' };
+    const current = HoliBooks.theme.current;
+    document.getElementById('mobile-theme-text').textContent = `Theme: ${labels[current] || 'Light Linen'}`;
 }
 
 function setupMobileMenu() {

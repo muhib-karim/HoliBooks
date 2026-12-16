@@ -26,24 +26,34 @@ function writeRaw(key, value) {
     }
 }
 
-// ===== Theme Management =====
+// ===== Theme Management (Light Linen default, Warm Sepia, Obsidian Ink) =====
+const VALID_THEMES = ['light', 'sepia', 'dark'];
+const savedThemePref = readRaw('holibooks_theme');
+
 const theme = {
-    current: readRaw('holibooks_theme') === 'light' ? 'light' : 'dark',
+    current: VALID_THEMES.includes(savedThemePref) ? savedThemePref : 'light',
 
     init() {
         document.documentElement.setAttribute('data-theme', this.current);
     },
 
     toggle() {
-        this.current = this.current === 'dark' ? 'light' : 'dark';
+        const idx = VALID_THEMES.indexOf(this.current);
+        this.current = VALID_THEMES[(idx + 1) % VALID_THEMES.length];
         document.documentElement.setAttribute('data-theme', this.current);
         writeRaw('holibooks_theme', this.current);
+        if (typeof CustomEvent === 'function' && typeof document.dispatchEvent === 'function') {
+            document.dispatchEvent(new CustomEvent('holibooks:themechange', { detail: { theme: this.current } }));
+        }
     },
 
     set(themeName) {
-        this.current = themeName === 'light' ? 'light' : 'dark';
+        this.current = VALID_THEMES.includes(themeName) ? themeName : 'light';
         document.documentElement.setAttribute('data-theme', this.current);
         writeRaw('holibooks_theme', this.current);
+        if (typeof CustomEvent === 'function' && typeof document.dispatchEvent === 'function') {
+            document.dispatchEvent(new CustomEvent('holibooks:themechange', { detail: { theme: this.current } }));
+        }
     }
 };
 
@@ -306,12 +316,11 @@ function showError(container, message, retryCallback = null) {
     const box = document.createElement('div');
     box.className = 'loading error-state';
     box.setAttribute('role', 'alert');
-    box.style.color = '#ff6b6b';
 
     const text = document.createElement('p');
-    text.style.fontSize = '1.2rem';
-    text.style.marginBottom = '15px';
-    text.textContent = `⚠️ ${message}`;
+    text.style.fontSize = '1.05rem';
+    text.style.marginBottom = '12px';
+    text.textContent = String(message ?? '');
     box.appendChild(text);
 
     if (typeof retryCallback === 'function') {

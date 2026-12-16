@@ -12,7 +12,7 @@ const read = (rel) => readFileSync(path.join(root, rel), 'utf8');
 const READERS = ['islam/quran', 'christianity/bible', 'hinduism/gita', 'judaism/torah', 'sikhism/gurbani', 'buddhism/tripitaka'];
 const PAGES = ['index.html', 'offline.html', ...READERS.map(r => `religions/${r}.html`)];
 const SCRIPTS = ['sw.js', 'js/utils.js', 'js/api-monitor.js', 'js/audio-player.js', 'js/bookmarks.js',
-  'js/language-selector.js', 'js/search-engine.js', 'js/search.js', 'religions/buddhism/dhammapada-data.js', ...READERS.map(r => `religions/${r}.js`)];
+  'js/language-selector.js', 'js/reader-shell.js', 'js/search-engine.js', 'js/search.js', 'religions/buddhism/dhammapada-data.js', ...READERS.map(r => `religions/${r}.js`)];
 const isExternal = (u) => /^(https?:|mailto:|tel:|data:|javascript:|blob:|\/\/|\$\{)/.test(u);
 const resolveLocal = (fromFile, ref) => {
   const clean = ref.split(/[?#]/)[0];

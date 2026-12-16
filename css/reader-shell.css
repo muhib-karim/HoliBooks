@@ -1,0 +1,818 @@
+/* ===== HoliBooks — Unified Archival Reader Shell ===== */
+/* Shared across all 6 scripture readers for sticky headers, reading progress,
+   Light/Sepia/Dark switchers, font-size steppers, verse folios & mobile drawer */
+
+/* Top Reading Progress Hairline */
+.reading-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: transparent;
+    z-index: 120;
+    pointer-events: none;
+}
+
+.reading-progress-bar {
+    height: 100%;
+    background: var(--accent-primary);
+    width: 0%;
+    transition: width 120ms linear;
+}
+
+/* Sticky Secondary Reading Bar (Quran scrolled past masthead) */
+.sticky-header {
+    position: fixed;
+    top: 61px;
+    left: 0;
+    right: 0;
+    background: var(--bg-primary);
+    border-bottom: 1px solid var(--border-color);
+    z-index: 90;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-100%);
+    transition: opacity var(--transition-normal), transform var(--transition-normal), visibility var(--transition-normal);
+}
+
+.sticky-header.scrolled {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+    box-shadow: var(--shadow-sm);
+}
+
+.sticky-header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px var(--space-lg);
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: var(--space-md);
+}
+
+.sticky-surah-info {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    min-width: 0;
+}
+
+.sticky-surah-name {
+    font-family: var(--font-arabic);
+    font-size: 1.25rem;
+    color: var(--islam-primary);
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+.sticky-surah-meta {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.sticky-nav-buttons {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+.sticky-nav-btn {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.sticky-nav-btn:hover:not(:disabled) {
+    background: var(--bg-hover);
+    border-color: var(--border-strong);
+}
+
+.sticky-nav-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Header Action Bar */
+.nav-header .container {
+    max-width: 1320px;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+/* Font Size Stepper */
+.font-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    background: var(--bg-secondary);
+    padding: 3px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+}
+
+.font-control-btn {
+    min-width: 30px;
+    height: 28px;
+    padding: 0 7px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-family: var(--font-primary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: var(--radius-xs);
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.font-control-btn:hover {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+}
+
+.font-scale-readout {
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-muted);
+    padding: 0 6px;
+    min-width: 40px;
+    text-align: center;
+}
+
+/* View Mode Segmented Control */
+.view-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    background: var(--bg-secondary);
+    padding: 3px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+}
+
+.view-toggle-btn {
+    padding: 5px 10px;
+    height: 28px;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    border-radius: var(--radius-xs);
+    font-family: var(--font-primary);
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.view-toggle-btn:hover {
+    color: var(--text-primary);
+}
+
+.view-toggle-btn.active {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+}
+
+/* Legacy Theme Toggle Hook (kept accessible & hidden or compact when 3-way switcher is active) */
+.theme-toggle-sr-compat {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Reader Main Column */
+.reader-shell-main {
+    padding-top: var(--space-lg);
+    padding-bottom: var(--space-3xl);
+}
+
+/* Shared Folio Masthead Header */
+.reader-folio-header,
+.quran-header,
+.bible-header,
+.gita-header,
+.torah-header,
+.gurbani-header,
+.dhamma-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: var(--space-xl) var(--space-md) var(--space-lg);
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: var(--space-lg);
+    position: relative;
+}
+
+.reader-folio-header::after,
+.quran-header::after,
+.bible-header::after,
+.gita-header::after,
+.torah-header::after,
+.gurbani-header::after,
+.dhamma-header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 88px;
+    height: 2px;
+    background: var(--tradition-accent, var(--accent-primary));
+}
+
+.reader-folio-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-primary);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-bottom: var(--space-sm);
+}
+
+.reader-folio-emblem {
+    width: 18px;
+    height: 18px;
+    color: var(--tradition-accent, var(--accent-primary));
+    flex-shrink: 0;
+}
+
+/* Navigation / Selector Toolbar */
+.quran-nav,
+.bible-nav,
+.gita-nav,
+.torah-nav,
+.gurbani-nav,
+.dhamma-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding: var(--space-md) var(--space-lg);
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    margin: var(--space-lg) 0;
+}
+
+.surah-selector,
+.book-selector,
+.chapter-selector,
+.ang-selector {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.surah-selector { flex: 1; min-width: 240px; }
+.book-selector { flex: 2; min-width: 200px; }
+.chapter-selector { flex: 1; min-width: 140px; }
+
+.surah-selector label,
+.book-selector label,
+.chapter-selector label,
+.ang-selector label,
+.quick-nav span {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.surah-selector .select-wrapper,
+.book-selector .select-wrapper,
+.chapter-selector .select-wrapper {
+    flex: 1;
+}
+
+.quick-nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+.quick-nav-input {
+    width: 76px;
+    height: 40px;
+    padding: 6px 8px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.9rem;
+}
+
+.quick-nav-input:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+}
+
+.nav-buttons {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+/* Chapter / Surah / Ang Specimen Header Card */
+.surah-info-card,
+.chapter-info-card,
+.ang-info-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl) var(--space-lg);
+    text-align: center;
+    border: 1px solid var(--border-color);
+    border-top: 2px solid var(--tradition-accent, var(--accent-primary));
+    position: relative;
+    margin-bottom: var(--space-xl);
+}
+
+.surah-details,
+.chapter-details {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+    margin-bottom: var(--space-md);
+}
+
+.surah-details:last-child,
+.chapter-details:last-child {
+    margin-bottom: 0;
+}
+
+.surah-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-top: var(--space-md);
+}
+
+/* Verse Container & Font Scaling */
+.verses-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    font-size: calc(1rem * var(--reader-font-scale, 1));
+}
+
+.verse-card,
+.shloka-card,
+.shabad-card,
+.gatha-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    margin-bottom: 0;
+    position: relative;
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.verse-card:hover,
+.shloka-card:hover,
+.shabad-card:hover,
+.gatha-card:hover {
+    border-color: var(--border-strong);
+}
+
+/* Verse Action Buttons */
+.verse-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    margin-top: var(--space-md);
+    padding-top: var(--space-sm);
+    border-top: 1px solid var(--border-color);
+}
+
+.verse-action-btn {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.verse-action-btn:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+    border-color: var(--border-strong);
+}
+
+.verse-action-btn.active {
+    background: var(--accent-primary);
+    color: var(--accent-foreground);
+    border-color: var(--accent-primary);
+}
+
+.verse-action-btn.active svg {
+    fill: currentColor;
+}
+
+/* Floating Reading Percentage Indicator */
+.progress-indicator {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-full);
+    padding: 6px 14px;
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    color: var(--text-secondary);
+    z-index: 90;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.progress-percentage {
+    color: var(--accent-secondary);
+    font-weight: 600;
+}
+
+/* Mobile Menu Button & Drawer */
+.mobile-menu-btn {
+    display: none;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.mobile-menu-btn:hover {
+    background: var(--bg-hover);
+    border-color: var(--border-strong);
+}
+
+.mobile-menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(17, 16, 14, 0.45);
+    z-index: 1990;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition-normal), visibility var(--transition-normal);
+}
+
+.mobile-menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: min(85vw, 330px);
+    height: 100vh;
+    height: 100dvh;
+    background: var(--bg-primary);
+    border-left: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-lg);
+    z-index: 2000;
+    transition: right var(--transition-normal);
+    overflow-y: auto;
+    padding: var(--space-lg);
+}
+
+.mobile-menu.active {
+    right: 0;
+}
+
+.mobile-menu-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: var(--space-md);
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: var(--space-lg);
+}
+
+.mobile-menu-title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.mobile-menu-close {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.mobile-nav-links {
+    list-style: none;
+    margin-bottom: var(--space-lg);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: var(--space-md);
+}
+
+.mobile-nav-links li {
+    margin-bottom: 4px;
+}
+
+.mobile-nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link.active {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+.mobile-nav-link.active {
+    border-left: 2px solid var(--accent-primary);
+}
+
+.mobile-section-title {
+    font-family: var(--font-primary);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: var(--space-sm);
+}
+
+.mobile-view-toggle,
+.mobile-font-controls,
+.mobile-theme-group {
+    margin-bottom: var(--space-lg);
+}
+
+.mobile-view-options,
+.mobile-language-options {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: var(--space-md);
+}
+
+.mobile-view-option,
+.mobile-language-option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: 10px 12px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    cursor: pointer;
+    font-family: var(--font-primary);
+    font-size: 0.9rem;
+    text-align: left;
+    width: 100%;
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.mobile-view-option.active,
+.mobile-language-option.active {
+    border-color: var(--accent-primary);
+    background: var(--accent-subtle);
+    font-weight: 500;
+}
+
+.mobile-view-option.active::before,
+.mobile-language-option.active::before {
+    content: '✓';
+    color: var(--accent-secondary);
+    font-weight: 700;
+}
+
+.mobile-font-buttons {
+    display: flex;
+    gap: var(--space-sm);
+}
+
+.mobile-font-btn {
+    flex: 1;
+    min-height: 40px;
+    padding: 8px 12px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    cursor: pointer;
+    font-family: var(--font-primary);
+    font-weight: 500;
+}
+
+.mobile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.mobile-action-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: 10px 14px;
+    min-height: 42px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    cursor: pointer;
+    width: 100%;
+    font-family: var(--font-primary);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.mobile-action-btn:hover {
+    border-color: var(--border-strong);
+    background: var(--bg-hover);
+}
+
+/* Shared Archival Reader Footer */
+.reader-footer {
+    margin-top: var(--space-3xl);
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.reader-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.reader-footer-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+}
+
+.reader-footer-links a:hover {
+    color: var(--accent-secondary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.translation-credit {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    text-align: center;
+    margin-top: var(--space-lg);
+}
+
+/* Responsive Rules */
+@media (max-width: 1260px) {
+    .nav-links {
+        display: none;
+    }
+
+    .mobile-menu-btn {
+        display: inline-flex;
+    }
+}
+
+@media (max-width: 1024px) {
+    .nav-actions .font-controls,
+    .nav-actions .view-toggle {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-actions #language-btn,
+    .nav-actions #version-btn {
+        display: none;
+    }
+
+    .theme-choice-btn {
+        padding: 0 8px;
+        font-size: 0.74rem;
+    }
+
+    .sticky-header-content {
+        padding: 8px var(--space-md);
+    }
+
+    .sticky-surah-meta {
+        display: none;
+    }
+
+    .quran-nav,
+    .bible-nav,
+    .gita-nav,
+    .torah-nav,
+    .gurbani-nav,
+    .dhamma-nav {
+        flex-direction: column;
+        align-items: stretch;
+        padding: var(--space-md);
+    }
+
+    .surah-selector,
+    .book-selector,
+    .chapter-selector,
+    .ang-selector {
+        width: 100%;
+    }
+
+    .nav-buttons {
+        width: 100%;
+    }
+
+    .nav-buttons .btn {
+        flex: 1;
+    }
+
+    .progress-indicator {
+        bottom: 16px;
+        left: 16px;
+        font-size: 0.75rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .theme-choice-btn {
+        height: 26px;
+        padding: 0 7px;
+        font-size: 0.72rem;
+        gap: 4px;
+    }
+
+    .theme-swatch {
+        width: 8px;
+        height: 8px;
+    }
+}

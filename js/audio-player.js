@@ -34,12 +34,12 @@ class AudioPlayer {
                     </div>
                     
                     <div class="audio-controls">
-                        <button class="btn btn-icon btn-secondary" id="audio-prev" title="Previous">
+                        <button class="btn btn-icon btn-secondary" id="audio-prev" title="Previous" aria-label="Previous verse">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
                             </svg>
                         </button>
-                        <button class="btn btn-icon btn-primary" id="audio-play" title="Play/Pause">
+                        <button class="btn btn-icon btn-primary" id="audio-play" title="Play/Pause" aria-label="Play or pause">
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" id="play-icon">
                                 <path d="M8 5v14l11-7z"/>
                             </svg>
@@ -47,7 +47,7 @@ class AudioPlayer {
                                 <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
                             </svg>
                         </button>
-                        <button class="btn btn-icon btn-secondary" id="audio-next" title="Next">
+                        <button class="btn btn-icon btn-secondary" id="audio-next" title="Next" aria-label="Next verse">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
                             </svg>
@@ -63,15 +63,15 @@ class AudioPlayer {
                     </div>
                     
                     <div class="audio-extras">
-                        <button class="btn btn-icon btn-secondary" id="audio-speed" title="Playback Speed">
+                        <button class="btn btn-icon btn-secondary" id="audio-speed" title="Playback Speed" aria-label="Playback speed">
                             1x
                         </button>
-                        <button class="btn btn-icon btn-secondary" id="audio-loop" title="Loop">
+                        <button class="btn btn-icon btn-secondary" id="audio-loop" title="Loop" aria-label="Toggle loop">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/>
                             </svg>
                         </button>
-                        <button class="btn btn-icon btn-secondary" id="audio-close" title="Close">
+                        <button class="btn btn-icon btn-secondary" id="audio-close" title="Close" aria-label="Close audio player">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
                             </svg>

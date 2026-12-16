@@ -42,17 +42,18 @@ class GlobalSearch {
     createModalUI() {
         const modalHTML = `
             <div class="search-modal-overlay" id="search-modal-overlay">
-                <div class="search-modal" id="search-modal">
+                <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search scriptures">
                     <div class="search-modal-header">
                         <div class="search-input-wrapper">
-                            <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                 <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
                             </svg>
-                            <input type="text" id="search-input" placeholder="Search scriptures, verses, chapters..." class="search-input" autocomplete="off">
+                            <label for="search-input" class="visually-hidden">Search scriptures</label>
+                            <input type="text" id="search-input" placeholder="Search scriptures, verses, chapters" class="search-input" autocomplete="off">
                             <div class="search-shortcut">ESC</div>
                         </div>
-                        <button class="btn btn-icon btn-secondary" id="search-modal-close">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <button class="btn btn-icon btn-secondary" id="search-modal-close" aria-label="Close search">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                 <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
                             </svg>
                         </button>
@@ -92,8 +93,8 @@ class GlobalSearch {
             </div>
 
             <!-- Floating Search Button -->
-            <button class="search-fab" id="search-fab" title="Search (Ctrl+K)">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <button class="search-fab" id="search-fab" title="Search (Ctrl+K)" aria-label="Search scriptures">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
                 </svg>
             </button>
@@ -103,12 +104,8 @@ class GlobalSearch {
         styles.textContent = `
             .search-modal-overlay {
                 position: fixed;
-                top: 0;
-                left: 0;
-                right: 0;
-                bottom: 0;
-                background: rgba(0, 0, 0, 0.7);
-                backdrop-filter: blur(8px);
+                inset: 0;
+                background: rgba(17, 16, 14, 0.55);
                 z-index: 3000;
                 display: flex;
                 align-items: flex-start;
@@ -116,7 +113,7 @@ class GlobalSearch {
                 padding-top: 10vh;
                 opacity: 0;
                 visibility: hidden;
-                transition: opacity 0.2s, visibility 0.2s;
+                transition: opacity var(--transition-fast), visibility var(--transition-fast);
             }
 
             .search-modal-overlay.open {
@@ -125,25 +122,25 @@ class GlobalSearch {
             }
 
             .search-modal {
-                width: 90%;
+                width: 92%;
                 max-width: 640px;
-                background: var(--bg-secondary);
-                border: 1px solid var(--border-color);
-                border-radius: var(--radius-xl);
+                background: var(--bg-elevated, var(--bg-card));
+                border: 1px solid var(--border-strong, var(--border-color));
+                border-radius: var(--radius-lg);
                 box-shadow: var(--shadow-lg);
                 overflow: hidden;
-                transform: scale(0.95) translateY(-10px);
-                transition: transform 0.2s;
+                transform: translateY(-8px);
+                transition: transform var(--transition-normal);
             }
 
             .search-modal-overlay.open .search-modal {
-                transform: scale(1) translateY(0);
+                transform: translateY(0);
             }
 
             .search-modal-header {
                 display: flex;
                 align-items: center;
-                gap: var(--space-md);
+                gap: var(--space-sm);
                 padding: var(--space-md) var(--space-lg);
                 border-bottom: 1px solid var(--border-color);
             }
@@ -152,11 +149,11 @@ class GlobalSearch {
                 flex: 1;
                 display: flex;
                 align-items: center;
-                gap: var(--space-md);
+                gap: var(--space-sm);
                 background: var(--bg-primary);
-                border: 1px solid var(--border-color);
+                border: 1px solid var(--border-strong, var(--border-color));
                 border-radius: var(--radius-md);
-                padding: var(--space-sm) var(--space-md);
+                padding: 8px 12px;
             }
 
             .search-input-wrapper:focus-within {
@@ -173,7 +170,8 @@ class GlobalSearch {
                 background: transparent;
                 border: none;
                 color: var(--text-primary);
-                font-size: 1rem;
+                font-family: var(--font-primary);
+                font-size: 0.96rem;
                 outline: none;
             }
 
@@ -182,27 +180,26 @@ class GlobalSearch {
             }
 
             .search-shortcut {
-                font-size: 0.75rem;
+                font-size: 0.72rem;
                 color: var(--text-muted);
                 background: var(--bg-secondary);
                 padding: 2px 6px;
-                border-radius: 4px;
+                border-radius: var(--radius-xs);
                 border: 1px solid var(--border-color);
             }
 
             .search-modal-body {
-                max-height: 50vh;
+                max-height: 52vh;
                 overflow-y: auto;
                 padding: var(--space-md) 0;
             }
 
             .search-section-title {
-                font-size: 0.75rem;
+                font-size: 0.8125rem;
                 font-weight: 600;
                 color: var(--text-muted);
-                text-transform: uppercase;
-                letter-spacing: 1px;
-                padding: var(--space-sm) var(--space-lg);
+                letter-spacing: 0.01em;
+                padding: var(--space-xs) var(--space-lg);
             }
 
             .search-recent-list,
@@ -215,10 +212,11 @@ class GlobalSearch {
                 display: flex;
                 align-items: center;
                 gap: var(--space-md);
-                padding: var(--space-md);
+                padding: 10px 12px;
                 border-radius: var(--radius-md);
+                border: 1px solid transparent;
                 cursor: pointer;
-                transition: background 0.15s;
+                transition: background-color var(--transition-fast), border-color var(--transition-fast);
             }
 
             .search-recent-item:hover,
@@ -226,6 +224,7 @@ class GlobalSearch {
             .search-recent-item.selected,
             .search-result-item.selected {
                 background: var(--bg-hover);
+                border-color: var(--border-color);
             }
 
             .search-recent-item svg,
@@ -240,9 +239,12 @@ class GlobalSearch {
             }
 
             .search-recent-remove {
-                opacity: 0;
+                opacity: 0.6;
+                background: transparent;
+                border: none;
+                cursor: pointer;
                 color: var(--text-muted);
-                transition: opacity 0.15s;
+                transition: opacity var(--transition-fast), color var(--transition-fast);
             }
 
             .search-recent-item:hover .search-recent-remove {
@@ -257,43 +259,42 @@ class GlobalSearch {
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
-                padding: var(--space-sm) var(--space-lg);
+                padding: var(--space-xs) var(--space-lg) var(--space-sm);
                 border-bottom: 1px solid var(--border-color);
                 margin-bottom: var(--space-sm);
-            }
-
-            .search-results-count {
-                font-size: 0.875rem;
+                font-size: 0.85rem;
                 color: var(--text-secondary);
             }
 
             .search-result-item {
                 flex-direction: column;
                 align-items: flex-start;
-                gap: var(--space-sm);
+                gap: 6px;
             }
 
             .search-result-meta {
                 display: flex;
                 align-items: center;
                 gap: var(--space-sm);
-                font-size: 0.875rem;
+                font-size: 0.8125rem;
             }
 
             .search-result-religion {
-                display: flex;
+                display: inline-flex;
                 align-items: center;
-                gap: var(--space-xs);
-                color: var(--accent-primary);
+                gap: 6px;
+                font-weight: 500;
+                color: var(--accent-secondary, var(--accent-primary));
             }
 
             .search-result-reference {
-                color: var(--text-secondary);
+                color: var(--text-muted);
             }
 
             .search-result-text {
+                font-family: var(--font-serif, serif);
                 color: var(--text-primary);
-                line-height: 1.5;
+                line-height: 1.65;
                 display: -webkit-box;
                 -webkit-line-clamp: 2;
                 -webkit-box-orient: vertical;
@@ -301,7 +302,8 @@ class GlobalSearch {
             }
 
             .search-result-highlight {
-                background: rgba(201, 165, 92, 0.3);
+                background: var(--accent-subtle, rgba(140, 106, 43, 0.14));
+                border-bottom: 1px solid var(--accent-primary);
                 border-radius: 2px;
                 padding: 0 2px;
             }
@@ -309,29 +311,30 @@ class GlobalSearch {
             .search-suggestions-list {
                 display: flex;
                 flex-wrap: wrap;
-                gap: var(--space-sm);
-                padding: 0 var(--space-lg);
+                gap: var(--space-xs);
+                padding: var(--space-xs) var(--space-lg);
             }
 
             .search-suggestion-chip {
-                background: var(--bg-hover);
+                background: var(--bg-secondary);
                 border: 1px solid var(--border-color);
                 border-radius: var(--radius-full);
-                padding: var(--space-sm) var(--space-md);
+                padding: 6px 12px;
                 color: var(--text-secondary);
-                font-size: 0.875rem;
+                font-family: var(--font-primary);
+                font-size: 0.85rem;
                 cursor: pointer;
-                transition: all 0.15s;
+                transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
             }
 
             .search-suggestion-chip:hover {
-                background: var(--accent-primary);
-                color: var(--bg-primary);
-                border-color: var(--accent-primary);
+                background: var(--primary);
+                color: var(--primary-foreground);
+                border-color: var(--primary);
             }
 
             .search-modal-footer {
-                padding: var(--space-md) var(--space-lg);
+                padding: var(--space-sm) var(--space-lg);
                 border-top: 1px solid var(--border-color);
                 background: var(--bg-primary);
             }
@@ -346,7 +349,7 @@ class GlobalSearch {
             .search-shortcuts-hint kbd {
                 background: var(--bg-secondary);
                 border: 1px solid var(--border-color);
-                border-radius: 4px;
+                border-radius: var(--radius-xs);
                 padding: 2px 6px;
                 font-family: inherit;
             }
@@ -354,27 +357,33 @@ class GlobalSearch {
             /* Floating Search Button */
             .search-fab {
                 position: fixed;
-                bottom: 20px;
-                right: 20px;
-                width: 56px;
-                height: 56px;
-                border-radius: 50%;
-                background: var(--bg-card);
-                border: 1px solid var(--border-color);
+                bottom: 24px;
+                right: 24px;
+                width: 48px;
+                height: 48px;
+                border-radius: var(--radius-full);
+                background: var(--bg-elevated, var(--bg-card));
+                border: 1px solid var(--border-strong, var(--border-color));
                 color: var(--text-primary);
                 cursor: pointer;
                 display: flex;
                 align-items: center;
                 justify-content: center;
                 box-shadow: var(--shadow-md);
-                transition: all 0.3s;
-                z-index: 100;
+                transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+                z-index: 95;
             }
 
             .search-fab:hover {
-                background: var(--accent-primary);
-                color: var(--bg-primary);
-                transform: scale(1.1);
+                background: var(--primary);
+                color: var(--primary-foreground);
+                border-color: var(--primary);
+            }
+
+            @media (max-width: 1180px) {
+                .search-fab {
+                    display: none;
+                }
             }
 
             @media (max-width: 768px) {
@@ -386,15 +395,8 @@ class GlobalSearch {
                 .search-modal {
                     width: 100%;
                     max-width: 100%;
-                    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
-                    max-height: 80vh;
-                }
-
-                .search-fab {
-                    bottom: 80px;
-                    right: 16px;
-                    width: 48px;
-                    height: 48px;
+                    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+                    max-height: 82vh;
                 }
 
                 .search-shortcuts-hint {
@@ -698,14 +700,14 @@ class GlobalSearch {
 
     getReligionIcon(religion) {
         const icons = {
-            islam: '☪️',
-            christianity: '✝️',
-            hinduism: '🕉️',
-            judaism: '✡️',
-            sikhism: '🪯',
-            buddhism: '☸️'
+            islam: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15.5 5.2A7.5 7.5 0 1 0 19 17.8 6.5 6.5 0 0 1 15.5 5.2Z"/><circle cx="17.5" cy="7.5" r="1.3" fill="currentColor" stroke="none"/></svg>',
+            christianity: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M6 9h12"/></svg>',
+            hinduism: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/></svg>',
+            judaism: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><polygon points="12,3 20,17 4,17"/><polygon points="12,21 20,7 4,7"/></svg>',
+            sikhism: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 3v18M6 17c1.5-3 3-6 6-10M18 17c-1.5-3-3-6-6-10"/></svg>',
+            buddhism: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M12 3.5v6.5M12 14v6.5M3.5 12H10M14 12h6.5"/></svg>'
         };
-        return icons[religion] || '📖';
+        return icons[religion] || '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v18H6.5A2.5 2.5 0 0 1 4 18.5v-13ZM20 5.5A2.5 2.5 0 0 0 17.5 3H12v18h5.5A2.5 2.5 0 0 0 20 18.5v-13Z"/></svg>';
     }
 
     navigateToResult(result, query = '') {

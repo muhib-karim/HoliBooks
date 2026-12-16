@@ -1,0 +1,814 @@
+/* ===== HoliBooks — Archival Catalog & Offline Page Styles ===== */
+
+/* Desktop Search Trigger in Header */
+.nav-search-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 12px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-full);
+    color: var(--text-secondary);
+    font-family: var(--font-primary);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.nav-search-btn:hover {
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+    background: var(--bg-hover);
+}
+
+.nav-search-btn kbd {
+    font-family: var(--font-primary);
+    font-size: 0.7rem;
+    padding: 1px 5px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-xs);
+    background: var(--bg-elevated);
+    color: var(--text-muted);
+}
+
+/* ===== Hero Exhibition Grid ===== */
+.home-hero {
+    padding: clamp(36px, 5vw, 68px) 0 clamp(40px, 5vw, 64px);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(28px, 4vw, 56px);
+    align-items: start;
+}
+
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-primary);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--accent-secondary);
+    margin-bottom: var(--space-md);
+}
+
+.hero-eyebrow-rule {
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--accent-primary);
+}
+
+.hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.35rem, 4.4vw, 3.5rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin-bottom: var(--space-md);
+    max-width: 15ch;
+}
+
+.hero-lead {
+    font-family: var(--font-serif);
+    font-size: clamp(1.0625rem, 1.35vw, 1.2rem);
+    line-height: 1.72;
+    color: var(--text-secondary);
+    max-width: 56ch;
+    margin-bottom: var(--space-lg);
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-xl);
+}
+
+.hero-colophon {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-md);
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--border-color);
+}
+
+.hero-colophon-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.hero-colophon-value {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+
+.hero-colophon-label {
+    font-family: var(--font-primary);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.35;
+}
+
+/* Specimen of the Day Folio Card */
+.hero-specimen {
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-top: 2px solid var(--accent-primary);
+    border-radius: var(--radius-lg);
+    padding: clamp(22px, 3vw, 32px);
+    box-shadow: var(--shadow-sm);
+}
+
+.specimen-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding-bottom: var(--space-md);
+    margin-bottom: var(--space-lg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.specimen-kicker {
+    font-family: var(--font-primary);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--accent-secondary);
+}
+
+.specimen-cycle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    min-height: 30px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-family: var(--font-primary);
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.specimen-cycle-btn:hover {
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+    background: var(--bg-hover);
+}
+
+.specimen-quote {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(1.15rem, 1.65vw, 1.375rem);
+    line-height: 1.72;
+    color: var(--text-primary);
+    padding-left: var(--space-md);
+    border-left: 2px solid var(--accent-primary);
+    margin: 0 0 var(--space-md) 0;
+}
+
+.specimen-citation {
+    display: block;
+    font-family: var(--font-primary);
+    font-style: normal;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-lg);
+}
+
+.featured-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+}
+
+/* ===== Section Shared Headers ===== */
+.home-section {
+    padding: clamp(44px, 5vw, 68px) 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.section-header-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-md);
+    margin-bottom: var(--space-xl);
+}
+
+.section-eyebrow {
+    font-family: var(--font-primary);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--accent-secondary);
+    margin-bottom: 4px;
+}
+
+.section-heading {
+    font-family: var(--font-display);
+    font-size: clamp(1.65rem, 2.8vw, 2.15rem);
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.section-note {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    color: var(--text-secondary);
+    max-width: 44ch;
+}
+
+/* ===== Continue Reading & Bookmarks Shelf ===== */
+.shelf-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-md);
+}
+
+.shelf-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding: var(--space-md) var(--space-lg);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.shelf-card:hover {
+    border-color: var(--border-strong);
+    background: var(--bg-elevated);
+}
+
+.shelf-card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.shelf-card-title {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.shelf-card-sub {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+/* ===== Inline Cross-Script Search Desk ===== */
+.catalog-search-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: clamp(20px, 3vw, 28px);
+}
+
+.catalog-search-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    align-items: center;
+    margin-bottom: var(--space-md);
+}
+
+.catalog-input-wrap {
+    position: relative;
+    flex: 1 1 280px;
+}
+
+.catalog-search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+.catalog-search-input {
+    width: 100%;
+    height: 44px;
+    padding: 0 16px 0 42px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-family: var(--font-primary);
+    font-size: 0.95rem;
+    transition: border-color var(--transition-fast);
+}
+
+.catalog-search-input:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+}
+
+.catalog-search-input:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+}
+
+.catalog-filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: var(--space-md);
+}
+
+.catalog-filter-btn {
+    padding: 5px 12px;
+    min-height: 30px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-full);
+    color: var(--text-secondary);
+    font-family: var(--font-primary);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.catalog-filter-btn:hover {
+    color: var(--text-primary);
+    border-color: var(--border-strong);
+}
+
+.catalog-filter-btn.active {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    border-color: var(--primary);
+}
+
+.catalog-results-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+    padding-bottom: var(--space-sm);
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: var(--space-md);
+}
+
+.catalog-sample-queries {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.catalog-sample-chip {
+    padding: 2px 9px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xs);
+    color: var(--text-secondary);
+    font-family: var(--font-primary);
+    font-size: 0.78rem;
+    cursor: pointer;
+}
+
+.catalog-sample-chip:hover {
+    border-color: var(--accent-primary);
+    color: var(--text-primary);
+}
+
+.catalog-results-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-md);
+}
+
+.catalog-result-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: var(--space-md);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    transition: border-color var(--transition-fast);
+}
+
+.catalog-result-card:hover {
+    border-color: var(--accent-primary);
+}
+
+.catalog-result-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent-secondary);
+}
+
+.catalog-result-text {
+    font-family: var(--font-serif);
+    font-size: 0.96rem;
+    line-height: 1.6;
+    color: var(--text-primary);
+}
+
+.catalog-result-text mark {
+    background: var(--accent-subtle);
+    color: var(--text-primary);
+    padding: 0 2px;
+    border-radius: 2px;
+}
+
+/* ===== Six Traditions Folio Catalog ===== */
+.traditions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-lg);
+}
+
+.folio-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-top: 3px solid var(--folio-accent, var(--accent-primary));
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    color: var(--text-primary);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+}
+
+.folio-card:hover {
+    border-color: var(--border-strong);
+    border-top-color: var(--folio-accent, var(--accent-primary));
+    background: var(--bg-elevated);
+    box-shadow: var(--shadow-sm);
+}
+
+.folio-card[data-tradition="islam"] { --folio-accent: var(--islam-primary); }
+.folio-card[data-tradition="christianity"] { --folio-accent: var(--christianity-primary); }
+.folio-card[data-tradition="hinduism"] { --folio-accent: var(--hinduism-primary); }
+.folio-card[data-tradition="judaism"] { --folio-accent: var(--judaism-primary); }
+.folio-card[data-tradition="sikhism"] { --folio-accent: var(--sikhism-primary); }
+.folio-card[data-tradition="buddhism"] { --folio-accent: var(--buddhism-primary); }
+
+.folio-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-md);
+}
+
+.folio-emblem {
+    width: 28px;
+    height: 28px;
+    color: var(--folio-accent, var(--accent-primary));
+    flex-shrink: 0;
+}
+
+.folio-index-num {
+    font-family: var(--font-primary);
+    font-size: 0.78rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-muted);
+}
+
+.folio-script-specimen {
+    font-size: 1.45rem;
+    line-height: 1.5;
+    color: var(--folio-accent, var(--text-primary));
+    margin-bottom: 6px;
+    min-height: 2.2rem;
+}
+
+.folio-script-specimen--arabic {
+    font-family: var(--font-arabic);
+    direction: rtl;
+    text-align: left;
+    letter-spacing: 0;
+    font-size: 1.7rem;
+}
+
+.folio-script-specimen--hebrew {
+    font-family: var(--font-hebrew);
+    direction: rtl;
+    text-align: left;
+    letter-spacing: 0;
+    font-size: 1.65rem;
+}
+
+.folio-script-specimen--devanagari {
+    font-family: var(--font-devanagari);
+}
+
+.folio-script-specimen--gurmukhi {
+    font-family: var(--font-gurmukhi);
+}
+
+.folio-script-specimen--pali {
+    font-family: var(--font-pali);
+}
+
+.folio-script-specimen--latin {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.25rem;
+}
+
+.folio-title {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: var(--space-xs);
+}
+
+.folio-desc {
+    font-family: var(--font-serif);
+    font-size: 0.96rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-lg);
+}
+
+.folio-card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--border-color);
+    font-size: 0.8125rem;
+}
+
+.folio-scope {
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.folio-action {
+    font-weight: 600;
+    color: var(--folio-accent, var(--accent-secondary));
+}
+
+/* ===== Archival Principles Band ===== */
+.principles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-lg);
+}
+
+.principle-card {
+    padding: var(--space-lg);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+}
+
+.principle-num {
+    font-family: var(--font-primary);
+    font-size: 0.78rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent-secondary);
+    margin-bottom: var(--space-xs);
+}
+
+.principle-title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: var(--space-xs);
+}
+
+.principle-copy {
+    font-family: var(--font-serif);
+    font-size: 0.96rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+}
+
+/* ===== Archival Footer ===== */
+.home-footer {
+    padding: clamp(36px, 5vw, 56px) 0 40px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+    gap: var(--space-xl);
+    padding-bottom: var(--space-xl);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.footer-brand-name {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--space-xs);
+}
+
+.footer-brand-copy {
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    max-width: 36ch;
+}
+
+.footer-col-title {
+    font-family: var(--font-primary);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--space-sm);
+}
+
+.footer-col-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.footer-col-links a {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.footer-col-links a:hover {
+    color: var(--accent-secondary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding-top: var(--space-lg);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* ===== Offline Folio Page ===== */
+.offline-shell {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-xl) var(--space-md);
+}
+
+.offline-folio {
+    width: 100%;
+    max-width: 560px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-top: 3px solid var(--accent-primary);
+    border-radius: var(--radius-lg);
+    padding: clamp(28px, 4vw, 44px);
+    box-shadow: var(--shadow-md);
+}
+
+.offline-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding-bottom: var(--space-md);
+    margin-bottom: var(--space-lg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.offline-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-secondary);
+}
+
+.offline-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3vw, 2.2rem);
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: var(--space-sm);
+}
+
+.offline-lead {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    line-height: 1.72;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-lg);
+}
+
+.offline-notes {
+    list-style: none;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: var(--space-md) var(--space-lg);
+    margin-bottom: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+}
+
+.offline-notes li {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.offline-notes li::before {
+    content: '—';
+    color: var(--accent-primary);
+    flex-shrink: 0;
+}
+
+.offline-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}
+
+/* ===== Responsive Catalog Rules ===== */
+@media (max-width: 1024px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .traditions-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .principles-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-search-btn {
+        display: none;
+    }
+
+    .hero-colophon {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .traditions-grid,
+    .principles-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+}

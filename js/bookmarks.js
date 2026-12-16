@@ -76,7 +76,7 @@ class BookmarkManager {
         this.bookmarks.unshift(newBookmark);
         this.saveToStorage();
         this.renderBookmarks();
-        this.showToast('Verse bookmarked!', 'success');
+        this.showToast('Verse bookmarked', 'success');
         return true;
     }
 
@@ -115,23 +115,24 @@ class BookmarkManager {
     createDrawerUI() {
         const drawerHTML = `
             <div class="bookmark-drawer-overlay" id="bookmark-drawer-overlay">
-                <div class="bookmark-drawer" id="bookmark-drawer">
+                <div class="bookmark-drawer" id="bookmark-drawer" role="dialog" aria-modal="true" aria-label="Bookmarks">
                     <div class="bookmark-drawer-header">
                         <div class="bookmark-drawer-title">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                 <path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/>
                             </svg>
                             <span>My Bookmarks</span>
-                            <span class="bookmark-count" id="bookmark-count">0</span>
+                            <span class="bookmark-count tabular-nums" id="bookmark-count">0</span>
                         </div>
-                        <button class="btn btn-icon btn-secondary" id="bookmark-drawer-close">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <button class="btn btn-icon btn-secondary" id="bookmark-drawer-close" aria-label="Close bookmarks">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                 <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
                             </svg>
                         </button>
                     </div>
                     <div class="bookmark-search">
-                        <input type="text" id="bookmark-search" placeholder="Search bookmarks..." class="bookmark-search-input">
+                        <label for="bookmark-search" class="visually-hidden">Filter saved bookmarks</label>
+                        <input type="text" id="bookmark-search" placeholder="Filter bookmarks" class="bookmark-search-input">
                     </div>
                     <div class="bookmark-list" id="bookmark-list">
                         <!-- Bookmarks will be rendered here -->
@@ -154,11 +155,11 @@ class BookmarkManager {
             </div>
 
             <!-- Floating Bookmark Button -->
-            <button class="bookmark-fab" id="bookmark-fab" title="My Bookmarks">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <button class="bookmark-fab" id="bookmark-fab" title="My Bookmarks" aria-label="Open saved bookmarks">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/>
                 </svg>
-                <span class="bookmark-fab-count" id="bookmark-fab-count">0</span>
+                <span class="bookmark-fab-count tabular-nums" id="bookmark-fab-count">0</span>
             </button>
         `;
 
@@ -167,16 +168,12 @@ class BookmarkManager {
         styles.textContent = `
             .bookmark-drawer-overlay {
                 position: fixed;
-                top: 0;
-                left: 0;
-                right: 0;
-                bottom: 0;
-                background: rgba(0, 0, 0, 0.5);
-                backdrop-filter: blur(4px);
+                inset: 0;
+                background: rgba(17, 16, 14, 0.5);
                 z-index: 2000;
                 opacity: 0;
                 visibility: hidden;
-                transition: opacity 0.3s, visibility 0.3s;
+                transition: opacity var(--transition-normal), visibility var(--transition-normal);
             }
 
             .bookmark-drawer-overlay.open {
@@ -192,11 +189,12 @@ class BookmarkManager {
                 max-width: 420px;
                 height: 100%;
                 background: var(--bg-primary);
-                border-left: 1px solid var(--border-color);
+                border-left: 1px solid var(--border-strong, var(--border-color));
+                box-shadow: var(--shadow-lg);
                 display: flex;
                 flex-direction: column;
                 transform: translateX(100%);
-                transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+                transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
             }
 
             .bookmark-drawer-overlay.open .bookmark-drawer {
@@ -207,16 +205,17 @@ class BookmarkManager {
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
-                padding: var(--space-lg) var(--space-xl);
+                padding: var(--space-md) var(--space-lg);
                 border-bottom: 1px solid var(--border-color);
             }
 
             .bookmark-drawer-title {
                 display: flex;
                 align-items: center;
-                gap: var(--space-md);
-                font-size: 1.25rem;
-                font-weight: 600;
+                gap: var(--space-sm);
+                font-family: var(--font-display);
+                font-size: 1.2rem;
+                font-weight: 500;
                 color: var(--text-primary);
             }
 
@@ -225,8 +224,10 @@ class BookmarkManager {
             }
 
             .bookmark-count {
-                background: var(--accent-primary);
-                color: var(--bg-primary);
+                background: var(--bg-hover);
+                color: var(--text-primary);
+                border: 1px solid var(--border-color);
+                font-family: var(--font-primary);
                 font-size: 0.75rem;
                 font-weight: 600;
                 padding: 2px 8px;
@@ -234,19 +235,20 @@ class BookmarkManager {
             }
 
             .bookmark-search {
-                padding: var(--space-md) var(--space-xl);
+                padding: var(--space-md) var(--space-lg);
                 border-bottom: 1px solid var(--border-color);
             }
 
             .bookmark-search-input {
                 width: 100%;
-                padding: var(--space-md) var(--space-lg);
-                background: var(--bg-secondary);
-                border: 1px solid var(--border-color);
+                padding: 10px 14px;
+                background: var(--bg-elevated, var(--bg-card));
+                border: 1px solid var(--border-strong, var(--border-color));
                 border-radius: var(--radius-md);
                 color: var(--text-primary);
-                font-size: 1rem;
-                transition: border-color 0.2s;
+                font-family: var(--font-primary);
+                font-size: 0.9375rem;
+                transition: border-color var(--transition-fast);
             }
 
             .bookmark-search-input:focus {
@@ -265,34 +267,34 @@ class BookmarkManager {
             }
 
             .bookmark-item {
-                background: var(--bg-secondary);
+                background: var(--bg-card);
                 border: 1px solid var(--border-color);
-                border-radius: var(--radius-lg);
-                padding: var(--space-lg);
-                margin-bottom: var(--space-md);
-                cursor: pointer;
-                transition: all 0.2s;
+                border-radius: var(--radius-md);
+                padding: var(--space-md);
+                margin-bottom: var(--space-sm);
+                transition: border-color var(--transition-fast);
             }
 
             .bookmark-item:hover {
-                border-color: var(--accent-primary);
-                transform: translateX(4px);
+                border-color: var(--border-strong, var(--border-color));
             }
 
             .bookmark-item-religion {
                 display: flex;
                 align-items: center;
-                gap: var(--space-sm);
-                font-size: 0.875rem;
-                color: var(--accent-primary);
-                margin-bottom: var(--space-sm);
+                gap: var(--space-xs);
+                font-size: 0.8125rem;
+                font-weight: 500;
+                color: var(--accent-secondary, var(--accent-primary));
+                margin-bottom: var(--space-xs);
             }
 
             .bookmark-item-text {
-                font-size: 0.95rem;
-                line-height: 1.6;
+                font-family: var(--font-serif, serif);
+                font-size: 0.98rem;
+                line-height: 1.65;
                 color: var(--text-primary);
-                margin-bottom: var(--space-sm);
+                margin-bottom: var(--space-xs);
                 display: -webkit-box;
                 -webkit-line-clamp: 3;
                 -webkit-box-orient: vertical;
@@ -300,38 +302,39 @@ class BookmarkManager {
             }
 
             .bookmark-item-reference {
-                font-size: 0.875rem;
-                color: var(--text-secondary);
-                margin-bottom: var(--space-md);
+                font-size: 0.8125rem;
+                color: var(--text-muted);
+                margin-bottom: var(--space-sm);
             }
 
             .bookmark-item-actions {
                 display: flex;
-                gap: var(--space-sm);
+                gap: var(--space-xs);
             }
 
             .bookmark-item-actions .btn {
-                padding: var(--space-sm) var(--space-md);
-                font-size: 0.875rem;
+                padding: 6px 10px;
+                min-height: 32px;
+                font-size: 0.8125rem;
             }
 
             .bookmark-empty {
                 text-align: center;
-                padding: var(--space-3xl) var(--space-xl);
+                padding: var(--space-2xl) var(--space-lg);
                 color: var(--text-secondary);
             }
 
             .bookmark-empty svg {
-                width: 64px;
-                height: 64px;
-                margin-bottom: var(--space-lg);
-                opacity: 0.3;
+                width: 48px;
+                height: 48px;
+                margin-bottom: var(--space-md);
+                opacity: 0.35;
             }
 
             .bookmark-drawer-footer {
                 display: flex;
-                gap: var(--space-md);
-                padding: var(--space-lg) var(--space-xl);
+                gap: var(--space-sm);
+                padding: var(--space-md) var(--space-lg);
                 border-top: 1px solid var(--border-color);
             }
 
@@ -340,46 +343,47 @@ class BookmarkManager {
                 justify-content: center;
             }
 
-            /* Floating Action Button */
+            /* Floating Bookmark Trigger (stacked cleanly above search trigger) */
             .bookmark-fab {
                 position: fixed;
-                bottom: 100px;
-                right: 20px;
-                width: 56px;
-                height: 56px;
-                border-radius: 50%;
-                background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-                border: none;
-                color: var(--bg-primary);
+                bottom: 84px;
+                right: 24px;
+                width: 48px;
+                height: 48px;
+                border-radius: var(--radius-full);
+                background: var(--bg-elevated, var(--bg-card));
+                border: 1px solid var(--border-strong, var(--border-color));
+                color: var(--text-primary);
                 cursor: pointer;
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                box-shadow: 0 4px 20px rgba(201, 165, 92, 0.4);
-                transition: all 0.3s;
-                z-index: 100;
+                box-shadow: var(--shadow-md);
+                transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+                z-index: 95;
             }
 
             .bookmark-fab:hover {
-                transform: scale(1.1);
-                box-shadow: 0 6px 30px rgba(201, 165, 92, 0.5);
+                background: var(--primary);
+                color: var(--primary-foreground);
+                border-color: var(--primary);
             }
 
             .bookmark-fab-count {
                 position: absolute;
                 top: -4px;
                 right: -4px;
-                background: #ef4444;
-                color: white;
-                font-size: 0.75rem;
+                background: var(--accent-primary);
+                color: var(--accent-foreground);
+                font-size: 0.72rem;
                 font-weight: 600;
-                min-width: 20px;
-                height: 20px;
-                border-radius: 10px;
+                min-width: 18px;
+                height: 18px;
+                border-radius: 9px;
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                padding: 0 6px;
+                padding: 0 5px;
             }
 
             .bookmark-fab-count:empty,
@@ -387,43 +391,15 @@ class BookmarkManager {
                 display: none;
             }
 
-            /* Bookmark Button in Verse Cards */
-            .verse-bookmark-btn {
-                position: absolute;
-                top: var(--space-md);
-                right: 60px;
-                opacity: 0;
-                transition: opacity 0.2s;
-            }
-
-            .verse-card:hover .verse-bookmark-btn {
-                opacity: 1;
-            }
-
-            .verse-bookmark-btn.active {
-                opacity: 1;
-                color: var(--accent-primary);
-            }
-
-            .verse-bookmark-btn.active svg {
-                fill: var(--accent-primary);
+            @media (max-width: 1180px) {
+                .bookmark-fab {
+                    display: none;
+                }
             }
 
             @media (max-width: 768px) {
-                .bookmark-fab {
-                    bottom: 80px;
-                    right: 16px;
-                    width: 48px;
-                    height: 48px;
-                }
-
                 .bookmark-drawer {
                     max-width: 100%;
-                }
-
-                .verse-bookmark-btn {
-                    opacity: 1;
-                    right: var(--space-md);
                 }
             }
         `;
@@ -589,7 +565,7 @@ class BookmarkManager {
                 return;
             }
             navigator.clipboard.writeText(text).then(() => {
-                this.showToast('Copied to clipboard!', 'success');
+                this.showToast('Copied to clipboard', 'success');
             }).catch(() => {
                 this.showToast('Failed to copy', 'error');
             });
@@ -634,20 +610,20 @@ class BookmarkManager {
         a.click();
         URL.revokeObjectURL(url);
 
-        this.showToast('Bookmarks exported!', 'success');
+        this.showToast('Bookmarks exported', 'success');
     }
 
-    // Get religion icon
+    // Get religion geometric SVG emblem (no emoji chrome)
     getReligionIcon(religion) {
         const icons = {
-            islam: '☪️',
-            christianity: '✝️',
-            hinduism: '🕉️',
-            judaism: '✡️',
-            sikhism: '🪯',
-            buddhism: '☸️'
+            islam: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15.5 5.2A7.5 7.5 0 1 0 19 17.8 6.5 6.5 0 0 1 15.5 5.2Z"/><circle cx="17.5" cy="7.5" r="1.3" fill="currentColor" stroke="none"/></svg>',
+            christianity: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M6 9h12"/></svg>',
+            hinduism: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/></svg>',
+            judaism: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><polygon points="12,3 20,17 4,17"/><polygon points="12,21 20,7 4,7"/></svg>',
+            sikhism: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 3v18M6 17c1.5-3 3-6 6-10M18 17c-1.5-3-3-6-6-10"/></svg>',
+            buddhism: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M12 3.5v6.5M12 14v6.5M3.5 12H10M14 12h6.5"/></svg>'
         };
-        return icons[religion] || '📖';
+        return icons[religion] || '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v18H6.5A2.5 2.5 0 0 1 4 18.5v-13ZM20 5.5A2.5 2.5 0 0 0 17.5 3H12v18h5.5A2.5 2.5 0 0 0 20 18.5v-13Z"/></svg>';
     }
 
     // Escape HTML

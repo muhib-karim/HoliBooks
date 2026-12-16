@@ -61,8 +61,13 @@ test('utils.js loads when localStorage throws (blocked storage)', () => {
   env.window.localStorage.setItem = () => { throw new Error('SecurityError'); };
   env.load('js/utils.js');
   const { theme, storage } = env.window.HoliBooks;
-  assert.equal(theme.current, 'dark');
+  assert.equal(theme.current, 'light');
   assert.doesNotThrow(() => theme.toggle());
+  assert.equal(theme.current, 'sepia');
+  theme.toggle();
+  assert.equal(theme.current, 'dark');
+  theme.set('invalid-mode');
+  assert.equal(theme.current, 'light');
   assert.equal(storage.get('anything', 'fallback'), 'fallback');
 });
 

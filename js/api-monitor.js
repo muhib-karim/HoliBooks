@@ -288,11 +288,11 @@ class APIMonitor {
                 left: 50%;
                 transform: translateX(-50%);
                 padding: 12px 24px;
-                background: var(--bg-card);
+                background: var(--bg-elevated);
                 color: var(--text-primary);
+                border: 1px solid var(--border-strong);
                 border-radius: 8px;
                 z-index: 10000;
-                animation: slideUp 0.3s ease;
             `;
             document.body.appendChild(toast);
             setTimeout(() => toast.remove(), 3000);
@@ -300,156 +300,114 @@ class APIMonitor {
     }
 }
 
-// CSS for API Monitor
+// Archival CSS for API Monitor (no glassmorphism, no neon glows, no pulse loops)
 const apiMonitorStyles = `
     .api-status-indicator {
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        padding: 8px 16px;
-        background: var(--glass-bg, rgba(255, 255, 255, 0.05));
-        border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.1));
-        border-radius: 20px;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        backdrop-filter: blur(10px);
-        margin-bottom: 16px;
-    }
-    
-    .api-status-indicator:hover {
-        background: var(--glass-bg, rgba(255, 255, 255, 0.1));
-        transform: translateY(-2px);
-    }
-    
-    .api-status-dot {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        animation: pulse-dot 2s ease-in-out infinite;
-    }
-    
-    .api-status-dot.online {
-        background: #22c55e;
-        box-shadow: 0 0 10px #22c55e;
-    }
-    
-    .api-status-dot.degraded {
-        background: #eab308;
-        box-shadow: 0 0 10px #eab308;
-    }
-    
-    .api-status-dot.offline {
-        background: #ef4444;
-        box-shadow: 0 0 10px #ef4444;
-        animation: none;
-    }
-    
-    .api-status-text {
-        font-size: 0.85rem;
-        color: var(--text-secondary);
-    }
-    
-    .api-status-tooltip {
+        padding: 6px 12px;
         background: var(--bg-card);
         border: 1px solid var(--border-color);
-        border-radius: 12px;
-        padding: 16px;
-        min-width: 280px;
-        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-        backdrop-filter: blur(20px);
+        border-radius: var(--radius-full, 9999px);
+        cursor: pointer;
+        transition: border-color var(--transition-fast, 150ms), background-color var(--transition-fast, 150ms);
     }
-    
+
+    .api-status-indicator:hover {
+        background: var(--bg-hover);
+        border-color: var(--border-strong, var(--border-color));
+    }
+
+    .api-status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--text-muted);
+        flex-shrink: 0;
+    }
+
+    .api-status-dot.online { background: var(--success, #166546); }
+    .api-status-dot.degraded { background: var(--warning, #8B5E14); }
+    .api-status-dot.offline { background: var(--destructive, #A6342A); }
+
+    .api-status-text {
+        font-size: 0.8125rem;
+        font-weight: 500;
+        color: var(--text-secondary);
+    }
+
+    .api-status-tooltip {
+        background: var(--bg-elevated, var(--bg-card));
+        border: 1px solid var(--border-strong, var(--border-color));
+        border-radius: var(--radius-lg, 12px);
+        padding: 16px;
+        min-width: 270px;
+        box-shadow: var(--shadow-lg);
+    }
+
     .api-tooltip-header {
-        margin-bottom: 12px;
-        padding-bottom: 12px;
+        margin-bottom: 10px;
+        padding-bottom: 10px;
         border-bottom: 1px solid var(--border-color);
     }
-    
+
     .api-tooltip-header strong {
         display: block;
-        margin-bottom: 4px;
+        margin-bottom: 2px;
         color: var(--text-primary);
+        font-size: 0.875rem;
     }
-    
+
     .api-overall-status {
-        font-size: 0.85rem;
+        font-size: 0.8125rem;
+        font-weight: 500;
     }
-    
-    .api-overall-status.online {
-        color: #22c55e;
-    }
-    
-    .api-overall-status.degraded {
-        color: #eab308;
-    }
-    
-    .api-overall-status.offline {
-        color: #ef4444;
-    }
-    
+
+    .api-overall-status.online { color: var(--success, #166546); }
+    .api-overall-status.degraded { color: var(--warning, #8B5E14); }
+    .api-overall-status.offline { color: var(--destructive, #A6342A); }
+
     .api-tooltip-content {
         display: flex;
         flex-direction: column;
         gap: 8px;
     }
-    
+
     .api-status-item {
         display: flex;
         align-items: center;
         gap: 10px;
-        font-size: 0.9rem;
+        font-size: 0.875rem;
     }
-    
+
     .api-status-icon {
-        font-size: 0.8rem;
-        width: 16px;
+        font-size: 0.75rem;
+        width: 14px;
         text-align: center;
     }
-    
-    .api-status-icon.online {
-        color: #22c55e;
-    }
-    
-    .api-status-icon.degraded {
-        color: #eab308;
-    }
-    
-    .api-status-icon.offline {
-        color: #ef4444;
-    }
-    
+
+    .api-status-icon.online { color: var(--success, #166546); }
+    .api-status-icon.degraded { color: var(--warning, #8B5E14); }
+    .api-status-icon.offline { color: var(--destructive, #A6342A); }
+
     .api-status-name {
         flex: 1;
         color: var(--text-primary);
     }
-    
+
     .api-status-time {
         color: var(--text-muted);
         font-size: 0.8rem;
-        font-family: monospace;
+        font-variant-numeric: tabular-nums;
     }
-    
+
     .api-tooltip-footer {
-        margin-top: 12px;
-        padding-top: 12px;
+        margin-top: 10px;
+        padding-top: 10px;
         border-top: 1px solid var(--border-color);
         text-align: center;
         color: var(--text-muted);
-    }
-    
-    @keyframes pulse-dot {
-        0%, 100% {
-            opacity: 1;
-            transform: scale(1);
-        }
-        50% {
-            opacity: 0.7;
-            transform: scale(1.1);
-        }
-    }
-    
-    [data-theme="light"] .api-status-tooltip {
-        background: rgba(255, 255, 255, 0.95);
     }
 `;
 

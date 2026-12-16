@@ -1,6 +1,6 @@
 {
   "name": "holibooks",
-  "version": "2.0.2",
+  "version": "2.1.0",
   "description": "Browser reader for sacred texts with source-dependent translations and audio",
   "main": "serve.js",
   "type": "module",
@@ -42,7 +42,6 @@
     "multilingual",
     "offline-first",
     "vanilla-js",
-    "glass-morphism",
     "spiritual",
     "scriptures",
     "holy-books"

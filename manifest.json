@@ -1,13 +1,13 @@
 {
-  "name": "HoliBooks v2.0.2",
+  "name": "HoliBooks v2.1.0",
   "short_name": "HoliBooks",
   "description": "Read and listen to sacred texts from the world's major religions. Explore the Quran, Bible, Bhagavad Gita, Torah, Guru Granth Sahib, and Buddhist scriptures in multiple languages.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0a0a0f",
-  "theme_color": "#c9a55c",
+  "background_color": "#F7F3EA",
+  "theme_color": "#8C6A2B",
   "categories": [
     "books",
     "education",

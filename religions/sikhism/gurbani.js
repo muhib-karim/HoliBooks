@@ -274,8 +274,9 @@ function updateThemeIcons() {
     // Mobile theme button
     const mobileThemeText = document.getElementById('mobile-theme-text');
     const mobileThemeIcon = document.getElementById('mobile-theme-icon');
+    const labels = { light: 'Light Linen', sepia: 'Warm Sepia', dark: 'Obsidian Ink' };
     if (mobileThemeText) {
-        mobileThemeText.textContent = isDark ? 'Dark Mode' : 'Light Mode';
+        mobileThemeText.textContent = `Theme: ${labels[HoliBooks.theme.current] || 'Light Linen'}`;
     }
     if (mobileThemeIcon) {
         mobileThemeIcon.innerHTML = isDark 

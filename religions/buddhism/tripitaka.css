@@ -1,163 +1,85 @@
-/* Dhammapada/Buddhism specific styles */
+/* Dhammapada reader styles — Pali & English typography */
 
-.dhamma-header {
-    text-align: center;
-    padding: var(--space-2xl) var(--space-lg);
-    position: relative;
-}
-
-.dhamma-header::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 200px;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--buddhism-primary), transparent);
+:root {
+    --tradition-accent: var(--buddhism-primary);
 }
 
 .dhamma-title {
-    font-size: 2.5rem;
-    font-weight: 700;
-    color: var(--buddhism-primary);
-    text-shadow: 0 0 30px rgba(155, 89, 182, 0.3);
-    margin-bottom: var(--space-sm);
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 2.7rem);
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: var(--space-xs);
 }
 
 .dhamma-subtitle {
-    font-size: 1.1rem;
+    font-size: 1rem;
     color: var(--text-secondary);
-    font-weight: 300;
-}
-
-.dhamma-nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--space-lg);
-    padding: var(--space-xl);
-    background: var(--bg-secondary);
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--border-color);
-    margin: var(--space-xl) 0;
-}
-
-.chapter-selector {
-    display: flex;
-    align-items: center;
-    gap: var(--space-md);
-    flex: 1;
-}
-
-.chapter-selector label {
-    font-weight: 500;
-    color: var(--text-secondary);
-}
-
-.chapter-info-card {
-    background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-card) 100%);
-    border-radius: var(--radius-xl);
-    padding: var(--space-2xl);
-    text-align: center;
-    border: 1px solid var(--border-color);
-    position: relative;
-    overflow: hidden;
-    margin-bottom: var(--space-xl);
-}
-
-.chapter-info-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, var(--buddhism-secondary), var(--buddhism-primary), var(--buddhism-secondary));
+    font-weight: 400;
 }
 
 .chapter-pali {
     font-family: var(--font-pali);
-    font-size: 1.8rem;
-    font-style: italic;
+    font-size: clamp(1.45rem, 3vw, 1.8rem);
+    font-weight: 500;
     color: var(--buddhism-primary);
-    margin-bottom: var(--space-sm);
+    margin-bottom: var(--space-xs);
 }
 
 .chapter-english {
-    font-size: 1.2rem;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 500;
     color: var(--text-secondary);
     margin-bottom: var(--space-md);
 }
 
 .chapter-details .badge {
-    background: rgba(155, 89, 182, 0.15);
+    background: var(--buddhism-tint);
+    border-color: transparent;
     color: var(--buddhism-primary);
 }
 
-/* Verse styling */
-.gatha-card {
-    background: var(--bg-secondary);
-    border-radius: var(--radius-lg);
-    padding: var(--space-xl);
-    margin-bottom: var(--space-lg);
-    border: 1px solid var(--border-color);
-    transition: all var(--transition-normal);
-}
-
-.gatha-card:hover {
-    border-color: rgba(155, 89, 182, 0.4);
-}
-
 .gatha-number {
-    display: inline-block;
-    background: linear-gradient(135deg, var(--buddhism-primary), var(--buddhism-secondary));
-    color: white;
-    padding: var(--space-xs) var(--space-md);
-    border-radius: var(--radius-full);
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    background: var(--buddhism-tint);
+    border: 1px solid var(--border-color);
+    color: var(--buddhism-primary);
+    border-radius: var(--radius-xs);
+    font-family: var(--font-primary);
+    font-variant-numeric: tabular-nums;
     font-weight: 600;
-    font-size: 0.9rem;
+    font-size: 0.8125rem;
     margin-bottom: var(--space-md);
 }
 
 .gatha-pali {
     font-family: var(--font-pali);
-    font-style: italic;
-    font-size: 1.2rem;
-    line-height: 1.8;
-    color: var(--buddhism-primary);
+    font-size: 1.18em;
+    line-height: 1.85;
+    color: var(--text-primary);
     margin-bottom: var(--space-md);
     padding-bottom: var(--space-md);
-    border-bottom: 1px solid rgba(155, 89, 182, 0.2);
+    border-bottom: 1px solid var(--border-color);
 }
 
 .gatha-translation {
+    font-family: var(--font-serif);
     color: var(--text-secondary);
-    line-height: 1.8;
-    font-size: 1.05rem;
+    line-height: 1.82;
+    font-size: 1.06em;
 }
 
-.verse-card .verse-number {
-    background: linear-gradient(135deg, var(--buddhism-primary), var(--buddhism-secondary));
-}
-
-@media (max-width: 768px) {
-    .dhamma-title {
-        font-size: 2rem;
-    }
-
-    .dhamma-nav {
-        flex-direction: column;
-    }
-
-    .chapter-selector {
-        width: 100%;
-    }
-}
-
-/* Verse opened through a ?verse= link */
 .gatha-card.highlighted {
+    background: var(--buddhism-tint);
     border-color: var(--buddhism-primary);
-    box-shadow: 0 0 0 2px var(--buddhism-primary);
+    box-shadow: inset 3px 0 0 var(--buddhism-primary);
+}
+
+.gatha-card.highlighted .gatha-number {
+    background: var(--buddhism-primary);
+    color: var(--accent-foreground);
+    border-color: var(--buddhism-primary);
 }
