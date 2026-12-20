@@ -2,17 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createBrowser, fixture, readRepoFile } from './helpers/browser-env.mjs';
 
-// One verse in the shape vedicscriptures.github.io/slok/12/1/ served on 2026-11-10:
+// One verse in the shape vedicscriptures.github.io/bhagavad-gita/12/1/ served on 2026-11-10:
 // the Sanskrit and transliteration are real, the translation is a placeholder.
 // Other verses, and every translator's text, are synthesised per request.
 const recorded = fixture('gita-slok-12-1.json');
 const PAGE = 'https://holibooks.test/religions/hinduism/gita.html';
 
-/** Answers /slok/{chapter}/{verse}/ like the real API; `tweak` can alter or fail a verse. */
+/** Answers /bhagavad-gita/{chapter}/{verse}/ like the real API; `tweak` can alter or fail a verse. */
 function gitaApi(tweak = (v) => v) {
   const stats = { inFlight: 0, maxInFlight: 0 };
   const fetch = async (url) => {
-    const m = url.match(/\/slok\/(\d+)\/(\d+)\/$/);
+    const m = url.match(/\/bhagavad-gita\/(\d+)\/(\d+)\/$/);
     if (!m) return { ok: true, status: 200, json: async () => { throw new SyntaxError('Unexpected token < in JSON'); } }; // the HTML page the old URL got
     stats.inFlight++; stats.maxInFlight = Math.max(stats.maxInFlight, stats.inFlight);
     await new Promise(resolve => setImmediate(resolve));
@@ -39,7 +39,7 @@ async function openGita({ url = `${PAGE}?chapter=12`, storage = {}, api = gitaAp
 
 test('Gita loads a chapter from the per-verse endpoint, a few requests at a time', async () => {
   const { env, api } = await openGita();
-  const expected = Array.from({ length: 20 }, (_, i) => `https://vedicscriptures.github.io/slok/12/${i + 1}/`);
+  const expected = Array.from({ length: 20 }, (_, i) => `https://vedicscriptures.github.io/bhagavad-gita/12/${i + 1}/`);
   assert.deepEqual([...env.requests].sort(), [...expected].sort());
   assert.ok(api.stats.maxInFlight <= 6, `max in flight was ${api.stats.maxInFlight}`);
 });
@@ -109,7 +109,7 @@ test('Gita shows an error with Retry when a verse fails, and caches nothing part
 test('Gita survives corrupt saved state', async () => {
   for (const saved of ['99', '"abc"', '{}', 'null']) {
     const { env } = await openGita({ url: PAGE, storage: { gita_chapter: saved, gita_language: '"klingon"' } });
-    assert.ok(env.requests.every(u => u.includes('/slok/1/')), `saved=${saved} -> ${env.requests[0]}`);
+    assert.ok(env.requests.every(u => u.includes('/bhagavad-gita/1/')), `saved=${saved} -> ${env.requests[0]}`);
     assert.equal(env.requests.length, 47);
     assert.equal(env.el('current-language').textContent, 'Sanskrit + English');
   }

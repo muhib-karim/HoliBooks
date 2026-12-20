@@ -336,9 +336,9 @@ CORS: Enabled via CDN
 Base URL: https://vedicscriptures.github.io
 
 Endpoints:
-- GET /slok/{chapter}/{verse}/   # One verse (trailing slash; without it you get a redirect)
-- GET /chapter/{number}/         # Chapter summary
-  # There is no per-chapter verse endpoint: /slok/{chapter}/ is an HTML page.
+- GET /bhagavad-gita/{chapter}/{verse}/   # One verse (trailing slash; without it you get a redirect)
+- GET /bhagavad-gita/{chapter}/            # Chapter
+  # There is no per-chapter verse endpoint; fetch verses one at a time.
   # English: purohit.et (fallback siva.et). Hindi: tej.ht (fallback rams.ht).
 
 Rate Limit: Unknown (be respectful)
