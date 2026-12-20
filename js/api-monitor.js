@@ -22,7 +22,7 @@ class APIMonitor {
             },
             gita: {
                 name: 'Vedic Scriptures',
-                url: 'https://vedicscriptures.github.io/slok/1/1/',
+                url: 'https://vedicscriptures.github.io/bhagavad-gita/1/1/',
                 status: 'unknown',
                 responseTime: null,
                 lastChecked: null

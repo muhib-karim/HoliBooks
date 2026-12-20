@@ -197,7 +197,7 @@ test('requests the worker should not handle pass straight through', async () => 
   for (const [target, options] of [
     ['https://fonts.googleapis.com/css2?family=Inter', {}],
     ['https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3', {}],
-    ['https://vedicscriptures.github.io/slok/1/1/', { mode: 'cors' }], // the Gita reader keeps its own compact cache
+    ['https://vedicscriptures.github.io/bhagavad-gita/1/1/', { mode: 'cors' }], // the Gita reader keeps its own compact cache
     ['/index.html', { method: 'POST' }],
   ]) assert.equal((await worker.request(target, options)).intercepted, false, target);
 });

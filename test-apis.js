@@ -17,7 +17,7 @@ export const APIS = [
   {name:'Bible: songofsolomon',url:`${BIBLE}/en-kjv/books/songofsolomon/chapters/1.json`},
   {name:'Torah: en-ojps (JPS 1917)',url:`${BIBLE}/en-ojps/books/genesis/chapters/1.json`},
   {name:'Torah: he-wlc (Hebrew)',url:`${BIBLE}/he-wlc/books/deuteronomy/chapters/34.json`},
-  {name:'Bhagavad Gita: one verse',url:'https://vedicscriptures.github.io/slok/1/1/'},
+  {name:'Bhagavad Gita: one verse',url:'https://vedicscriptures.github.io/bhagavad-gita/1/1/'},
   {name:'GurbaniNow: one Ang',url:'https://api.gurbaninow.com/v2/ang/1'}
 ];
 

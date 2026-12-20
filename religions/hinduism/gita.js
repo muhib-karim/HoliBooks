@@ -96,7 +96,7 @@ function removeLegacyCache() {
 
 /** The API serves one verse per URL; there is no per-chapter endpoint. */
 function verseUrl(chapter, verse) {
-    return `${API_BASE}/slok/${chapter}/${verse}/`;
+    return `${API_BASE}/bhagavad-gita/${chapter}/${verse}/`;
 }
 
 /** Translations arrive prefixed with their own number ("2.20 ...", "।।2.20।। ..."). */
